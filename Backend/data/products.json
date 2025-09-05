@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "Mercedes wuhu",
+    "description": "Preleeeep",
+    "category": "auto",
+    "price": 888,
+    "saleType": "fix",
+    "datePosted": "1111-12-12"
+  }
+]
