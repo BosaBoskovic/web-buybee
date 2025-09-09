@@ -4,16 +4,8 @@
     "name": "ljubicasti bicikl",
     "description": "savrsen za svaku devojcicu",
     "category": "bicikl",
-    "price": 500,
+    "price": "405",
     "saleType": "fix",
     "datePosted": "2025-11-11"
-  },
-  {
-    "id": 2,
-    "name": "tri metra iznad neba",
-    "description": "savrsena knjiga",
-    "category": "books",
-    "price": "10",
-    "datePosted": "2025-09-10"
   }
 ]

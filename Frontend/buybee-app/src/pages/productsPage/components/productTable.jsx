@@ -1,6 +1,10 @@
 import "./ProductTable.css";
 
-export default function ProductTable({ products, onEdit, onDelete }) {
+export default function ProductTable({
+    products,
+    selectedProductId,
+    onRowClick,
+}) {
     if (products.length === 0) {
         return <div>Nema proizvoda za prikaz</div>;
     }
@@ -9,7 +13,7 @@ export default function ProductTable({ products, onEdit, onDelete }) {
         <table id="tabela">
             <thead>
                 <tr>
-                    <th></th>
+                    <th>ID</th>
                     <th>Naziv</th>
                     <th>Cena</th>
                     <th>Opis</th>
@@ -17,17 +21,15 @@ export default function ProductTable({ products, onEdit, onDelete }) {
             </thead>
             <tbody>
                 {products.map((p) => (
-                    <tr key={p.id} >
+                    <tr
+                        key={p.id}
+                        className={selectedProductId === p.id ? "selected" : ""}
+                        onClick={() => onRowClick(p)}
+                    >
                         <td>{p.id}</td>
                         <td>{p.name}</td>
                         <td>{p.price}</td>
                         <td>{p.description}</td>
-                        <td>
-                            <button onClick={() => onEdit(p)}>Izmeni</button>
-                            <button onClick={() => onDelete(p.id)}>
-                                Obriši
-                            </button>
-                        </td>
                     </tr>
                 ))}
             </tbody>

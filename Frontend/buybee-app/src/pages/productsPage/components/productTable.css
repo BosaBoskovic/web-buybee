@@ -23,3 +23,30 @@
 #tabela tr:hover {
     background-color: #777;
 }
+.selected {
+    background-color: #d3f4ff;
+}
+
+.buttons-row {
+    margin-bottom: 10px;
+}
+
+button.dodaj,
+button.izmeni {
+    margin-right: 10px;
+    padding: 5px 10px;
+}
+.selected {
+    background-color: #d3f4ff;
+}
+
+.buttons-row {
+    margin-bottom: 10px;
+}
+
+button.dodaj,
+button.izmeni,
+button.obrisi {
+    margin-right: 10px;
+    padding: 5px 10px;
+}
