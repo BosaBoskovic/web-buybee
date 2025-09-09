@@ -1,0 +1,25 @@
+#tabela {
+    color: white;
+    background-color: #333;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+#tabela th,
+#tabela td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#tabela th {
+    background-color: #555;
+}
+
+#tabela tr:nth-child(even) {
+    background-color: #444;
+}
+
+#tabela tr:hover {
+    background-color: #777;
+}

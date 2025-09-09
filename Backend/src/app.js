@@ -1,15 +1,16 @@
 const express = require("express");
+const cors = require("cors");
 const app = express();
 
-// Middleware da Express zna da radi sa JSON-om
+app.use(cors());
 app.use(express.json());
 
 const productRoutes = require("./routes/productRoutes");
 
-app.use("/products",productRoutes);
+app.use("/products", productRoutes);
 
 // Pokretanje servera
-const PORT = 8080;
+const PORT = 5000;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
