@@ -1,11 +1,74 @@
 [
   {
     "id": 1,
-    "name": "ljubicasti bicikl",
+    "name": "Rozi bicikl",
     "description": "savrsen za svaku devojcicu",
-    "category": "bicikl",
-    "price": "405",
-    "saleType": "fix",
+    "category": "cars",
+    "price": "400",
+    "saleType": "fixedPrice",
     "datePosted": "2025-11-11"
+  },
+  {
+    "id": 2,
+    "name": "Romeo i Julija",
+    "description": "Ljubav",
+    "category": "books",
+    "price": "100",
+    "saleType": "fixedPrice",
+    "datePosted": "2025-09-10"
+  },
+  {
+    "id": 3,
+    "name": "Dress",
+    "description": "S broj u zelenoj boji",
+    "category": "clothes",
+    "price": "850",
+    "saleType": "auction",
+    "datePosted": "2025-09-10"
+  },
+  {
+    "id": 4,
+    "name": "Lamborgini",
+    "description": "Prebrz auto",
+    "category": "cars",
+    "price": "1234567890",
+    "saleType": "fixedPrice",
+    "datePosted": "2025-09-10"
+  },
+  {
+    "id": 5,
+    "name": "ThinkPad-Lenovo",
+    "description": "Polovan ali kao nov",
+    "category": "computers",
+    "price": "100000",
+    "datePosted": "2025-09-11",
+    "saleType": "fixedPrice"
+  },
+  {
+    "id": 6,
+    "name": "Komoda",
+    "description": "Moze da stane svasta unutra. Kupite je.",
+    "category": "furniture",
+    "price": "15000",
+    "datePosted": "2025-09-25",
+    "saleType": "auction"
+  },
+  {
+    "id": 7,
+    "name": "Voda",
+    "description": "Pijaca, hladna",
+    "category": "clothes",
+    "price": "34",
+    "datePosted": "2025-09-11",
+    "saleType": "fixedPrice"
+  },
+  {
+    "id": 10,
+    "name": "tri metra iznad neba",
+    "description": "savrsena za svaku devojcicu",
+    "category": "books",
+    "price": "321",
+    "datePosted": "2025-09-10",
+    "saleType": "auction"
   }
 ]

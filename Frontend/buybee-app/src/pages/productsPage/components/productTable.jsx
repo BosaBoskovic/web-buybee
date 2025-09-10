@@ -1,12 +1,14 @@
 import "./ProductTable.css";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function ProductTable({
     products,
     selectedProductId,
     onRowClick,
 }) {
+    const navigate = useNavigate();
     if (products.length === 0) {
-        return <div>Nema proizvoda za prikaz</div>;
+        return <div>No available products.</div>;
     }
 
     return (
@@ -14,9 +16,8 @@ export default function ProductTable({
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Naziv</th>
-                    <th>Cena</th>
-                    <th>Opis</th>
+                    <th>Name</th>
+                    <th>Price</th>
                 </tr>
             </thead>
             <tbody>
@@ -24,12 +25,12 @@ export default function ProductTable({
                     <tr
                         key={p.id}
                         className={selectedProductId === p.id ? "selected" : ""}
-                        onClick={() => onRowClick(p)}
+                        onClick={() => navigate(`/products/${p.id}`)}
+                        style={{ cursor: "pointer" }}
                     >
                         <td>{p.id}</td>
                         <td>{p.name}</td>
                         <td>{p.price}</td>
-                        <td>{p.description}</td>
                     </tr>
                 ))}
             </tbody>

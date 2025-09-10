@@ -1,0 +1,17 @@
+.Update,
+.Delete,
+.AllProducts {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: #fcb729;
+    color: white;
+    margin-right: 10px;
+    font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+h2, p, h1 {
+    align-self: center;
+    text-align: left;
+    font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+}

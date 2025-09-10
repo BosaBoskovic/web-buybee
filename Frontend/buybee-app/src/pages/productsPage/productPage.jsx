@@ -24,7 +24,7 @@ export default function ProductsPage() {
             price: "",
             description: "",
             category: "clothes",
-            saleTypes: "fixedPrice",
+            saleType: "fixedPrice",
             datePosted: "",
         });
     };
@@ -36,37 +36,26 @@ export default function ProductsPage() {
                 .then((response) => {
                     alert("Novi proizvod uspešno kreiran");
                     setMode("BROWSE");
-                    dispatch({ type: productActions.ADD, payload: response.data });
+                    dispatch({
+                        type: productActions.ADD,
+                        payload: response.data,
+                    });
                 });
         } else if (mode === "EDIT") {
             axios
-                .put(`http://localhost:5000/products/${selectedProduct.id}`, selectedProduct)
+                .put(
+                    `http://localhost:5000/products/${selectedProduct.id}`,
+                    selectedProduct
+                )
                 .then((response) => {
                     alert("Proizvod uspešno izmenjen");
                     setMode("BROWSE");
-                    dispatch({ type: productActions.UPDATE, payload: response.data });
+                    dispatch({
+                        type: productActions.UPDATE,
+                        payload: response.data,
+                    });
                 });
         }
-    };
-
-    const startEdit = () => {
-        if (!selectedProduct) {
-            alert("Molimo izaberite proizvod za izmenu");
-            return;
-        }
-        setMode("EDIT");
-    };
-
-    const deleteSelectedProduct = () => {
-        if (!selectedProduct) {
-            alert("Molimo izaberite proizvod za brisanje");
-            return;
-        }
-        axios.delete(`http://localhost:5000/products/${selectedProduct.id}`).then(() => {
-            dispatch({ type: productActions.DELETE, payload: selectedProduct.id });
-            setSelectedProduct(null);
-            setSelectedProductId(null);
-        });
     };
 
     const handleRowClick = (product) => {
@@ -78,12 +67,12 @@ export default function ProductsPage() {
         <div id="web-shop">
             <h1>BuyBee</h1>
             <div id="products">
-                <h3>Products list</h3>
+                <h2>Products list</h2>
 
                 <div className="buttons-row">
-                    <button className="dodaj" onClick={showForm}>Dodaj</button>
-                    <button className="izmeni" onClick={startEdit}>Izmeni</button>
-                    <button className="obrisi" onClick={deleteSelectedProduct}>Obriši</button>
+                    <button className="Send" onClick={showForm}>
+                        Add Product
+                    </button>
                 </div>
 
                 <ProductTable
