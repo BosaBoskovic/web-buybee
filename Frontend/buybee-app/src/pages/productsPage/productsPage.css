@@ -36,3 +36,10 @@ h1,
 h2 {
     font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
 }
+
+
+.form-wrapper {
+    display: flex;
+    justify-content: center;  
+    align-items: center;
+}
