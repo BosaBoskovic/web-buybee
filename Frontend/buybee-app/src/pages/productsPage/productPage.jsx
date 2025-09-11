@@ -67,27 +67,34 @@ export default function ProductsPage() {
         <div id="web-shop">
             <h1>BuyBee</h1>
             <div id="products">
-                <h2>Products list</h2>
+                {mode == "BROWSE" && (
+                    <>
+                        <h2>Products list</h2>
 
-                <div className="buttons-row">
-                    <button className="Send" onClick={showForm}>
-                        Add Product
-                    </button>
-                </div>
+                        <div className="buttons-row">
+                            <button className="Send" onClick={showForm}>
+                                Add Product
+                            </button>
+                        </div>
 
-                <ProductTable
-                    products={products}
-                    selectedProductId={selectedProductId}
-                    onRowClick={handleRowClick}
-                />
+                        <ProductTable
+                            products={products}
+                            selectedProductId={selectedProductId}
+                            onRowClick={handleRowClick}
+                        />
+                    </>
+                )}
 
                 {(mode === "CREATE" || mode === "EDIT") && (
-                    <ProductForm
-                        handleSubmit={handleSubmit}
-                        selectedProduct={selectedProduct}
-                        setSelectedProduct={setSelectedProduct}
-                        mode={mode}
-                    />
+                    <div className="form-wrapper">
+                        <ProductForm
+                            className="form"
+                            handleSubmit={handleSubmit}
+                            selectedProduct={selectedProduct}
+                            setSelectedProduct={setSelectedProduct}
+                            mode={mode}
+                        />
+                    </div>
                 )}
             </div>
         </div>
