@@ -12,10 +12,27 @@
     gap: 2rem;
 }
 
-.dodaj {
+.Send {
     padding: 0.5rem;
     border: none;
     border-radius: 0.25rem;
-    background-color: #007bff;
+    background-color: #fcb729;
     color: white;
+    font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("../../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+h1,
+h2 {
+    font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
 }

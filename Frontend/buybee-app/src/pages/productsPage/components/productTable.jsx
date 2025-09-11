@@ -1,33 +1,36 @@
 import "./ProductTable.css";
+import { Link, useNavigate } from "react-router-dom";
 
-export default function ProductTable({ products, onEdit, onDelete }) {
+export default function ProductTable({
+    products,
+    selectedProductId,
+    onRowClick,
+}) {
+    const navigate = useNavigate();
     if (products.length === 0) {
-        return <div>Nema proizvoda za prikaz</div>;
+        return <div>No available products.</div>;
     }
 
     return (
         <table id="tabela">
             <thead>
                 <tr>
-                    <th></th>
-                    <th>Naziv</th>
-                    <th>Cena</th>
-                    <th>Opis</th>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
                 </tr>
             </thead>
             <tbody>
                 {products.map((p) => (
-                    <tr key={p.id} >
+                    <tr
+                        key={p.id}
+                        className={selectedProductId === p.id ? "selected" : ""}
+                        onClick={() => navigate(`/products/${p.id}`)}
+                        style={{ cursor: "pointer" }}
+                    >
                         <td>{p.id}</td>
                         <td>{p.name}</td>
                         <td>{p.price}</td>
-                        <td>{p.description}</td>
-                        <td>
-                            <button onClick={() => onEdit(p)}>Izmeni</button>
-                            <button onClick={() => onDelete(p.id)}>
-                                Obriši
-                            </button>
-                        </td>
                     </tr>
                 ))}
             </tbody>

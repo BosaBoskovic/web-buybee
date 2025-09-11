@@ -9,13 +9,9 @@ import "./ProductsPage.css";
 export default function ProductsPage() {
     const [products, dispatch] = useReducer(productsReducer, []);
     const [mode, setMode] = useState("BROWSE");
-    const [selectedProduct, setSelectedProduct] = useState({
-        name: "",
-        price: "",
-        description: "",
-    });
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [selectedProductId, setSelectedProductId] = useState(null);
     const productsList = useProductsList();
-    console.log("productsList iz hook-a:", productsList);
 
     useEffect(() => {
         dispatch({ type: productActions.SET, payload: productsList || [] });
@@ -28,7 +24,7 @@ export default function ProductsPage() {
             price: "",
             description: "",
             category: "clothes",
-            saleTypes: "fixedPrice",
+            saleType: "fixedPrice",
             datePosted: "",
         });
     };
@@ -40,7 +36,6 @@ export default function ProductsPage() {
                 .then((response) => {
                     alert("Novi proizvod uspešno kreiran");
                     setMode("BROWSE");
-                    // Dodaj novi proizvod u stanje
                     dispatch({
                         type: productActions.ADD,
                         payload: response.data,
@@ -55,7 +50,6 @@ export default function ProductsPage() {
                 .then((response) => {
                     alert("Proizvod uspešno izmenjen");
                     setMode("BROWSE");
-                    // Izmeni postojeći proizvod u stanju
                     dispatch({
                         type: productActions.UPDATE,
                         payload: response.data,
@@ -63,36 +57,29 @@ export default function ProductsPage() {
                 });
         }
     };
-    const startEdit = (product) => {
-        setSelectedProduct(product);
-        setMode("EDIT");
-    };
 
-    const deleteProduct = (id) => {
-        axios.delete(`http://localhost:5000/products/${id}`).then(() => {
-            dispatch({ type: productActions.DELETE, payload: id });
-        });
+    const handleRowClick = (product) => {
+        setSelectedProduct(product);
+        setSelectedProductId(product.id);
     };
 
     return (
         <div id="web-shop">
             <h1>BuyBee</h1>
-
             <div id="products">
-                <div>
-                    <h3>Products list</h3>
-                    <ProductTable
-                        products={products}
-                        onEdit={startEdit}
-                        onDelete={deleteProduct}
-                    />
+                <h2>Products list</h2>
+
+                <div className="buttons-row">
+                    <button className="Send" onClick={showForm}>
+                        Add Product
+                    </button>
                 </div>
 
-                <p>
-                    <button className="dodaj" onClick={showForm}>
-                        Dodaj
-                    </button>
-                </p>
+                <ProductTable
+                    products={products}
+                    selectedProductId={selectedProductId}
+                    onRowClick={handleRowClick}
+                />
 
                 {(mode === "CREATE" || mode === "EDIT") && (
                     <ProductForm

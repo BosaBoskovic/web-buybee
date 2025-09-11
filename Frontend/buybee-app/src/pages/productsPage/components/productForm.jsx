@@ -18,16 +18,16 @@ export default function ProfuctForm({
         let error = "";
 
         if (field === "name") {
-            if (!value.trim()) error = "Naziv je obavezan.";
+            if (!value.trim()) error = "Name is required.";
         }
 
         if (field === "price") {
             if (!value || isNaN(value) || Number(value) <= 0)
-                error = "Cena mora biti veća od 0.";
+                error = "The price must be positive number.";
         }
 
         if (field === "description") {
-            if (!value.trim()) error = "Opis je obavezan.";
+            if (!value.trim()) error = "Description is required.";
         }
 
         setErrors((prev) => {
@@ -74,7 +74,7 @@ export default function ProfuctForm({
             <table>
                 <tbody>
                     <tr>
-                        <td>Naziv</td>
+                        <td>Name</td>
                         <td>
                             <input
                                 type="text"
@@ -90,7 +90,7 @@ export default function ProfuctForm({
                         </td>
                     </tr>
                     <tr>
-                        <td>Cena</td>
+                        <td>Price</td>
                         <td>
                             <input
                                 type="number"
@@ -106,7 +106,7 @@ export default function ProfuctForm({
                         </td>
                     </tr>
                     <tr>
-                        <td>Opis</td>
+                        <td>Description</td>
                         <td>
                             <input
                                 type="text"
@@ -122,36 +122,36 @@ export default function ProfuctForm({
                         </td>
                     </tr>
                     <tr>
-                        <td>Kategorija</td>
+                        <td>Category</td>
                         <td>
                             <select
                                 name="category"
                                 onChange={handleChange}
                                 value={selectedProduct.category}
                             >
-                                <option value="clothes">Odeća</option>
-                                <option value="cars">Automobil</option>
-                                <option value="books">Book</option>
-                                <option value="computers">Računari</option>
-                                <option value="furniture">Nameštaj</option>
+                                <option value="clothes">Clothes</option>
+                                <option value="cars">Cars</option>
+                                <option value="books">Books</option>
+                                <option value="computers">Computers</option>
+                                <option value="furniture">Furniture</option>
                             </select>
                         </td>
                     </tr>
                     <tr>
-                        <td>Tip prodaje</td>
+                        <td>Sale Type</td>
                         <td>
                             <select
-                                name="saleTypes"
+                                name="saleType"
                                 onChange={handleChange}
-                                value={selectedProduct.saleTypes}
+                                value={selectedProduct.saleType}
                             >
-                                <option value="fixedPrice">Fiksna cena</option>
-                                <option value="auction">Akcija</option>
+                                <option value="fixedPrice">Fixed Price</option>
+                                <option value="auction">Auction</option>
                             </select>
                         </td>
                     </tr>
                     <tr>
-                        <td>Datum objavljivanja</td>
+                        <td>Date Posted</td>
                         <td>
                             <input
                                 type="date"
@@ -166,7 +166,7 @@ export default function ProfuctForm({
                             <input
                                 className="submit-dugme"
                                 type="submit"
-                                value={mode === "EDIT" ? "Izmeni" : "Pošalji"}
+                                value={mode === "EDIT" ? "Izmeni" : "Send"}
                                 disabled={Object.keys(errors).length > 0}
                             />
                         </td>
