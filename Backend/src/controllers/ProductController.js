@@ -5,13 +5,12 @@ const { getNextId } = require("../utils/idHelper");
 const productsFilePath = path.join(__dirname, "../../data/products.json");
 
 exports.addProduct = (req, res) => {
-    const { name, description, category, price, saleType, datePosted } =
-        req.body;
+    const { name, description, category, price, saleType } = req.body;
 
     const products = readJSON(productsFilePath);
 
     const id = getNextId(products);
-
+    const datePosted = new Date().toLocaleDateString("sr-RS");
     const newProduct = {
         id,
         name,
@@ -49,15 +48,13 @@ exports.updateProduct = (req, res) => {
     const id = parseInt(req.params.id);
     let product = products.find((p) => p.id === id);
 
-    const { name, description, category, price, saleType, datePosted } =
-        req.body;
+    const { name, description, category, price, saleType } = req.body;
 
     product.name = name;
     product.description = description;
     product.category = category;
     product.price = price;
     product.saleType = saleType;
-    product.datePosted = datePosted;
 
     products = products.map((p) => (p.id === id ? product : p));
     writeJSON(productsFilePath, products);
