@@ -31,14 +31,14 @@ class User {
 }
 
 class Product {
-    constructor(id, name, description, category, price, saleType, datePosted) {
+    constructor(id, name, description, category, price, saleType) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.category = category;
         this.price = price;
         this.saleType = saleType;
-        this.datePosted = datePosted;
+        this.datePosted = new Date().toLocaleDateString("sr-RS");
     }
 }
 

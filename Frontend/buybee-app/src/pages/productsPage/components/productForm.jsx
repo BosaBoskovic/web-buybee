@@ -147,17 +147,6 @@ export default function ProfuctForm({
                         </td>
                     </tr>
                     <tr>
-                        <td>Date Posted</td>
-                        <td>
-                            <input
-                                type="date"
-                                name="datePosted"
-                                value={selectedProduct.datePosted}
-                                onChange={handleChange}
-                            ></input>
-                        </td>
-                    </tr>
-                    <tr>
                         <td colSpan={3}>
                             <input
                                 className="submit-dugme"
