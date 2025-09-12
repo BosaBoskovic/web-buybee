@@ -41,21 +41,7 @@ export default function ProductsPage() {
                         payload: response.data,
                     });
                 });
-        } else if (mode === "EDIT") {
-            axios
-                .put(
-                    `http://localhost:5000/products/${selectedProduct.id}`,
-                    selectedProduct
-                )
-                .then((response) => {
-                    alert("Proizvod uspešno izmenjen");
-                    setMode("BROWSE");
-                    dispatch({
-                        type: productActions.UPDATE,
-                        payload: response.data,
-                    });
-                });
-        }
+        } 
     };
 
     const handleRowClick = (product) => {
@@ -71,7 +57,7 @@ export default function ProductsPage() {
                     <>
                         <h2>Products list</h2>
 
-                        <div className="buttons-row">
+                        <div>
                             <button className="Send" onClick={showForm}>
                                 Add Product
                             </button>
@@ -85,7 +71,7 @@ export default function ProductsPage() {
                     </>
                 )}
 
-                {(mode === "CREATE" || mode === "EDIT") && (
+                {(mode === "CREATE") && (
                     <div className="form-wrapper">
                         <ProductForm
                             className="form"

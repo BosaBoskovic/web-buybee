@@ -1,10 +1,9 @@
 import "./ProductTable.css";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function ProductTable({
     products,
     selectedProductId,
-    onRowClick,
 }) {
     const navigate = useNavigate();
     if (products.length === 0) {

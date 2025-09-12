@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import "./productForm.css";
 
@@ -10,10 +10,6 @@ export default function ProfuctForm({
 }) {
     const [errors, setErrors] = useState({});
 
-    /*useEffect(() => {
-        setErrors({});
-    }, [selectedProduct]);
-*/
     const validateField = (field, value) => {
         let error = "";
 
@@ -51,7 +47,7 @@ export default function ProfuctForm({
     };
 
     const handleFormSubmit = (e) => {
-        e.preventDefault();
+        e.preventDefault(); //sprečava reload stranice
 
         validateField("name", selectedProduct.name);
         validateField("price", selectedProduct.price);

@@ -1,5 +1,3 @@
-const Product = require("../models/models");
-
 const path = require("path");
 const { readJSON, writeJSON } = require("../utils/fileHelper");
 const { getNextId } = require("../utils/idHelper");

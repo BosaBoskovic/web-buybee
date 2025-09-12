@@ -4,7 +4,7 @@
     "name": "Rozi bicikl",
     "description": "savrsen za svaku devojcicu",
     "category": "cars",
-    "price": "400",
+    "price": "408",
     "saleType": "fixedPrice",
     "datePosted": "2025-11-11"
   },
@@ -70,5 +70,50 @@
     "price": "321",
     "datePosted": "2025-09-10",
     "saleType": "auction"
+  },
+  {
+    "id": 11,
+    "name": "Voda",
+    "description": "567fghj",
+    "category": "cars",
+    "price": "567",
+    "saleType": "auction",
+    "datePosted": "2025-09-11"
+  },
+  {
+    "id": 12,
+    "name": "Voda",
+    "description": "fgh",
+    "category": "clothes",
+    "price": "567",
+    "saleType": "fixedPrice",
+    "datePosted": "2025-09-11"
+  },
+  {
+    "id": 13,
+    "name": "ghjk",
+    "description": "8",
+    "category": "books",
+    "price": "8",
+    "saleType": "fixedPrice",
+    "datePosted": "2025-09-26"
+  },
+  {
+    "id": 14,
+    "name": "Voda",
+    "description": "hjk",
+    "category": "clothes",
+    "price": "6789",
+    "saleType": "fixedPrice",
+    "datePosted": ""
+  },
+  {
+    "id": 15,
+    "name": "Voda",
+    "description": "fghj",
+    "category": "clothes",
+    "price": "990",
+    "saleType": "fixedPrice",
+    "datePosted": ""
   }
 ]
