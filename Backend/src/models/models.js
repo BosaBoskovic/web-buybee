@@ -31,7 +31,7 @@ class User {
 }
 
 class Product {
-    constructor(id, name, description, category, price, saleType) {
+    constructor(id, name, description, category, price, saleType, deleted) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -39,6 +39,7 @@ class Product {
         this.price = price;
         this.saleType = saleType;
         this.datePosted = new Date().toLocaleDateString("sr-RS");
+        this.deleted = deleted;
     }
 }
 

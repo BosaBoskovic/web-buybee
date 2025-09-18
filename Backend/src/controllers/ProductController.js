@@ -10,6 +10,7 @@ exports.addProduct = (req, res) => {
     const products = readJSON(productsFilePath);
 
     const id = getNextId(products);
+    const deleted = false;
     const datePosted = new Date().toLocaleDateString("sr-RS");
     const newProduct = {
         id,
@@ -19,6 +20,7 @@ exports.addProduct = (req, res) => {
         price,
         saleType,
         datePosted,
+        deleted,
     };
 
     products.push(newProduct);
@@ -28,7 +30,9 @@ exports.addProduct = (req, res) => {
 };
 
 exports.getAllProducts = (req, res) => {
-    const products = readJSON(productsFilePath);
+    let products = readJSON(productsFilePath);
+
+    products = products.filter((p) => !p.deleted);
 
     res.status(200).json(products);
 };
@@ -71,7 +75,10 @@ exports.deleteProduct = (req, res) => {
         return res.status(404).json({ message: "product not found." });
     }
 
-    products = products.filter((p) => p.id !== id);
+    const product = products.find((p) => p.id === id);
+    product.deleted = true;
+
+    products = products.map((p) => (p.id === id ? product : p));
 
     writeJSON(productsFilePath, products);
 
