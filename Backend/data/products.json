@@ -6,7 +6,8 @@
     "category": "cars",
     "price": "408",
     "saleType": "fixedPrice",
-    "datePosted": "2025-11-11"
+    "datePosted": "2025-11-11",
+    "deleted": false
   },
   {
     "id": 2,
@@ -15,16 +16,18 @@
     "category": "books",
     "price": "100",
     "saleType": "fixedPrice",
-    "datePosted": "2025-09-10"
+    "datePosted": "2025-09-10",
+    "deleted": false
   },
   {
     "id": 3,
     "name": "Dress",
     "description": "S broj u zelenoj boji",
     "category": "clothes",
-    "price": "850",
-    "saleType": "auction",
-    "datePosted": "2025-09-10"
+    "price": "950",
+    "saleType": "fixedPrice",
+    "datePosted": "2025-09-10",
+    "deleted": false
   },
   {
     "id": 4,
@@ -33,7 +36,8 @@
     "category": "cars",
     "price": "1234567890",
     "saleType": "fixedPrice",
-    "datePosted": "2025-09-10"
+    "datePosted": "2025-09-10",
+    "deleted": true
   },
   {
     "id": 5,
@@ -42,7 +46,8 @@
     "category": "computers",
     "price": "100000",
     "datePosted": "2025-09-11",
-    "saleType": "fixedPrice"
+    "saleType": "fixedPrice",
+    "deleted": false
   },
   {
     "id": 6,
@@ -51,7 +56,8 @@
     "category": "furniture",
     "price": "15000",
     "datePosted": "2025-09-25",
-    "saleType": "auction"
+    "saleType": "auction",
+    "deleted": false
   },
   {
     "id": 10,
@@ -60,6 +66,7 @@
     "category": "books",
     "price": "321",
     "datePosted": "2025-09-10",
-    "saleType": "auction"
+    "saleType": "auction",
+    "deleted": false
   }
 ]
