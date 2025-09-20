@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route } from "react-router-dom";
 import ProductPage from "./pages/productsPage/productPage.jsx";
 import ProductDetails from "./pages/productsPage/components/productDetails.jsx";
+import UsersPage from "./pages/userPage/userPage.jsx";
 
 import "./App.css";
 
@@ -11,6 +12,7 @@ function App() {
                 <Routes>
                     <Route path="/products" element={<ProductPage />} />
                     <Route path="/products/:id" element={<ProductDetails />} />
+                    <Route path="/users" element={<UsersPage />} />
                 </Routes>
             </HashRouter>
         </div>

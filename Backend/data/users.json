@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Nadja",
+    "surname": "Funduk",
+    "username": "nadja",
+    "email": "funduk.nadjaa@gmail.com",
+    "phone": "+381606231990",
+    "password": "nadja",
+    "role": "Prodavac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
+  }
+]
