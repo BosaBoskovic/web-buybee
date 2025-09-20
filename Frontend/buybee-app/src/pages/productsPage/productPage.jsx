@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import ProductForm from "./components/productForm";
 import ProductTable from "./components/productTable";
 import { productActions, productsReducer } from "./productsReducer";
@@ -12,6 +13,7 @@ export default function ProductsPage() {
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [selectedProductId, setSelectedProductId] = useState(null);
     const productsList = useProductsList();
+    const navigate = useNavigate();
 
     useEffect(() => {
         dispatch({ type: productActions.SET, payload: productsList || [] });
@@ -41,7 +43,7 @@ export default function ProductsPage() {
                         payload: response.data,
                     });
                 });
-        } 
+        }
     };
 
     const handleRowClick = (product) => {
@@ -52,6 +54,11 @@ export default function ProductsPage() {
     return (
         <div id="web-shop">
             <h1>BuyBee</h1>
+            <div className="header-buttons">
+                <button onClick={() => navigate("/users")}>
+                    Login / Register
+                </button>
+            </div>
             <div id="products">
                 {mode == "BROWSE" && (
                     <>
@@ -71,7 +78,7 @@ export default function ProductsPage() {
                     </>
                 )}
 
-                {(mode === "CREATE") && (
+                {mode === "CREATE" && (
                     <div className="form-wrapper">
                         <ProductForm
                             className="form"

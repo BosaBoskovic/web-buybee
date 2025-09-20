@@ -11,7 +11,9 @@ class User {
         profilePicture,
         description,
         role,
-        blocked,
+        blocked = false,
+        products = [],
+        reviews = [],
         averageGrade
     ) {
         this.id = id;
@@ -24,21 +26,44 @@ class User {
         this.birthDate = birthDate;
         this.profilePicture = profilePicture;
         this.description = description;
-        this.role = role;
+        this.role = role; //Customer, Seller, Admin
         this.blocked = blocked;
+        this.products = products;
+        this.reviews = reviews;
         this.averageGrade = averageGrade;
     }
 }
 
 class Product {
-    constructor(id, name, description, category, price, saleType, deleted) {
+    constructor(
+        id,
+        name,
+        description,
+        category, //fixedPrice, auction
+        price,
+        saleType,
+        seller,
+        location,
+        offers = [],
+        status = "InProgress", //InProgress, Sold, Declined, Canceled
+        reviewedByCustomer = false,
+        reviewedBySeller = false,
+        deleted
+    ) {
         this.id = id;
         this.name = name;
         this.description = description;
+        this.image = image;
         this.category = category;
         this.price = price;
         this.saleType = saleType;
         this.datePosted = new Date().toLocaleDateString("sr-RS");
+        this.seller = seller;
+        this.location = location;
+        this.offers = offers;
+        this.status = status;
+        this.reviewedByCustomer = reviewedByCustomer;
+        this.reviewedBySeller = reviewedBySeller;
         this.deleted = deleted;
     }
 }
@@ -51,6 +76,9 @@ class Location {
         this.street = street;
         this.city = city;
         this.postalCode = postalCode;
+    }
+    getFullAddress() {
+        return `${this.street}, ${this.city}, ${this.postalCode}`;
     }
 }
 
@@ -70,20 +98,26 @@ class Offer {
 }
 
 class Rating {
-    constructor(id, grade, comment, date, user) {
+    constructor(id, grade, comment, user) {
         this.id = id;
         this.grade = grade;
         this.comment = comment;
-        this.date = date;
+        this.date = new Date().toLocaleDateString("sr-RS");
         this.user = user;
     }
 }
 
 class ReportUser {
-    constructor(id, reason, date, reportingUser, reportedUser, status) {
+    constructor(
+        id,
+        reason,
+        reportingUser,
+        reportedUser,
+        status = "Pending" /*Pending, Declined, Accepted*/
+    ) {
         this.id = id;
         this.reason = reason;
-        this.date = date;
+        this.date = new Date().toLocaleDateString("sr-RS");
         this.reportedUser = reportedUser;
         this.reportingUser = reportingUser;
         this.status = status;
