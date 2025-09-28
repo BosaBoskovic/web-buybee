@@ -12,11 +12,14 @@ export default function ProductsPage() {
     const [mode, setMode] = useState("BROWSE");
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [selectedProductId, setSelectedProductId] = useState(null);
+    const [user, setUser] = useState(() => {
+        return JSON.parse(localStorage.getItem("loggedUser"));
+    });
     const productsList = useProductsList();
     const navigate = useNavigate();
 
     const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
-    const isSeller = loggedUser?.role === "Prodavac";
+    const isSeller = user?.role === "Prodavac";
 
     useEffect(() => {
         dispatch({ type: productActions.SET, payload: productsList || [] });
@@ -93,19 +96,34 @@ export default function ProductsPage() {
         setSelectedProductId(product.id);
     };
 
+    const handleLogout = () => {
+        localStorage.removeItem("loggedUser");
+        setUser(null);
+    };
+
     return (
         <div id="web-shop">
             <h1>BuyBee</h1>
             <div className="header-buttons">
-                <button onClick={() => navigate("/users")}>
-                    Login / Register
-                </button>
-                <button
-                    onClick={() => navigate(`/users/profile/${loggedUser?.id}`)}
-                >
-                    Pogledaj profil
-                </button>
+                {!user && (
+                    <button onClick={() => navigate("/users")}>
+                        Login / Register
+                    </button>
+                )}
+                {user && (
+                    <>
+                        <button
+                            onClick={() =>
+                                navigate(`/users/profile/${user.id}`)
+                            }
+                        >
+                            Pogledaj profil
+                        </button>
+                        <button onClick={handleLogout}>Logout</button>
+                    </>
+                )}
             </div>
+
             <div id="products">
                 {mode == "BROWSE" && (
                     <>

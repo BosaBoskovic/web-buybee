@@ -27,7 +27,7 @@ export default function ProfuctForm({
         }
 
         if (field === "image") {
-            if (!value.trim()) error = "Image URL is required.";
+            if (!value.trim()) error = "Image is required.";
         }
 
         if (field === "location") {
@@ -52,6 +52,27 @@ export default function ProfuctForm({
         setSelectedProduct((prev) => ({ ...prev, [name]: value }));
 
         validateField(name, value);
+    };
+
+    const handleFilesChange = (e) => {
+        const files = Array.from(e.target.files);
+        files.forEach((file) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                setSelectedProduct((prev) => ({
+                    ...prev,
+                    images: [...(prev.images || []), reader.result],
+                }));
+            };
+            reader.readAsDataURL(file);
+        });
+    };
+
+    const removeImage = (index) => {
+        setSelectedProduct((prev) => ({
+            ...prev,
+            images: prev.images.filter((_, i) => i !== index),
+        }));
     };
 
     const handleFormSubmit = (e) => {
@@ -126,37 +147,66 @@ export default function ProfuctForm({
                         </td>
                     </tr>
                     <tr>
-                        <td>Image URL</td>
+                        <td>Images</td>
                         <td>
                             <input
-                                type="text"
-                                name="image"
-                                value={selectedProduct.image || ""}
-                                onChange={handleChange}
+                                type="file"
+                                accept="image/*"
+                                multiple
+                                onChange={handleFilesChange}
                             />
-                            {errors.image && (
+                            {errors.images && (
                                 <div style={{ color: "red" }}>
-                                    {errors.image}
+                                    {errors.images}
                                 </div>
                             )}
+
+                            <div
+                                style={{
+                                    display: "flex",
+                                    gap: "10px",
+                                    marginTop: "10px",
+                                    flexWrap: "wrap",
+                                }}
+                            >
+                                {selectedProduct.images?.map((img, index) => (
+                                    <div
+                                        key={index}
+                                        style={{ position: "relative" }}
+                                    >
+                                        <img
+                                            src={img}
+                                            alt={`Preview ${index + 1}`}
+                                            style={{
+                                                width: "100px",
+                                                height: "100px",
+                                                objectFit: "cover",
+                                            }}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => removeImage(index)}
+                                            style={{
+                                                position: "absolute",
+                                                top: 0,
+                                                right: 0,
+                                                background: "red",
+                                                color: "white",
+                                                border: "none",
+                                                borderRadius: "50%",
+                                                width: "20px",
+                                                height: "20px",
+                                                cursor: "pointer",
+                                            }}
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
                         </td>
                     </tr>
-                    <tr>
-                        <td>Location</td>
-                        <td>
-                            <input
-                                type="text"
-                                name="location"
-                                value={selectedProduct.location || ""}
-                                onChange={handleChange}
-                            />
-                            {errors.location && (
-                                <div style={{ color: "red" }}>
-                                    {errors.location}
-                                </div>
-                            )}
-                        </td>
-                    </tr>
+
                     <tr>
                         <td>Category</td>
                         <td>
