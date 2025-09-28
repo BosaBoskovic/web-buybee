@@ -33,7 +33,10 @@ exports.register = (req, res) => {
         username,
         email,
         phone,
-        password, // kasnije možemo ubaciti bcrypt da se šifruje
+        password, //kasnije možemo ubaciti bcrypt da se šifruje
+        birthDate: null,
+        profilePicture:"",
+        description:"",
         role, // "Kupac" ili "Prodavac"
         blocked: false,
         products: [],
@@ -68,4 +71,62 @@ exports.login = (req, res) => {
     }
 
     res.status(200).json({ message: "Uspešno prijavljivanje!", user });
+};
+
+exports.updateProfile = (req, res) => {
+    const userId = parseInt(req.params.id);
+    let users = readJSON(usersFilePath);
+
+    let user = users.find((u) => u.id === userId);
+    if (!user) {
+        return res.status(404).json({ message: "Korisnik nije pronađen." });
+    }
+    
+    if (req.user.id !== userId) {
+        return res.status(403).json({ message: "Ne možete menjati tuđi profil." });
+    }
+    const {
+        name,
+        surname,
+        phone,
+        birthDate,
+        description,
+        profilePicture,
+        username,
+        email,
+        password,          // nova lozinka
+        currentPassword    // za potvrdu
+    } = req.body;
+
+    // ako menja osetljive podatke → proveri currentPassword
+    if ((username && username !== user.username) ||
+        (email && email !== user.email) ||
+        (password && password !== user.password)) {
+
+        if (!currentPassword) {
+            return res.status(400).json({ message: "Unesite trenutnu lozinku." });
+        }
+        if (currentPassword !== user.password) {
+            return res.status(401).json({ message: "Pogrešna trenutna lozinka." });
+        }
+    }
+
+    // ažuriranje osnovnih podataka
+    if (name) user.name = name;
+    if (surname) user.surname = surname;
+    if (phone) user.phone = phone;
+    if (birthDate) user.birthDate = birthDate;
+    if (description) user.description = description;
+    if (profilePicture) user.profilePicture = profilePicture;
+
+    // ažuriranje osetljivih podataka
+    if (username) user.username = username;
+    if (email) user.email = email;
+    if (password) user.password = password;
+
+    // snimi nazad u fajl
+    users = users.map((u) => (u.id === userId ? user : u));
+    writeJSON(usersFilePath, users);
+
+    res.status(200).json({ message: "Profil uspešno ažuriran!", user });
 };
