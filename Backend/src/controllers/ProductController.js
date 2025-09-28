@@ -219,17 +219,32 @@ exports.buyProduct = (req, res) => {
 
 exports.approvePurchase = (req, res) => {
     const products = readJSON(productsFilePath);
-    const productId = parseInt(req.params.id);
+    const users = readJSON(usersFilePath);
 
+    const productId = parseInt(req.params.id);
     const product = products.find(p => p.id === productId);
+
     if (!product) return res.status(404).json({ message: "Proizvod nije pronađen." });
     if (product.status !== "Obrada") return res.status(400).json({ message: "Kupovina nije u statusu Obrada." });
 
+    const buyer = users.find(u => u.id === product.buyerId);
+    if (!buyer) return res.status(404).json({ message: "Kupac nije pronađen." });
+
+    // Promeni status proizvoda
     product.status = "Sold";
 
+    // Dodaj proizvod u listu proizvoda kupca
+    if (!buyer.products) buyer.products = [];
+    if (!buyer.products.includes(product.id)) {
+        buyer.products.push(product.id);
+    }
+
     writeJSON(productsFilePath, products);
-    res.status(200).json({ message: "Kupovina odobrena.", product });
+    writeJSON(usersFilePath, users);
+
+    res.status(200).json({ message: "Kupovina odobrena i proizvod dodat kupcu.", product });
 };
+
 
 exports.rejectPurchase = (req, res) => {
     const products = readJSON(productsFilePath);

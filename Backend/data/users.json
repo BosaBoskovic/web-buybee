@@ -9,7 +9,9 @@
     "password": "nadja",
     "role": "Prodavac",
     "blocked": false,
-    "products": [],
+    "products": [
+      14
+    ],
     "reviews": [],
     "averageGrade": 0,
     "description": "Nadja je naj"
@@ -25,9 +27,11 @@
     "birthDate": "2002-11-22",
     "profilePicture": "",
     "description": "Bosa je naj",
-    "role": "Prodavac",
+    "role": "Kupac",
     "blocked": false,
-    "products": [],
+    "products": [
+      15
+    ],
     "reviews": [],
     "averageGrade": 0
   }

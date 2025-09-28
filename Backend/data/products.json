@@ -20,7 +20,7 @@
     "rejectionReason": "",
     "location": "Beograd",
     "offers": [],
-    "status": "Sold"
+    "status": "InProgress"
   },
   {
     "id": 12,
@@ -36,14 +36,14 @@
     "datePosted": "28. 9. 2025.",
     "deleted": false,
     "seller": {
-      "id": 3,
-      "username": "marko"
+      "id": 1,
+      "username": "nadja"
     },
     "buyerId": null,
     "rejectionReason": "",
     "location": "Novi Sad",
     "offers": [],
-    "status": "Canceled"
+    "status": "InProgress"
   },
   {
     "id": 13,
@@ -59,8 +59,8 @@
     "datePosted": "28. 9. 2025.",
     "deleted": false,
     "seller": {
-      "id": 4,
-      "username": "jovana"
+      "id": 1,
+      "username": "nadja"
     },
     "buyerId": null,
     "rejectionReason": "",
@@ -78,8 +78,56 @@
         "id": 2,
         "price": 3300,
         "customerId": 2
+      },
+      {
+        "id": 3,
+        "price": 3400,
+        "customerId": 2
       }
     ],
     "status": "InProgress"
+  },
+  {
+    "id": 14,
+    "name": "Dress",
+    "description": "m",
+    "image": "m",
+    "category": {
+      "id": 1,
+      "name": "Clothes"
+    },
+    "price": "1",
+    "saleType": "fixedPrice",
+    "datePosted": "28. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": "m",
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 15,
+    "name": "a",
+    "description": "aaa",
+    "image": "kkk",
+    "category": {
+      "id": 1,
+      "name": "Clothes"
+    },
+    "price": "1",
+    "saleType": "fixedPrice",
+    "datePosted": "28. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": "aa",
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
   }
 ]
