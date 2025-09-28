@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import UserForm from "./components/UserForm";
+import UserForm from "./components/userForm";
 import { useNavigate } from "react-router-dom";
 //import "./UsersPage.css";
 
@@ -40,7 +40,12 @@ export default function UsersPage() {
                 .then((response) => {
                     alert("Prijava uspešna!");
                     console.log("Ulogovani korisnik:", response.data.user);
-                    navigate("/products");
+                     // **Čuvanje logovanog korisnika**
+                    localStorage.setItem("loggedUser",
+                    JSON.stringify(response.data.user)
+        );
+
+        navigate("/products");
                 })
                 .catch((err) => {
                     alert(

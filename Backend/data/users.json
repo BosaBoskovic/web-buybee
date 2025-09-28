@@ -13,5 +13,22 @@
     "reviews": [],
     "averageGrade": 0,
     "description": "Nadja je naj"
+  },
+  {
+    "id": 2,
+    "name": "Bosa",
+    "surname": "Boskovic",
+    "username": "bosa",
+    "email": "boskovic.bosa22@gmail.com",
+    "phone": "+381629661256",
+    "password": "bosa",
+    "birthDate": "2002-11-22",
+    "profilePicture": "",
+    "description": "Bosa je naj",
+    "role": "Prodavac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
   }
 ]
