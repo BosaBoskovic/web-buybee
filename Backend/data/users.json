@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "name": "Nadja",
+    "name": "Nadjaa",
     "surname": "Funduk",
     "username": "nadja",
     "email": "funduk.nadjaa@gmail.com",
@@ -11,6 +11,7 @@
     "blocked": false,
     "products": [],
     "reviews": [],
-    "averageGrade": 0
+    "averageGrade": 0,
+    "description": "Nadja je naj"
   }
 ]
