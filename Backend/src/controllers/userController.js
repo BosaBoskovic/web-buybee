@@ -69,3 +69,46 @@ exports.login = (req, res) => {
 
     res.status(200).json({ message: "Uspešno prijavljivanje!", user });
 };
+
+//Pregled profila drugih korisnika
+exports.getUserProfile = (req, res) => {
+    const users = readJSON(usersFilePath);
+    const products = readJSON(path.join(__dirname, "../../data/products.json"));
+
+    const userId = parseInt(req.params.id);
+    const user = users.find((u) => u.id === userId);
+
+    if (!user) {
+        return res.status(404).json({ message: "Korisnik nije pronađen." });
+    }
+
+    let userProducts = [];
+    let userReviews = user.reviews || [];
+
+    if (user.role === "Prodavac") {
+        userProducts = products.filter(
+            (p) => p.seller?.id === user.id && !p.deleted
+        );
+    } else if (user.role === "Kupac") {
+        userProducts = products.filter(
+            (p) => user.products.includes(p.id) && !p.deleted
+        );
+    }
+
+    const profile = {
+        id: user.id,
+        name: user.name,
+        surname: user.surname,
+        username: user.username,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+        profilePicture: user.profilePicture || null,
+        description: user.description || "",
+        products: userProducts,
+        reviews: userReviews,
+        averageGrade: user.averageGrade,
+    };
+
+    res.status(200).json(profile);
+};
