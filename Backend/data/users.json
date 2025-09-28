@@ -30,6 +30,8 @@
     "role": "Kupac",
     "blocked": false,
     "products": [
+      13,
+      14,
       15
     ],
     "reviews": [],

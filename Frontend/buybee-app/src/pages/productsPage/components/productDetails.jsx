@@ -13,8 +13,6 @@ export default function ProductDetails() {
     const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
     const [showRejectInput, setShowRejectInput] = useState(false);
     const [rejectionReason, setRejectionReason] = useState("");
-
-    
     const [offerPrice, setOfferPrice] = useState("");
 
     const userId = localStorage.getItem("userId") || 2;
@@ -93,7 +91,6 @@ export default function ProductDetails() {
             });
     };
 
-
     const handleBuy = () => {
         axios
             .post(`http://localhost:5000/products/${id}/buy`, { userId })
@@ -104,7 +101,7 @@ export default function ProductDetails() {
             .catch((err) => alert("Greška: " + err.response?.data?.message));
     };
 
-    const handleCancel = () => {
+     const handleCancel = () => {
         if (product.saleType === "fixedPrice") {
             // samo resetuj status
             axios
@@ -160,11 +157,10 @@ export default function ProductDetails() {
     
     const getCurrentPrice = () => {
         if (product.saleType === "auction" && product.offers?.length > 0) {
-            return Math.max(...product.offers.map(o => o.price));
+            return Math.max(...product.offers.map((o) => o.price));
         }
         return product.price;
-    }; 
-
+    };
     if (loading) return <div>Loading...</div>;
     if (!product) return <div>Product is not found.</div>;
 
@@ -186,20 +182,32 @@ export default function ProductDetails() {
                 >
                     All products
                 </button>
-                <button
-                    className="Update"
-                    onClick={() => setMode(mode === "EDIT" ? "VIEW" : "EDIT")}
-                >
-                    {mode === "EDIT" ? "Otkaži" : "Update"}
-                </button>
-                <button className="Delete" onClick={handleDelete}>
-                    Delete
-                </button>
-                {canEndAuction && (
-                    <button className="EndAuction" onClick={handleEndAuction}>
-                        Završi aukciju
-                    </button>
-                )}
+                {loggedUser?.role === "Prodavac" &&
+                    loggedUser.id === product.seller.id && (
+                        <>
+                            <button
+                                className="Update"
+                                onClick={() =>
+                                    setMode(mode === "EDIT" ? "VIEW" : "EDIT")
+                                }
+                            >
+                                {mode === "EDIT" ? "Otkaži" : "Update"}
+                            </button>
+
+                            <button className="Delete" onClick={handleDelete}>
+                                Delete
+                            </button>
+
+                            {canEndAuction && (
+                                <button
+                                    className="EndAuction"
+                                    onClick={handleEndAuction}
+                                >
+                                    Završi aukciju
+                                </button>
+                            )}
+                        </>
+                    )}
             </div>
 
             {mode === "VIEW" ? (
@@ -217,7 +225,7 @@ export default function ProductDetails() {
                     <p>
                         <strong>Sale Type:</strong> {product.saleType}
                     </p>
-                    {loggedUser?.role === "Kupac" && product.status === "Obrada" && product.buyerId === loggedUser.id && (
+{loggedUser?.role === "Kupac" && product.status === "Obrada" && product.buyerId === loggedUser.id && (
                         <button onClick={handleCancel}>Cancel Purchase</button>
                     )}
 

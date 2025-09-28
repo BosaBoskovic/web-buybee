@@ -62,10 +62,20 @@
       "id": 1,
       "username": "nadja"
     },
-    "buyerId": null,
+    "buyerId": 2,
     "rejectionReason": "",
     "location": "Niš",
     "offers": [
+      {
+        "id": 3,
+        "price": 3400,
+        "customerId": 2
+      },
+      {
+        "id": 2,
+        "price": 3300,
+        "customerId": 2
+      },
       {
         "id": 1,
         "price": 3200,
@@ -73,10 +83,32 @@
           "id": 2,
           "username": "marko"
         }
-      },
+      }
+    ],
+    "status": "Sold"
+  },
+  {
+    "id": 14,
+    "name": "Voda",
+    "description": "lepa",
+    "image": "voda",
+    "category": {
+      "id": 3,
+      "name": "Drinks"
+    },
+    "price": "50",
+    "saleType": "auction",
+    "datePosted": "28. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": "Novi Sad",
+    "offers": [
       {
-        "id": 2,
-        "price": 3300,
+        "id": 1,
+        "price": 53,
         "customerId": 2
       },
       {
@@ -85,6 +117,54 @@
         "customerId": 2
       }
     ],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 15,
+    "name": "Haljina",
+    "description": "Crvena, XS velicina",
+    "image": "haljina.jpg",
+    "category": {
+      "id": 4,
+      "name": "Chlotes"
+    },
+    "price": "1000",
+    "saleType": "auction",
+    "datePosted": "28. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": "Beograd",
+    "offers": [
+      {
+        "id": 1,
+        "price": 1200,
+        "customerId": 2
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 16,
+    "name": "ljubicasti bicikl",
+    "description": "Moze da se vozi!",
+    "category": {
+      "id": 5,
+      "name": "Vehicles"
+    },
+    "price": "1200",
+    "saleType": "fixedPrice",
+    "datePosted": "28. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "offers": [],
     "status": "InProgress"
   },
   {
