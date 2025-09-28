@@ -1,7 +1,12 @@
 const express = require("express");
 const router = express.Router();
 
-const { register, login, updateProfile, getUserProfile } = require("../controllers/userController");
+const {
+    register,
+    login,
+    updateProfile,
+    getUserProfile,
+} = require("../controllers/UserController");
 
 const { requireLogin } = require("../middlewares/authMiddleware");
 
@@ -15,6 +20,7 @@ router.post("/login", login);
 router.put("/:id", requireLogin, updateProfile);
 
 // pregled profila drugih korisnika
-router.get("/:id", getUserProfile);
+router.get("/:id", requireLogin, getUserProfile);
+
 
 module.exports = router;

@@ -1,0 +1,24 @@
+.user-profile {
+    padding: 20px;
+}
+
+.basic-info img {
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.user-products,
+.user-reviews {
+    margin-top: 20px;
+}
+
+.user-products ul,
+.user-reviews ul {
+    list-style: none;
+    padding: 0;
+}
+
+.user-products li,
+.user-reviews li {
+    margin-bottom: 5px;
+}

@@ -15,11 +15,28 @@ export default function ProductsPage() {
     const productsList = useProductsList();
     const navigate = useNavigate();
 
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const isSeller = loggedUser?.role === "Prodavac";
+
     useEffect(() => {
         dispatch({ type: productActions.SET, payload: productsList || [] });
     }, [productsList]);
 
     const showForm = () => {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        const userId = loggedUser?.id;
+        const role = loggedUser?.role;
+
+        if (!userId) {
+            alert("Morate se ulogovati da biste dodali proizvod!");
+            navigate("/users");
+            return;
+        }
+
+        if (role !== "Prodavac") {
+            alert("Samo prodavci mogu da dodaju proizvode!");
+            return;
+        }
         setMode("CREATE");
         setSelectedProduct({
             name: "",
@@ -32,9 +49,28 @@ export default function ProductsPage() {
     };
 
     const handleSubmit = () => {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        const userId = loggedUser?.id;
+        const role = loggedUser?.role;
+
+        if (!userId) {
+            alert("Morate se ulogovati da biste dodali proizvod!");
+            navigate("/users");
+            return;
+        }
+
+        if (role !== "Prodavac") {
+            alert("Samo prodavci mogu da dodaju proizvode!");
+            return;
+        }
+
         if (mode === "CREATE") {
             axios
-                .post("http://localhost:5000/products", selectedProduct)
+                .post("http://localhost:5000/products", selectedProduct, {
+                    headers: {
+                        "user-id": userId,
+                    },
+                })
                 .then((response) => {
                     alert("Novi proizvod uspešno kreiran");
                     setMode("BROWSE");
@@ -42,6 +78,12 @@ export default function ProductsPage() {
                         type: productActions.ADD,
                         payload: response.data,
                     });
+                })
+                .catch((err) => {
+                    alert(
+                        err.response?.data?.message ||
+                            "Greška pri dodavanju proizvoda"
+                    );
                 });
         }
     };
@@ -58,6 +100,11 @@ export default function ProductsPage() {
                 <button onClick={() => navigate("/users")}>
                     Login / Register
                 </button>
+                <button
+                    onClick={() => navigate(`/users/profile/${loggedUser?.id}`)}
+                >
+                    Pogledaj profil
+                </button>
             </div>
             <div id="products">
                 {mode == "BROWSE" && (
@@ -65,9 +112,11 @@ export default function ProductsPage() {
                         <h2>Products list</h2>
 
                         <div>
-                            <button className="Send" onClick={showForm}>
-                                Add Product
-                            </button>
+                            {isSeller && (
+                                <button className="Send" onClick={showForm}>
+                                    Add Product
+                                </button>
+                            )}
                         </div>
 
                         <ProductTable

@@ -26,6 +26,14 @@ export default function ProfuctForm({
             if (!value.trim()) error = "Description is required.";
         }
 
+        if (field === "image") {
+            if (!value.trim()) error = "Image URL is required.";
+        }
+
+        if (field === "location") {
+            if (!value.trim()) error = "Location is required.";
+        }
+
         setErrors((prev) => {
             const newErrors = { ...prev };
             if (error) {
@@ -75,7 +83,7 @@ export default function ProfuctForm({
                             <input
                                 type="text"
                                 name="name"
-                                value={selectedProduct.name}
+                                value={selectedProduct.name || ""}
                                 onChange={handleChange}
                             />
                             {errors.name && (
@@ -118,28 +126,61 @@ export default function ProfuctForm({
                         </td>
                     </tr>
                     <tr>
-                        <td>Category</td>
+                        <td>Image URL</td>
                         <td>
-                            <select
-                                name="category"
+                            <input
+                                type="text"
+                                name="image"
+                                value={selectedProduct.image || ""}
                                 onChange={handleChange}
-                                value={selectedProduct.category}
-                            >
-                                <option value="clothes">Clothes</option>
-                                <option value="cars">Cars</option>
-                                <option value="books">Books</option>
-                                <option value="computers">Computers</option>
-                                <option value="furniture">Furniture</option>
-                            </select>
+                            />
+                            {errors.image && (
+                                <div style={{ color: "red" }}>
+                                    {errors.image}
+                                </div>
+                            )}
                         </td>
                     </tr>
+                    <tr>
+                        <td>Location</td>
+                        <td>
+                            <input
+                                type="text"
+                                name="location"
+                                value={selectedProduct.location || ""}
+                                onChange={handleChange}
+                            />
+                            {errors.location && (
+                                <div style={{ color: "red" }}>
+                                    {errors.location}
+                                </div>
+                            )}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Category</td>
+                        <td>
+                            <input
+                                type="text"
+                                name="category"
+                                value={selectedProduct.category || ""}
+                                onChange={handleChange}
+                            />
+                            {errors.category && (
+                                <div style={{ color: "red" }}>
+                                    {errors.category}
+                                </div>
+                            )}
+                        </td>
+                    </tr>
+
                     <tr>
                         <td>Sale Type</td>
                         <td>
                             <select
                                 name="saleType"
                                 onChange={handleChange}
-                                value={selectedProduct.saleType}
+                                value={selectedProduct.saleType || "fixedPrice"}
                             >
                                 <option value="fixedPrice">Fixed Price</option>
                                 <option value="auction">Auction</option>

@@ -68,6 +68,7 @@ class Product {
 
         this.buyerId = null;       
         this.rejectReason = "";   
+
     }
 }
 

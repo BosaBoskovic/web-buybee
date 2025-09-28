@@ -1,22 +1,26 @@
 const express = require("express");
 const router = express.Router();
 
-const { addProduct, getAllProducts, getProduct, updateProduct, deleteProduct, buyProduct, approvePurchase, rejectPurchase, cancelPurchase } = require("../controllers/ProductController");
+const { requireLogin } = require("../middlewares/authMiddleware");
+const { addProduct, getAllProducts, getProduct, updateProduct, deleteProduct, buyProduct, approvePurchase, rejectPurchase, cancelPurchase, endAuction, } = require("../controllers/ProductController");
 
 //dodavanje novog proizvoda
-router.post("/", addProduct);
+router.post("/", requireLogin, addProduct);
 
 //prikaz svih proizvoda
-router.get("/",getAllProducts);
+router.get("/", getAllProducts);
 
 //prikaz jednog proizvoda
-router.get("/:id",getProduct);
+router.get("/:id", getProduct);
 
 //izmena proizvoda
-router.put("/:id",updateProduct);
+router.put("/:id", updateProduct);
 
 //brisanje proizvoda
-router.delete("/:id",deleteProduct);
+router.delete("/:id", deleteProduct);
+
+//kraj aukcije
+router.post("/:id/end-auction", requireLogin, endAuction);
 
 //kupovina proizvoda
 router.post("/:id/buy", buyProduct);
