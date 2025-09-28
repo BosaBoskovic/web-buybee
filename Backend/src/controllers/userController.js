@@ -3,6 +3,7 @@ const { readJSON, writeJSON } = require("../utils/fileHelper");
 const { getNextId } = require("../utils/idHelper");
 
 const usersFilePath = path.join(__dirname, "../../data/users.json");
+const productsFilePath = path.join(__dirname, "../../data/products.json");
 
 // Registracija korisnika
 exports.register = (req, res) => {
@@ -35,8 +36,8 @@ exports.register = (req, res) => {
         phone,
         password, //kasnije možemo ubaciti bcrypt da se šifruje
         birthDate: null,
-        profilePicture:"",
-        description:"",
+        profilePicture: "",
+        description: "",
         role, // "Kupac" ili "Prodavac"
         blocked: false,
         products: [],
@@ -81,9 +82,11 @@ exports.updateProfile = (req, res) => {
     if (!user) {
         return res.status(404).json({ message: "Korisnik nije pronađen." });
     }
-    
+
     if (req.user.id !== userId) {
-        return res.status(403).json({ message: "Ne možete menjati tuđi profil." });
+        return res
+            .status(403)
+            .json({ message: "Ne možete menjati tuđi profil." });
     }
     const {
         name,
@@ -94,20 +97,25 @@ exports.updateProfile = (req, res) => {
         profilePicture,
         username,
         email,
-        password,          // nova lozinka
-        currentPassword    // za potvrdu
+        password, // nova lozinka
+        currentPassword, // za potvrdu
     } = req.body;
 
     // ako menja osetljive podatke → proveri currentPassword
-    if ((username && username !== user.username) ||
+    if (
+        (username && username !== user.username) ||
         (email && email !== user.email) ||
-        (password && password !== user.password)) {
-
+        (password && password !== user.password)
+    ) {
         if (!currentPassword) {
-            return res.status(400).json({ message: "Unesite trenutnu lozinku." });
+            return res
+                .status(400)
+                .json({ message: "Unesite trenutnu lozinku." });
         }
         if (currentPassword !== user.password) {
-            return res.status(401).json({ message: "Pogrešna trenutna lozinka." });
+            return res
+                .status(401)
+                .json({ message: "Pogrešna trenutna lozinka." });
         }
     }
 
@@ -130,13 +138,19 @@ exports.updateProfile = (req, res) => {
 
     res.status(200).json({ message: "Profil uspešno ažuriran!", user });
 };
-//Pregled profila drugih korisnika
+
+// Pregled profila drugih korisnika
 exports.getUserProfile = (req, res) => {
+    
+    if (!req.user) {
+        return res.status(401).json({ message: "Morate biti prijavljeni." });
+    }
+
     const users = readJSON(usersFilePath);
-    const products = readJSON(path.join(__dirname, "../../data/products.json"));
+    const products = readJSON(productsFilePath);
 
     const userId = parseInt(req.params.id);
-    const user = users.find((u) => u.id === userId);
+    const user = users.find(u => u.id === userId);
 
     if (!user) {
         return res.status(404).json({ message: "Korisnik nije pronađen." });
@@ -146,13 +160,15 @@ exports.getUserProfile = (req, res) => {
     let userReviews = user.reviews || [];
 
     if (user.role === "Prodavac") {
-        userProducts = products.filter(
-            (p) => p.seller?.id === user.id && !p.deleted
-        );
+        userProducts = products.filter(p => p.seller?.id === user.id && !p.deleted);
     } else if (user.role === "Kupac") {
-        userProducts = products.filter(
-            (p) => user.products.includes(p.id) && !p.deleted
-        );
+        userProducts = products.filter(p => user.products.includes(p.id) && !p.deleted);
+    }
+
+    let averageGrade = 0;
+    if (userReviews.length > 0) {
+        averageGrade = userReviews.reduce((sum, r) => sum + r.grade, 0) / userReviews.length;
+        averageGrade = parseFloat(averageGrade.toFixed(2)); 
     }
 
     const profile = {
@@ -167,7 +183,7 @@ exports.getUserProfile = (req, res) => {
         description: user.description || "",
         products: userProducts,
         reviews: userReviews,
-        averageGrade: user.averageGrade,
+        averageGrade,
     };
 
     res.status(200).json(profile);

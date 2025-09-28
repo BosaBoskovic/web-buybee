@@ -1,72 +1,104 @@
 [
-  {
-    "id": 1,
-    "name": "Rozi bicikl",
-    "description": "savrsen za svaku devojcicu",
-    "category": "cars",
-    "price": "408",
-    "saleType": "fixedPrice",
-    "datePosted": "2025-11-11",
-    "deleted": false
-  },
-  {
-    "id": 2,
-    "name": "Romeo i Julija",
-    "description": "Ljubav",
-    "category": "books",
-    "price": "100",
-    "saleType": "fixedPrice",
-    "datePosted": "2025-09-10",
-    "deleted": false
-  },
-  {
-    "id": 3,
-    "name": "Dress",
-    "description": "S broj u zelenoj boji",
-    "category": "clothes",
-    "price": "950",
-    "saleType": "fixedPrice",
-    "datePosted": "2025-09-10",
-    "deleted": false
-  },
-  {
-    "id": 4,
-    "name": "Lamborgini",
-    "description": "Prebrz auto",
-    "category": "cars",
-    "price": "1234567890",
-    "saleType": "fixedPrice",
-    "datePosted": "2025-09-10",
-    "deleted": true
-  },
-  {
-    "id": 5,
-    "name": "ThinkPad-Lenovo",
-    "description": "Polovan ali kao nov",
-    "category": "computers",
-    "price": "100000",
-    "datePosted": "2025-09-11",
-    "saleType": "fixedPrice",
-    "deleted": false
-  },
-  {
-    "id": 6,
-    "name": "Komoda",
-    "description": "Moze da stane svasta unutra. Kupite je.",
-    "category": "furniture",
-    "price": "15000",
-    "datePosted": "2025-09-25",
-    "saleType": "auction",
-    "deleted": false
-  },
-  {
-    "id": 10,
-    "name": "tri metra iznad neba",
-    "description": "savrsena za svaku devojcicu",
-    "category": "books",
-    "price": "321",
-    "datePosted": "2025-09-10",
-    "saleType": "auction",
-    "deleted": false
-  }
+    {
+        "id": 2,
+        "name": "Romeo i Julija",
+        "description": "Ljubav",
+        "category": "books",
+        "price": "100",
+        "saleType": "fixedPrice",
+        "datePosted": "2025-09-10",
+        "deleted": false
+    },
+    {
+        "id": 3,
+        "name": "Dress",
+        "description": "S broj u zelenoj boji",
+        "category": "clothes",
+        "price": "950",
+        "saleType": "fixedPrice",
+        "datePosted": "2025-09-10",
+        "deleted": false
+    },
+    {
+        "id": 4,
+        "name": "Lamborgini",
+        "description": "Prebrz auto",
+        "category": "cars",
+        "price": "1234567890",
+        "saleType": "fixedPrice",
+        "datePosted": "2025-09-10",
+        "deleted": true
+    },
+    {
+        "id": 5,
+        "name": "ThinkPad-Lenovo",
+        "description": "Polovan ali kao nov",
+        "category": "computers",
+        "price": "100000",
+        "datePosted": "2025-09-11",
+        "saleType": "fixedPrice",
+        "deleted": false
+    },
+    {
+        "id": 6,
+        "name": "Komoda",
+        "description": "Moze da stane svasta unutra. Kupite je.",
+        "category": "furniture",
+        "price": "15000",
+        "datePosted": "2025-09-25",
+        "saleType": "auction",
+        "deleted": false
+    },
+    {
+        "id": 10,
+        "name": "tri metra iznad neba",
+        "description": "savrsena za svaku devojcicu",
+        "category": "books",
+        "price": "321",
+        "datePosted": "2025-09-10",
+        "saleType": "auction",
+        "deleted": false
+    },
+    {
+        "id": 11,
+        "name": "Majica",
+        "description": "Plava majica, L veličina",
+        "image": "majica.jpg",
+        "category": {
+            "id": 1,
+            "name": "Clothes"
+        },
+        "price": 1200,
+        "saleType": "fixedPrice",
+        "datePosted": "28. 9. 2025.",
+        "deleted": false,
+        "seller": {
+            "id": 1,
+            "username": "nadja"
+        },
+        "location": "Beograd",
+        "offers": [],
+        "status": "InProgress"
+    },
+    {
+        "id": 12,
+        "name": "scsy",
+        "description": "7",
+        "image": "7",
+        "category": {
+            "id": 2,
+            "name": "7"
+        },
+        "price": "7",
+        "saleType": "fixedPrice",
+        "datePosted": "28. 9. 2025.",
+        "deleted": false,
+        "seller": {
+            "id": 1,
+            "username": "nadja"
+        },
+        "location": "7",
+        "offers": [],
+        "status": "InProgress"
+    }
 ]

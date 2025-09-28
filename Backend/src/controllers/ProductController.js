@@ -3,33 +3,8 @@ const { readJSON, writeJSON } = require("../utils/fileHelper");
 const { getNextId } = require("../utils/idHelper");
 
 const productsFilePath = path.join(__dirname, "../../data/products.json");
-
-// exports.addProduct = (req, res) => {
-//     const { name, description, category, price, saleType, image, location } =
-//         req.body;
-
-//     const products = readJSON(productsFilePath);
-
-//     const id = getNextId(products);
-//     const deleted = false;
-//     const datePosted = new Date().toLocaleDateString("sr-RS");
-//     const newProduct = {
-//         id,
-//         name,
-//         description,
-//         category,
-//         price,
-//         saleType,
-//         datePosted,
-//         deleted,
-//     };
-
-//     newProduct.seller = { id: user.id, username: user.username };
-//     products.push(newProduct);
-//     writeJSON(productsFilePath, products);
-
-//     res.status(201).json(newProduct);
-// };
+const usersFilePath = path.join(__dirname, "../../data/users.json");
+const categoriesFilePath = path.join(__dirname, "../../data/categories.json");
 
 exports.addProduct = (req, res) => {
     const { name, description, category, price, saleType, image, location } =
@@ -41,19 +16,16 @@ exports.addProduct = (req, res) => {
         path.join(__dirname, "../../data/categories.json")
     );
 
-    const userId = req.body.userId;
+    const userId = parseInt(req.headers["user-id"]);
     const user = users.find((u) => u.id === parseInt(userId));
 
     if (!user)
         return res.status(404).json({ message: "Korisnik nije pronađen." });
 
-    if (user.role !== "Kupac") {
-        return res
-            .status(403)
-            .json({
-                message:
-                    "Samo korisnici sa ulogom Kupac mogu dodavati proizvode.",
-            });
+    if (user.role !== "Prodavac") {
+        return res.status(403).json({
+            message: "Samo prodavci mogu dodavati proizvode.",
+        });
     }
 
     let categoryObj = categories.find(
@@ -150,4 +122,52 @@ exports.deleteProduct = (req, res) => {
     writeJSON(productsFilePath, products);
 
     res.status(200).json(products);
+};
+
+//kraj aukcije
+exports.endAuction = (req, res) => {
+    const loggedUser = req.user; 
+    const productId = parseInt(req.params.id);
+
+    const products = readJSON(productsFilePath);
+    const users = readJSON(usersFilePath);
+
+    const product = products.find((p) => p.id === productId);
+
+    if (!product) {
+        return res.status(404).json({ message: "Proizvod nije pronađen." });
+    }
+
+    if (product.seller.id !== loggedUser.id) {
+        return res
+            .status(403)
+            .json({ message: "Samo prodavac može završiti aukciju." });
+    }
+
+    if (product.saleType !== "auction") {
+        return res.status(400).json({ message: "Proizvod nije na aukciji." });
+    }
+
+    if (!product.offers || product.offers.length === 0) {
+        return res.status(400).json({ message: "Ne postoji nijedna ponuda." });
+    }
+
+    const highestOffer = product.offers.sort((a, b) => b.price - a.price)[0];
+
+    product.buyerId = highestOffer.userId;
+    product.status = "Sold";
+
+    const buyer = users.find((u) => u.id === highestOffer.userId);
+    if (!buyer.products) buyer.products = [];
+    buyer.products.push(product.id);
+
+    
+    product.sellerProducts = product.sellerProducts?.filter(
+        (id) => id !== product.id
+    );
+
+    writeJSON(productsFilePath, products);
+    writeJSON(usersFilePath, users);
+
+    res.status(200).json({ message: "Aukcija završena.", product });
 };

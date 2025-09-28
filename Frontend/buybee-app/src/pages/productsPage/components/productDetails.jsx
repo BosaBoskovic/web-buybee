@@ -10,6 +10,13 @@ export default function ProductDetails() {
     const [product, setProduct] = useState(null);
     const [mode, setMode] = useState("VIEW");
     const [loading, setLoading] = useState(true);
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const isSeller =
+        loggedUser?.role === "Prodavac" && loggedUser?.id === product.seller.id;
+    const canEndAuction =
+        isSeller &&
+        product.saleType === "auction" &&
+        product.status === "InProgress";
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -56,6 +63,28 @@ export default function ProductDetails() {
         }
     };
 
+    const handleEndAuction = () => {
+        axios
+            .post(
+                `http://localhost:5000/products/${product.id}/end-auction`,
+                {},
+                {
+                    headers: { "user-id": loggedUser.id },
+                }
+            )
+            .then((res) => {
+                alert(res.data.message);
+                // osvežavamo proizvod lokalno
+                setProduct(res.data.product);
+            })
+            .catch((err) => {
+                alert(
+                    err.response?.data?.message ||
+                        "Greška pri završetku aukcije"
+                );
+            });
+    };
+
     if (loading) return <div>Loading...</div>;
     if (!product) return <div>Product is not found.</div>;
 
@@ -64,7 +93,10 @@ export default function ProductDetails() {
             <h1>Product Details</h1>
 
             <div className="buttons-row">
-                <button className="AllProducts" onClick={() => navigate("/products")}>
+                <button
+                    className="AllProducts"
+                    onClick={() => navigate("/products")}
+                >
                     All products
                 </button>
                 <button
@@ -76,6 +108,11 @@ export default function ProductDetails() {
                 <button className="Delete" onClick={handleDelete}>
                     Delete
                 </button>
+                {canEndAuction && (
+                    <button className="EndAuction" onClick={handleEndAuction}>
+                        Završi aukciju
+                    </button>
+                )}
             </div>
 
             {mode === "VIEW" ? (
@@ -91,7 +128,7 @@ export default function ProductDetails() {
                         <strong>Description:</strong> {product.description}
                     </p>
                     <p>
-                        <strong>Category:</strong> {product.category}
+                        <strong>Category:</strong> {product.category.name}
                     </p>
                     <p>
                         <strong>Sale Type:</strong> {product.saleType}

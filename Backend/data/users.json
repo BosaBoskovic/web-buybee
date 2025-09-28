@@ -1,17 +1,32 @@
 [
-  {
-    "id": 1,
-    "name": "Nadjaa",
-    "surname": "Funduk",
-    "username": "nadja",
-    "email": "funduk.nadjaa@gmail.com",
-    "phone": "+381606231990",
-    "password": "nadja",
-    "role": "Prodavac",
-    "blocked": false,
-    "products": [],
-    "reviews": [],
-    "averageGrade": 0,
-    "description": "Nadja je naj"
-  }
+    {
+        "id": 1,
+        "name": "Nadjaa",
+        "surname": "Funduk",
+        "username": "nadja",
+        "email": "funduk.nadjaa@gmail.com",
+        "phone": "+381606231990",
+        "password": "nadja",
+        "role": "Prodavac",
+        "blocked": false,
+        "products": [11, 12],
+        "reviews": [],
+        "averageGrade": 0,
+        "description": "Nadja je naj"
+    },
+    {
+        "id": 1,
+        "name": "l",
+        "surname": "Funduk",
+        "username": "l",
+        "email": "la@gmail.com",
+        "phone": "+381606231990",
+        "password": "l",
+        "role": "Kupac",
+        "blocked": false,
+        "products": [],
+        "reviews": [],
+        "averageGrade": 0,
+        "description": "Nadja je naj"
+    }
 ]

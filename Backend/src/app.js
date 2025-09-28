@@ -8,7 +8,7 @@ app.use(express.json());
 const productRoutes = require("./routes/productRoutes");
 app.use("/products", productRoutes);
 
-const userRoutes = require("./routes/userRoutes");
+const userRoutes = require("./routes/UserRoutes");
 app.use("/users", userRoutes);
 
 // Pokretanje servera
