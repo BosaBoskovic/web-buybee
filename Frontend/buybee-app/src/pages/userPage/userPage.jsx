@@ -47,6 +47,12 @@ export default function UsersPage() {
                     );
 
                     navigate("/products");
+                     // **Čuvanje logovanog korisnika**
+                    localStorage.setItem("loggedUser",
+                    JSON.stringify(response.data.user)
+        );
+
+        navigate("/products");
                 })
                 .catch((err) => {
                     alert(

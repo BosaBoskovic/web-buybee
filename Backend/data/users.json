@@ -1,32 +1,34 @@
 [
-    {
-        "id": 1,
-        "name": "Nadjaa",
-        "surname": "Funduk",
-        "username": "nadja",
-        "email": "funduk.nadjaa@gmail.com",
-        "phone": "+381606231990",
-        "password": "nadja",
-        "role": "Prodavac",
-        "blocked": false,
-        "products": [11, 12],
-        "reviews": [],
-        "averageGrade": 0,
-        "description": "Nadja je naj"
-    },
-    {
-        "id": 1,
-        "name": "l",
-        "surname": "Funduk",
-        "username": "l",
-        "email": "la@gmail.com",
-        "phone": "+381606231990",
-        "password": "l",
-        "role": "Kupac",
-        "blocked": false,
-        "products": [],
-        "reviews": [],
-        "averageGrade": 0,
-        "description": "Nadja je naj"
-    }
+  {
+    "id": 1,
+    "name": "Nadjaa",
+    "surname": "Funduk",
+    "username": "nadja",
+    "email": "funduk.nadjaa@gmail.com",
+    "phone": "+381606231990",
+    "password": "nadja",
+    "role": "Prodavac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0,
+    "description": "Nadja je naj"
+  },
+  {
+    "id": 2,
+    "name": "Bosa",
+    "surname": "Boskovic",
+    "username": "bosa",
+    "email": "boskovic.bosa22@gmail.com",
+    "phone": "+381629661256",
+    "password": "bosa",
+    "birthDate": "2002-11-22",
+    "profilePicture": "",
+    "description": "Bosa je naj",
+    "role": "Prodavac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
+  }
 ]

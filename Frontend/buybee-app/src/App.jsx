@@ -3,6 +3,7 @@ import ProductPage from "./pages/productsPage/productPage.jsx";
 import ProductDetails from "./pages/productsPage/components/productDetails.jsx";
 import UsersPage from "./pages/userPage/userPage.jsx";
 import UserProfilePage from "./pages/userPage/userProfilePage.jsx";
+import UpdateProfilePage from "./pages/userPage/updateProfilePage.jsx";
 
 import "./App.css";
 
@@ -18,6 +19,7 @@ function App() {
                         path="/users/profile/:id"
                         element={<UserProfilePage />}
                     />
+                    <Route path="/users/update" element={<UpdateProfilePage />} />
                 </Routes>
             </HashRouter>
         </div>

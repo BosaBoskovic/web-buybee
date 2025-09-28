@@ -66,8 +66,9 @@ class Product {
         this.reviewedBySeller = reviewedBySeller;
         this.deleted = deleted;
 
-        this.buyerId = null;
-        this.rejectReason = "";
+        this.buyerId = null;       
+        this.rejectReason = "";   
+
     }
 }
 

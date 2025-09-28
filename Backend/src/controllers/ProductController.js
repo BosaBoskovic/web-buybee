@@ -171,3 +171,95 @@ exports.endAuction = (req, res) => {
 
     res.status(200).json({ message: "Aukcija završena.", product });
 };
+
+exports.buyProduct = (req, res) => {
+    const products = readJSON(productsFilePath);
+    const users = readJSON(usersFilePath);
+
+    const productId = parseInt(req.params.id);
+    const { userId, offerPrice } = req.body; // offerPrice je samo za aukciju
+
+    const product = products.find(p => p.id === productId);
+    const buyer = users.find(u => u.id === parseInt(userId));
+
+    if (!product) return res.status(404).json({ message: "Proizvod nije pronađen." });
+    if (!buyer) return res.status(404).json({ message: "Kupac nije pronađen." });
+    if (product.deleted) return res.status(400).json({ message: "Proizvod je obrisan." });
+    if (product.status !== "InProgress") return res.status(400).json({ message: "Proizvod nije dostupan za kupovinu." });
+
+    // Fiksna cena
+    if (product.saleType === "fixedPrice") {
+        product.status = "Obrada";
+        product.buyerId = buyer.id;
+
+        // ukloni proizvod iz liste prodavca
+        const seller = users.find(u => u.id === product.seller.id);
+        if (seller) seller.products = seller.products.filter(pid => pid !== product.id);
+
+    // Aukcija
+    } else if (product.saleType === "auction") {
+        const offer = Number(offerPrice); // <--- obavezno pretvori u broj
+    const highestOffer = product.offers.length
+        ? Math.max(...product.offers.map(o => o.price))
+        : product.price;
+
+    if (!offerPrice || offer <= highestOffer) {
+        return res.status(400).json({ message: "Ponuda mora biti veća od prethodne." });
+    }
+
+    // dodaj ponudu
+    product.offers.push({ id: getNextId(product.offers), price: offer, customerId: buyer.id });
+    }
+
+    writeJSON(productsFilePath, products);
+    writeJSON(usersFilePath, users);
+
+    res.status(200).json({ message: "Kupovina uspešno zabeležena.", product });
+};
+
+exports.approvePurchase = (req, res) => {
+    const products = readJSON(productsFilePath);
+    const productId = parseInt(req.params.id);
+
+    const product = products.find(p => p.id === productId);
+    if (!product) return res.status(404).json({ message: "Proizvod nije pronađen." });
+    if (product.status !== "Obrada") return res.status(400).json({ message: "Kupovina nije u statusu Obrada." });
+
+    product.status = "Sold";
+
+    writeJSON(productsFilePath, products);
+    res.status(200).json({ message: "Kupovina odobrena.", product });
+};
+
+exports.rejectPurchase = (req, res) => {
+    const products = readJSON(productsFilePath);
+    const productId = parseInt(req.params.id);
+    const { reason } = req.body;
+
+    const product = products.find(p => p.id === productId);
+    if (!product) return res.status(404).json({ message: "Proizvod nije pronađen." });
+    if (product.status !== "Obrada") return res.status(400).json({ message: "Kupovina nije u statusu Obrada." });
+
+    product.status = "Declined";
+    product.rejectionReason = reason;
+
+    writeJSON(productsFilePath, products);
+    res.status(200).json({ message: "Kupovina odbijena.", product });
+};
+
+exports.cancelPurchase = (req, res) => {
+    const products = readJSON(productsFilePath);
+    const productId = parseInt(req.params.id);
+    const { userId } = req.body;
+
+    const product = products.find(p => p.id === productId);
+    if (!product) return res.status(404).json({ message: "Proizvod nije pronađen." });
+    if (product.status !== "Obrada") return res.status(400).json({ message: "Kupovina se može otkazati samo u statusu Obrada." });
+    if (product.buyerId !== parseInt(userId)) return res.status(403).json({ message: "Ne možete otkazati tuđu kupovinu." });
+
+    product.status = "InProgress";
+    product.buyerId = null;
+
+    writeJSON(productsFilePath, products);
+    res.status(200).json({ message: "Kupovina otkazana.", product });
+};

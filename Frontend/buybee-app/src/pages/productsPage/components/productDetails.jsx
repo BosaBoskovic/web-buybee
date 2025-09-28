@@ -17,6 +17,16 @@ export default function ProductDetails() {
         isSeller &&
         product.saleType === "auction" &&
         product.status === "InProgress";
+    const [offerPrice, setOfferPrice] = useState("");
+
+    const userId = localStorage.getItem("userId") || 2;
+
+    const statusMap = {
+        InProgress: "Dostupan",
+        Sold: "Prodat",
+        Declined: "Odbijeno",
+        Canceled: "Otkazano",
+    };
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -85,6 +95,57 @@ export default function ProductDetails() {
             });
     };
 
+
+    const handleBuy = () => {
+        axios
+            .post(`http://localhost:5000/products/${id}/buy`, { userId })
+            .then((res) => {
+                alert(res.data.message);
+                setProduct(res.data.product);
+            })
+            .catch((err) => alert("Greška: " + err.response?.data?.message));
+    };
+
+    const handleOffer = () => {
+        if (!offerPrice || Number(offerPrice) <= product.price) {
+            alert("Ponuda mora biti veća od trenutne cene!");
+            return;
+        }
+        
+        axios
+            .post(`http://localhost:5000/products/${id}/buy`, { userId, offerPrice: Number(offerPrice) })
+            .then((res) => {
+                alert(res.data.message);
+                setProduct(res.data.product);
+                setOfferPrice("");
+            })
+            .catch((err) => alert("Greška: " + err.response?.data?.message));
+    };
+    const getCurrentPrice = () => {
+        if (product.saleType === "auction" && product.offers?.length > 0) {
+            return Math.max(...product.offers.map(o => o.price));
+        }
+        return product.price;
+    }; 
+
+    const handleCancel = () => {
+        const currentPrice = getCurrentPrice();
+
+    if (!offerPrice || Number(offerPrice) <= currentPrice) {
+        alert(`Ponuda mora biti veća od trenutne cene (${currentPrice} RSD)!`);
+        return;
+    }
+        axios
+            .post(`http://localhost:5000/products/${id}/cancel`, { userId })
+            .then((res) => {
+                alert(res.data.message);
+                setProduct(res.data.product);
+            })
+            .catch((err) => alert("Greška: " + err.response?.data?.message));
+    };
+
+       
+
     if (loading) return <div>Loading...</div>;
     if (!product) return <div>Product is not found.</div>;
 
@@ -119,7 +180,10 @@ export default function ProductDetails() {
                 <div className="product-details">
                     <h2>{product.name}</h2>
                     <p>
-                        <strong>ID:</strong> {product.id}
+                        <strong>Description:</strong> {product.description}
+                    </p>
+                    <p>
+                        <strong>Category:</strong> {product.category?.name}
                     </p>
                     <p>
                         <strong>Price:</strong> {product.price} RSD
@@ -133,9 +197,32 @@ export default function ProductDetails() {
                     <p>
                         <strong>Sale Type:</strong> {product.saleType}
                     </p>
-                    <p>
-                        <strong>Date Posted:</strong> {product.datePosted}
-                    </p>
+                    {product.saleType === "fixedPrice" && product.status === "InProgress" && (
+                    <button onClick={handleBuy}>Kupi odmah</button>
+                    )}
+
+                    {product.saleType === "auction" && product.status === "InProgress" && (
+                        <div>
+                            <input
+                                type="number"
+                                placeholder="Ponudi cenu"
+                                value={offerPrice}
+                                onChange={(e) => setOfferPrice(e.target.value)}
+                            />
+                            <button onClick={handleOffer}>Ponudi cenu</button>
+                        </div>
+                    )}
+                    {product.status === "Obrada" && (
+                        <button onClick={handleCancel}>Otkaži kupovinu</button>
+                    )}
+
+                    {product.status === "Odobreno" && <p style={{ color: "green" }}>✅ Kupovina je odobrena!</p>}
+                    {product.status === "Odbijeno" && (
+                        <p style={{ color: "red" }}>
+                            ❌ Kupovina je odbijena. Razlog: {product.rejectionReason}
+                        </p>
+                    )}
+
                 </div>
             ) : (
                 <ProductForm
