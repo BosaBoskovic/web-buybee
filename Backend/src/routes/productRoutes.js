@@ -2,7 +2,18 @@ const express = require("express");
 const router = express.Router();
 
 const { requireLogin } = require("../middlewares/authMiddleware");
-const { addProduct, getAllProducts, getProduct, updateProduct, deleteProduct, buyProduct, approvePurchase, rejectPurchase, cancelPurchase, endAuction, } = require("../controllers/ProductController");
+const {
+    addProduct,
+    getAllProducts,
+    getProduct,
+    updateProduct,
+    deleteProduct,
+    buyProduct,
+    approvePurchase,
+    rejectPurchase,
+    cancelPurchase,
+    endAuction,
+} = require("../controllers/ProductController");
 
 //dodavanje novog proizvoda
 router.post("/", requireLogin, addProduct);
@@ -14,10 +25,10 @@ router.get("/", getAllProducts);
 router.get("/:id", getProduct);
 
 //izmena proizvoda
-router.put("/:id", updateProduct);
+router.put("/:id", requireLogin, updateProduct);
 
 //brisanje proizvoda
-router.delete("/:id", deleteProduct);
+router.delete("/:id", requireLogin, deleteProduct);
 
 //kraj aukcije
 router.post("/:id/end-auction", requireLogin, endAuction);
@@ -33,6 +44,5 @@ router.post("/:id/reject", rejectPurchase);
 
 //otkazivanje kupovine
 router.post("/:id/cancel", cancelPurchase);
-
 
 module.exports = router;

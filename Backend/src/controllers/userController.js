@@ -141,7 +141,6 @@ exports.updateProfile = (req, res) => {
 
 // Pregled profila drugih korisnika
 exports.getUserProfile = (req, res) => {
-    
     if (!req.user) {
         return res.status(401).json({ message: "Morate biti prijavljeni." });
     }
@@ -150,7 +149,7 @@ exports.getUserProfile = (req, res) => {
     const products = readJSON(productsFilePath);
 
     const userId = parseInt(req.params.id);
-    const user = users.find(u => u.id === userId);
+    const user = users.find((u) => u.id === userId);
 
     if (!user) {
         return res.status(404).json({ message: "Korisnik nije pronađen." });
@@ -160,15 +159,25 @@ exports.getUserProfile = (req, res) => {
     let userReviews = user.reviews || [];
 
     if (user.role === "Prodavac") {
-        userProducts = products.filter(p => p.seller?.id === user.id && !p.deleted);
+        if (user.products && user.products.length > 0) {
+            userProducts = products.filter(
+                (p) => user.products.includes(p.id) && !p.deleted
+            );
+        }
     } else if (user.role === "Kupac") {
-        userProducts = products.filter(p => user.products.includes(p.id) && !p.deleted);
+        if (user.products && user.products.length > 0) {
+            userProducts = products.filter(
+                (p) => user.products.includes(p.id) && !p.deleted
+            );
+        }
     }
 
     let averageGrade = 0;
     if (userReviews.length > 0) {
-        averageGrade = userReviews.reduce((sum, r) => sum + r.grade, 0) / userReviews.length;
-        averageGrade = parseFloat(averageGrade.toFixed(2)); 
+        averageGrade =
+            userReviews.reduce((sum, r) => sum + r.grade, 0) /
+            userReviews.length;
+        averageGrade = parseFloat(averageGrade.toFixed(2));
     }
 
     const profile = {
