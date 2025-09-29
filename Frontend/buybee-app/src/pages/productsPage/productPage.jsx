@@ -27,70 +27,80 @@ export default function ProductsPage() {
     }, [productsList]);
 
     const showForm = () => {
-        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
-        const userId = loggedUser?.id;
-        const role = loggedUser?.role;
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const userId = loggedUser?.id;
+    const role = loggedUser?.role;
 
-        if (!userId) {
-            alert("Morate se ulogovati da biste dodali proizvod!");
-            navigate("/users");
-            return;
-        }
+    if (!userId) {
+        alert("Morate se ulogovati da biste dodali proizvod!");
+        navigate("/users");
+        return;
+    }
 
-        if (role !== "Prodavac") {
-            alert("Samo prodavci mogu da dodaju proizvode!");
-            return;
-        }
-        setMode("CREATE");
-        setSelectedProduct({
-            name: "",
-            price: "",
-            description: "",
-            category: "",
-            saleType: "fixedPrice",
-            datePosted: "",
-        });
-    };
+    if (role !== "Prodavac") {
+        alert("Samo prodavci mogu da dodaju proizvode!");
+        return;
+    }
+
+    setMode("CREATE");
+
+    // Popravljeno: dodato images i location
+    setSelectedProduct({
+        name: "",
+        price: "",
+        description: "",
+        category: "",
+        saleType: "fixedPrice",
+        images: [], // OBAVEZNO
+        location: {
+            longitude: "",
+            latitude: "",
+            street: "",
+            city: "",
+            postalCode: "",
+        },
+    });
+};
 
     const handleSubmit = () => {
-        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
-        const userId = loggedUser?.id;
-        const role = loggedUser?.role;
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const userId = loggedUser?.id;
+    const role = loggedUser?.role;
 
-        if (!userId) {
-            alert("Morate se ulogovati da biste dodali proizvod!");
-            navigate("/users");
-            return;
-        }
+    if (!userId) {
+        alert("Morate se ulogovati da biste dodali proizvod!");
+        navigate("/users");
+        return;
+    }
 
-        if (role !== "Prodavac") {
-            alert("Samo prodavci mogu da dodaju proizvode!");
-            return;
-        }
+    if (role !== "Prodavac") {
+        alert("Samo prodavci mogu da dodaju proizvode!");
+        return;
+    }
 
-        if (mode === "CREATE") {
-            axios
-                .post("http://localhost:5000/products", selectedProduct, {
-                    headers: {
-                        "user-id": userId,
-                    },
-                })
-                .then((response) => {
-                    alert("Novi proizvod uspešno kreiran");
-                    setMode("BROWSE");
-                    dispatch({
-                        type: productActions.ADD,
-                        payload: response.data,
-                    });
-                })
-                .catch((err) => {
-                    alert(
-                        err.response?.data?.message ||
-                            "Greška pri dodavanju proizvoda"
-                    );
-                });
-        }
-    };
+    if (mode === "CREATE") {
+        const payload = {
+            ...selectedProduct,
+            price: Number(selectedProduct.price), // OBAVEZNO broj
+        };
+
+        axios
+            .post("http://localhost:5000/products", payload, {
+                headers: { "user-id": userId },
+            })
+            .then((response) => {
+                alert("Novi proizvod uspešno kreiran");
+                setMode("BROWSE");
+                dispatch({ type: productActions.ADD, payload: response.data });
+            })
+            .catch((err) => {
+                console.log(err.response?.data); // vidi razlog
+                alert(
+                    err.response?.data?.message || "Greška pri dodavanju proizvoda"
+                );
+            });
+    }
+};
 
     const handleRowClick = (product) => {
         setSelectedProduct(product);
