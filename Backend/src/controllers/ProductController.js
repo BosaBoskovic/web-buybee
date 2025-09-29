@@ -196,7 +196,7 @@ exports.endAuction = (req, res) => {
     }
 
     product.buyerId = buyerId;
-    product.status = "Sold";
+    product.status = "Obrada";
 
     const buyer = users.find((u) => u.id === buyerId);
     if (!buyer.products) buyer.products = [];
@@ -345,4 +345,50 @@ exports.cancelPurchase = (req, res) => {
 
     writeJSON(productsFilePath, products);
     res.status(200).json({ message: "Kupovina otkazana.", product });
+};
+
+exports.searchProducts = (req, res) => {
+    let products = readJSON(productsFilePath);
+
+    products = products.filter(p => !p.deleted);
+
+    const { q, priceFrom, priceTo, saleType, category, location } = req.query;
+
+    // pretraga po nazivu i opisu
+    if (q) {
+        const lowerQ = q.toLowerCase();
+        products = products.filter(p =>
+            p.name.toLowerCase().includes(lowerQ) ||
+            p.description.toLowerCase().includes(lowerQ)
+        );
+    }
+
+    // filtriranje po ceni
+    if (priceFrom) {
+        products = products.filter(p => Number(p.price) >= Number(priceFrom));
+    }
+    if (priceTo) {
+        products = products.filter(p => Number(p.price) <= Number(priceTo));
+    }
+
+    // filtriranje po tipu prodaje
+    if (saleType) {
+        products = products.filter(p => p.saleType === saleType);
+    }
+
+    // filtriranje po kategoriji (upoređujemo ime)
+    if (category) {
+        products = products.filter(
+            p => p.category?.name?.toLowerCase() === category.toLowerCase()
+        );
+    }
+
+    // filtriranje po lokaciji
+    if (location) {
+        products = products.filter(
+            p => p.location?.toLowerCase().includes(location.toLowerCase())
+        );
+    }
+
+    res.status(200).json(products);
 };

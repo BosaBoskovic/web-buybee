@@ -197,3 +197,34 @@ exports.getUserProfile = (req, res) => {
 
     res.status(200).json(profile);
 };
+
+exports.getMyReviews = (req, res) => {
+    const userId = parseInt(req.params.userId);
+    const users = readJSON(usersFilePath);
+
+    const currentUser = users.find(u => u.id === userId);
+    if (!currentUser) {
+        return res.status(404).json({ message: "Kupac nije pronađen." });
+    }
+
+    // 1. Sve recenzije koje je kupac dao
+    const reviewsGiven = currentUser.reviews || [];
+
+    if (reviewsGiven.length === 0) {
+        return res.status(200).json({ message: "Nema datih recenzija." , reviews: []});
+    }
+
+    // 2. Skupi ID-eve prodavaca kojima je kupac dao recenziju
+    const reviewedSellerIds = reviewsGiven.map(r => r.user.id);
+
+    // 3. Za svakog prodavca vratimo samo recenzije koje je kupac dao
+    const filteredReviews = users
+        .filter(u => reviewedSellerIds.includes(u.id))
+        .map(seller => ({
+            sellerId: seller.id,
+            sellerName: seller.username,
+            reviews: seller.reviews.filter(r => r.user.id === userId)
+        }));
+
+    res.status(200).json(filteredReviews);
+};

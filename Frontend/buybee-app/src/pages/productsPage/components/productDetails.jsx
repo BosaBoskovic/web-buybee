@@ -69,6 +69,28 @@ export default function ProductDetails() {
         }
     };
 
+    const handleOffer = () => {
+        const currentPrice = getCurrentPrice();
+        if (!offerPrice || Number(offerPrice) <= currentPrice) {
+            alert(`Ponuda mora biti veća od trenutne cene (${currentPrice} RSD)!`);
+            return;
+        }
+    
+        axios.post(`http://localhost:5000/products/${id}/buy`, {
+            userId: Number(userId),
+            offerPrice: Number(offerPrice)
+        })
+        .then(res => {
+            alert(res.data.message);
+            setProduct(res.data.product);
+            setOfferPrice("");
+        })
+        .catch(err => {
+            alert("Greška: " + (err.response?.data?.message || "nepoznata greška"));
+        });        
+    };
+    
+
     const handleEndAuction = () => {
         axios
             .post(
