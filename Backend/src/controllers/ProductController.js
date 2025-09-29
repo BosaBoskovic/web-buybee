@@ -7,7 +7,7 @@ const usersFilePath = path.join(__dirname, "../../data/users.json");
 const categoriesFilePath = path.join(__dirname, "../../data/categories.json");
 
 exports.addProduct = (req, res) => {
-    const { name, description, category, price, saleType, image, location } =
+    const { name, description, category, price, saleType, images, location } =
         req.body;
 
     const users = readJSON(usersFilePath);
@@ -44,18 +44,28 @@ exports.addProduct = (req, res) => {
     const id = getNextId(products);
     const datePosted = new Date().toLocaleDateString("sr-RS");
 
+    const newLocation = location
+        ? {
+            longitude: location.longitude || null,
+            latitude: location.latitude || null,
+            street: location.street || "",
+            city: location.city || "",
+            postalCode: location.postalCode || ""
+        }
+        : null;
+
     const newProduct = {
         id,
         name,
         description,
-        image,
+        images: images || [],
         category: categoryObj,
         price,
         saleType,
         datePosted,
         deleted: false,
         seller: { id: user.id, username: user.username },
-        location,
+        location: newLocation,
         offers: [],
         status: "InProgress",
     };

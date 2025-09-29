@@ -59,7 +59,7 @@ class Product {
         this.saleType = saleType;
         this.datePosted = new Date().toLocaleDateString("sr-RS");
         this.seller = seller;
-        this.location = location;
+        this.location = location instanceof Location ? location : null;;
         this.offers = offers;
         this.status = status;
         this.reviewedByCustomer = reviewedByCustomer;
@@ -73,8 +73,7 @@ class Product {
 }
 
 class Location {
-    constructor(id, longitude, latitude, street, city, postalCode) {
-        this.id = id;
+    constructor(longitude, latitude, street, city, postalCode) {
         this.longitude = longitude;
         this.latitude = latitude;
         this.street = street;
