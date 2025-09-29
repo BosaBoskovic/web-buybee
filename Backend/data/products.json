@@ -1,2 +1,69 @@
 [
+  {
+    "id": 1,
+    "name": "j",
+    "description": "8",
+    "images": [],
+    "category": {
+      "id": 9,
+      "name": "8"
+    },
+    "price": 8,
+    "saleType": "fixedPrice",
+    "datePosted": "29. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "8",
+      "latitude": "8",
+      "street": "8",
+      "city": "8",
+      "postalCode": "8"
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 2,
+    "name": "Voda",
+    "description": "Hladna",
+    "images": [],
+    "category": {
+      "id": 3,
+      "name": "Drinks"
+    },
+    "price": 60,
+    "saleType": "auction",
+    "datePosted": "29. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "8",
+      "latitude": "8",
+      "street": "Ulica",
+      "city": "Grad",
+      "postalCode": "292"
+    },
+    "offers": [
+      {
+        "id": 2,
+        "price": 89,
+        "customerId": 2
+      },
+      {
+        "id": 1,
+        "price": 67,
+        "customerId": 2
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
+  }
 ]

@@ -10,8 +10,7 @@ export default function ProductForm({ handleSubmit, selectedProduct, setSelected
         if (field === "name" && !value.trim()) error = "Name is required.";
         if (field === "price" && (!value || isNaN(value) || Number(value) <= 0)) error = "Price must be a positive number.";
         if (field === "description" && !value.trim()) error = "Description is required.";
-        if (field === "images" && (!selectedProduct.images || selectedProduct.images.length === 0)) error = "At least one image is required.";
-
+        
         setErrors((prev) => {
             const newErrors = { ...prev };
             if (error) newErrors[field] = error;
@@ -38,15 +37,18 @@ export default function ProductForm({ handleSubmit, selectedProduct, setSelected
 
     const handleFilesChange = (e) => {
         const files = Array.from(e.target.files);
-        files.forEach((file) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                setSelectedProduct((prev) => ({
-                    ...prev,
-                    images: [...(prev.images || []), reader.result],
-                }));
-            };
-            reader.readAsDataURL(file);
+        Promise.all(
+            files.map(file => new Promise(res => {
+                const reader = new FileReader();
+                reader.onload = () => res(reader.result);
+                reader.readAsDataURL(file);
+            }))
+        ).then(images => {
+            setSelectedProduct(prev => ({
+                ...prev,
+                images: [...(prev.images || []), ...images]
+            }));
+            validateField("images", images);
         });
     };
 
@@ -66,8 +68,7 @@ export default function ProductForm({ handleSubmit, selectedProduct, setSelected
         if (!selectedProduct.price || isNaN(selectedProduct.price) || Number(selectedProduct.price) <= 0)
             newErrors.price = "Price must be a positive number.";
         if (!selectedProduct.description?.trim()) newErrors.description = "Description is required.";
-        if (!selectedProduct.images || selectedProduct.images.length === 0) newErrors.images = "At least one image is required.";
-
+        
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length === 0) {

@@ -9,8 +9,7 @@
     "password": "nadja",
     "role": "Prodavac",
     "blocked": false,
-    "products": [
-    ],
+    "products": [],
     "reviews": [
       {
         "id": 1,
@@ -40,6 +39,8 @@
     "role": "Kupac",
     "blocked": false,
     "products": [
+      1,
+      2
     ],
     "reviews": [],
     "averageGrade": 0
