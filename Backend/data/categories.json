@@ -18,5 +18,9 @@
   {
     "id": 5,
     "name": "Vehicles"
+  },
+  {
+    "id": 6,
+    "name": "School"
   }
 ]
