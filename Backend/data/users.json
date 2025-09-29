@@ -10,10 +10,22 @@
     "role": "Prodavac",
     "blocked": false,
     "products": [
-      14
+      14,
+      18
     ],
-    "reviews": [],
-    "averageGrade": 0,
+    "reviews": [
+      {
+        "id": 1,
+        "grade": 5,
+        "comment": "Odlican prodavac, brza dostava!",
+        "date": "29. 9. 2025.",
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      }
+    ],
+    "averageGrade": 5,
     "description": "Nadja je naj"
   },
   {
@@ -32,7 +44,13 @@
     "products": [
       13,
       14,
-      15
+      15,
+      12,
+      11,
+      17,
+      20,
+      21,
+      21
     ],
     "reviews": [],
     "averageGrade": 0

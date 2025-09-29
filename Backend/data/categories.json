@@ -18,5 +18,17 @@
   {
     "id": 5,
     "name": "Vehicles"
+  },
+  {
+    "id": 6,
+    "name": "computer"
+  },
+  {
+    "id": 7,
+    "name": "furniture"
+  },
+  {
+    "id": 8,
+    "name": "vehicle"
   }
 ]

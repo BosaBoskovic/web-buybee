@@ -6,9 +6,11 @@ const {
     login,
     updateProfile,
     getUserProfile,
-} = require("../controllers/UserController");
+} = require("../controllers/userController");
 
 const { requireLogin } = require("../middlewares/authMiddleware");
+const { rateSeller, getSellerReviews } = require("../controllers/reviewController");
+const {getMyReviews} = require("../controllers/userController");
 
 // registracija
 router.post("/register", register);
@@ -21,6 +23,15 @@ router.put("/:id", requireLogin, updateProfile);
 
 // pregled profila drugih korisnika
 router.get("/:id", requireLogin, getUserProfile);
+
+// Oceni prodavca
+router.post("/:sellerId/rate", rateSeller);
+
+// Dohvati sve ocene prodavca (prosečna ocena)
+router.get("/:sellerId/reviews", getSellerReviews);
+
+// Pregled recenzija koje je kupac dao
+router.get("/:userId/reviews", getMyReviews);
 
 
 module.exports = router;

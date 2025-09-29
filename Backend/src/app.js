@@ -11,6 +11,9 @@ app.use("/products", productRoutes);
 const userRoutes = require("./routes/UserRoutes");
 app.use("/users", userRoutes);
 
+const categoryRoutes = require("./routes/categoryRoutes");
+app.use("/categories", categoryRoutes);
+
 // Pokretanje servera
 const PORT = 5000;
 app.listen(PORT, () => {

@@ -20,7 +20,7 @@
     "rejectionReason": "",
     "location": "Beograd",
     "offers": [],
-    "status": "InProgress"
+    "status": "Sold"
   },
   {
     "id": 12,
@@ -39,11 +39,11 @@
       "id": 1,
       "username": "nadja"
     },
-    "buyerId": null,
+    "buyerId": 2,
     "rejectionReason": "",
     "location": "Novi Sad",
     "offers": [],
-    "status": "InProgress"
+    "status": "Sold"
   },
   {
     "id": 13,
@@ -168,7 +168,7 @@
     "status": "InProgress"
   },
   {
-    "id": 14,
+    "id": 17,
     "name": "Dress",
     "description": "m",
     "image": "m",
@@ -189,7 +189,7 @@
     "status": "InProgress"
   },
   {
-    "id": 15,
+    "id": 18,
     "name": "a",
     "description": "aaa",
     "image": "kkk",
@@ -209,5 +209,78 @@
     "offers": [],
     "status": "Sold",
     "buyerId": 2
+  },
+  {
+    "id": 19,
+    "name": "Laptop",
+    "description": "super je",
+    "category": {
+      "id": 6,
+      "name": "computer"
+    },
+    "price": "123",
+    "saleType": "fixedPrice",
+    "datePosted": "29. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 20,
+    "name": "Prozor",
+    "description": "providan je",
+    "category": {
+      "id": 7,
+      "name": "furniture"
+    },
+    "price": "123",
+    "saleType": "auction",
+    "datePosted": "29. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "offers": [
+      {
+        "id": 1,
+        "price": 133,
+        "customerId": 2
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 21,
+    "name": "Bicikl",
+    "description": "prebrzo vozi",
+    "category": {
+      "id": 8,
+      "name": "vehicle"
+    },
+    "price": "400",
+    "saleType": "auction",
+    "datePosted": "29. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "offers": [
+      {
+        "id": 1,
+        "price": 500,
+        "customerId": 2
+      }
+    ],
+    "status": "Declined",
+    "buyerId": 2,
+    "rejectionReason": "ne mozeeeee"
   }
 ]
