@@ -6,6 +6,7 @@ import ProductTable from "./components/productTable";
 import { productActions, productsReducer } from "./productsReducer";
 import { useProductsList } from "../../hooks/useProductsList.js";
 import "./ProductsPage.css";
+import "../headerPages/headerPage.css";
 
 export default function ProductsPage() {
     const [products, dispatch] = useReducer(productsReducer, []);
@@ -45,7 +46,7 @@ export default function ProductsPage() {
             name: "",
             price: "",
             description: "",
-            category: "clothes",
+            category: "",
             saleType: "fixedPrice",
             datePosted: "",
         });
@@ -102,28 +103,8 @@ export default function ProductsPage() {
     };
 
     return (
+        <>
         <div id="web-shop">
-            <h1>BuyBee</h1>
-            <div className="header-buttons">
-                {!user && (
-                    <button onClick={() => navigate("/users")}>
-                        Login / Register
-                    </button>
-                )}
-                {user && (
-                    <>
-                        <button
-                            onClick={() =>
-                                navigate(`/users/profile/${user.id}`)
-                            }
-                        >
-                            Pogledaj profil
-                        </button>
-                        <button onClick={handleLogout}>Logout</button>
-                    </>
-                )}
-            </div>
-
             <div id="products">
                 {mode == "BROWSE" && (
                     <>
@@ -158,5 +139,6 @@ export default function ProductsPage() {
                 )}
             </div>
         </div>
+        </>
     );
 }

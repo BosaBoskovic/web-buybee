@@ -5,6 +5,25 @@
   text-align: center;
 }
 
+#web-shop {
+  margin-top: 80px; /* visina headera, prilagodi ako je veći */
+}
+
+header {
+  width: 100vw; /* celo vidljivo područje */
+  position: fixed; /* da ostane gore dok skrolaš */
+  top: 0;
+  left: 0;
+  background-color: #F6E6C2; /* tvoja krem boja */
+  color: #7A4720; /* braonkasta boja teksta */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000; /* da bude iznad svega */
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -40,3 +59,8 @@
 .read-the-docs {
   color: #888;
 }
+
+.App {
+  margin-top: 70px; /* da sadržaj ne „ulazi“ ispod fiksiranog header-a */
+}
+

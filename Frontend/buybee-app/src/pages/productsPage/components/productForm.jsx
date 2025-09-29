@@ -1,47 +1,21 @@
 import { useState } from "react";
-
 import "./productForm.css";
 
-export default function ProfuctForm({
-    handleSubmit,
-    selectedProduct,
-    setSelectedProduct,
-    mode,
-}) {
+export default function ProductForm({ handleSubmit, selectedProduct, setSelectedProduct, mode }) {
     const [errors, setErrors] = useState({});
 
     const validateField = (field, value) => {
         let error = "";
 
-        if (field === "name") {
-            if (!value.trim()) error = "Name is required.";
-        }
-
-        if (field === "price") {
-            if (!value || isNaN(value) || Number(value) <= 0)
-                error = "The price must be positive number.";
-        }
-
-        if (field === "description") {
-            if (!value.trim()) error = "Description is required.";
-        }
-
-        if (field === "image") {
-            if (!value.trim()) error = "Image is required.";
-        }
-
-        if (field === "location") {
-            if (!value.trim()) error = "Location is required.";
-        }
+        if (field === "name" && !value.trim()) error = "Name is required.";
+        if (field === "price" && (!value || isNaN(value) || Number(value) <= 0)) error = "Price must be a positive number.";
+        if (field === "description" && !value.trim()) error = "Description is required.";
+        if (field === "images" && (!selectedProduct.images || selectedProduct.images.length === 0)) error = "At least one image is required.";
 
         setErrors((prev) => {
             const newErrors = { ...prev };
-            if (error) {
-                newErrors[field] = error;
-            } else {
-                delete newErrors[field];
-            }
-
+            if (error) newErrors[field] = error;
+            else delete newErrors[field];
             return newErrors;
         });
     };
@@ -49,9 +23,17 @@ export default function ProfuctForm({
     const handleChange = (e) => {
         const { name, value } = e.target;
 
-        setSelectedProduct((prev) => ({ ...prev, [name]: value }));
-
-        validateField(name, value);
+        if (name.startsWith("location.")) {
+            const locField = name.split(".")[1];
+            setSelectedProduct((prev) => ({
+                ...prev,
+                location: { ...(prev.location || {}), [locField]: value },
+            }));
+            validateField("location", value);
+        } else {
+            setSelectedProduct((prev) => ({ ...prev, [name]: value }));
+            validateField(name, value);
+        }
     };
 
     const handleFilesChange = (e) => {
@@ -69,186 +51,96 @@ export default function ProfuctForm({
     };
 
     const removeImage = (index) => {
-        setSelectedProduct((prev) => ({
-            ...prev,
-            images: prev.images.filter((_, i) => i !== index),
-        }));
-    };
+            setSelectedProduct((prev) => ({
+                ...prev,
+                images: prev.images.filter((_, i) => i !== index),
+            }));
+        };
 
-    const handleFormSubmit = (e) => {
-        e.preventDefault(); //sprečava reload stranice
+        const handleFormSubmit = (e) => {
+        e.preventDefault();
 
-        validateField("name", selectedProduct.name);
-        validateField("price", selectedProduct.price);
-        validateField("description", selectedProduct.description);
+        const newErrors = {};
 
-        if (
-            Object.keys(errors).length > 0 ||
-            !selectedProduct.name ||
-            !selectedProduct.price ||
-            !selectedProduct.description
-        ) {
-            return;
+        if (!selectedProduct.name?.trim()) newErrors.name = "Name is required.";
+        if (!selectedProduct.price || isNaN(selectedProduct.price) || Number(selectedProduct.price) <= 0)
+            newErrors.price = "Price must be a positive number.";
+        if (!selectedProduct.description?.trim()) newErrors.description = "Description is required.";
+        if (!selectedProduct.images || selectedProduct.images.length === 0) newErrors.images = "At least one image is required.";
+
+        setErrors(newErrors);
+
+        if (Object.keys(newErrors).length === 0) {
+            handleSubmit();
         }
-
-        handleSubmit();
     };
+
 
     return (
-        <form id="forma" onSubmit={handleFormSubmit}>
-            <table>
-                <tbody>
-                    <tr>
-                        <td>Name</td>
-                        <td>
-                            <input
-                                type="text"
-                                name="name"
-                                value={selectedProduct.name || ""}
-                                onChange={handleChange}
-                            />
-                            {errors.name && (
-                                <div style={{ color: "red" }}>
-                                    {errors.name}
-                                </div>
-                            )}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Price</td>
-                        <td>
-                            <input
-                                type="number"
-                                name="price"
-                                value={selectedProduct.price}
-                                onChange={handleChange}
-                            />
-                            {errors.price && (
-                                <div style={{ color: "red" }}>
-                                    {errors.price}
-                                </div>
-                            )}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Description</td>
-                        <td>
-                            <input
-                                type="text"
-                                name="description"
-                                value={selectedProduct.description}
-                                onChange={handleChange}
-                            />
-                            {errors.description && (
-                                <div style={{ color: "red" }}>
-                                    {errors.description}
-                                </div>
-                            )}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Images</td>
-                        <td>
-                            <input
-                                type="file"
-                                accept="image/*"
-                                multiple
-                                onChange={handleFilesChange}
-                            />
-                            {errors.images && (
-                                <div style={{ color: "red" }}>
-                                    {errors.images}
-                                </div>
-                            )}
+        <form id="form" onSubmit={handleFormSubmit} className="product-form">
+            <div className="form-grid">
 
-                            <div
-                                style={{
-                                    display: "flex",
-                                    gap: "10px",
-                                    marginTop: "10px",
-                                    flexWrap: "wrap",
-                                }}
-                            >
-                                {selectedProduct.images?.map((img, index) => (
-                                    <div
-                                        key={index}
-                                        style={{ position: "relative" }}
-                                    >
-                                        <img
-                                            src={img}
-                                            alt={`Preview ${index + 1}`}
-                                            style={{
-                                                width: "100px",
-                                                height: "100px",
-                                                objectFit: "cover",
-                                            }}
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={() => removeImage(index)}
-                                            style={{
-                                                position: "absolute",
-                                                top: 0,
-                                                right: 0,
-                                                background: "red",
-                                                color: "white",
-                                                border: "none",
-                                                borderRadius: "50%",
-                                                width: "20px",
-                                                height: "20px",
-                                                cursor: "pointer",
-                                            }}
-                                        >
-                                            ×
-                                        </button>
-                                    </div>
-                                ))}
+                <div className="form-section">
+                    <label htmlFor="name">Name</label>
+                    <input type="text" name="name" id="name" value={selectedProduct.name || ""} onChange={handleChange} />
+                    {errors.name && <span className="error">{errors.name}</span>}
+                </div>
+
+                <div className="form-section">
+                    <label htmlFor="price">Price</label>
+                    <input type="number" name="price" id="price" value={selectedProduct.price || ""} onChange={handleChange} />
+                    {errors.price && <span className="error">{errors.price}</span>}
+                </div>
+
+                <div className="form-section">
+                    <label htmlFor="description">Description</label>
+                    <textarea name="description" id="description" value={selectedProduct.description || ""} onChange={handleChange} />
+                    {errors.description && <span className="error">{errors.description}</span>}
+                </div>
+
+                <div className="form-section">
+                    <label htmlFor="images">Images</label>
+                    <input type="file" accept="image/*" multiple onChange={handleFilesChange} />
+                    {errors.images && <span className="error">{errors.images}</span>}
+                    <div className="image-preview">
+                        {selectedProduct.images?.map((img, index) => (
+                            <div key={index} className="image-container">
+                                <img src={img} alt={`Preview ${index + 1}`} />
+                                <button type="button" onClick={() => removeImage(index)}>×</button>
                             </div>
-                        </td>
-                    </tr>
+                        ))}
+                    </div>
+                </div>
 
-                    <tr>
-                        <td>Category</td>
-                        <td>
-                            <input
-                                type="text"
-                                name="category"
-                                value={selectedProduct.category || ""}
-                                onChange={handleChange}
-                            />
-                            {errors.category && (
-                                <div style={{ color: "red" }}>
-                                    {errors.category}
-                                </div>
-                            )}
-                        </td>
-                    </tr>
+                <div className="form-section">
+                    <label>Location (optional)</label>
+                    <div className="location-row">
+                        <input type="number" name="location.longitude" placeholder="Longitude" value={selectedProduct.location?.longitude || ""} onChange={handleChange} />
+                        <input type="number" name="location.latitude" placeholder="Latitude" value={selectedProduct.location?.latitude || ""} onChange={handleChange} />
+                        <input type="text" name="location.street" placeholder="Street" value={selectedProduct.location?.street || ""} onChange={handleChange} />
+                        <input type="text" name="location.city" placeholder="City" value={selectedProduct.location?.city || ""} onChange={handleChange} />
+                        <input type="text" name="location.postalCode" placeholder="Postal Code" value={selectedProduct.location?.postalCode || ""} onChange={handleChange} />
+                    </div>
+                </div>
 
-                    <tr>
-                        <td>Sale Type</td>
-                        <td>
-                            <select
-                                name="saleType"
-                                onChange={handleChange}
-                                value={selectedProduct.saleType || "fixedPrice"}
-                            >
-                                <option value="fixedPrice">Fixed Price</option>
-                                <option value="auction">Auction</option>
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colSpan={3}>
-                            <input
-                                className="submit-dugme"
-                                type="submit"
-                                value={mode === "EDIT" ? "Izmeni" : "Send"}
-                                disabled={Object.keys(errors).length > 0}
-                            />
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                <div className="form-section">
+                    <label htmlFor="category">Category (optional)</label>
+                    <input type="text" name="category" id="category" value={selectedProduct.category || ""} onChange={handleChange} />
+                </div>
+
+                <div className="form-section">
+                    <label htmlFor="saleType">Sale Type</label>
+                    <select name="saleType" id="saleType" value={selectedProduct.saleType || ""} onChange={handleChange}>
+                        <option value="fixedPrice">Fixed Price</option>
+                        <option value="auction">Auction</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" className="submit-dugme">
+                {mode === "EDIT" ? "Izmeni" : "Send"}
+            </button>
         </form>
     );
 }
