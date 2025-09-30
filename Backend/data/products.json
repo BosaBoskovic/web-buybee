@@ -1,44 +1,44 @@
 [
   {
-    "id": 1,
-    "name": "j",
-    "description": "8",
+    "id": 3,
+    "name": "Komoda",
+    "description": "Super komoda",
     "images": [],
     "category": {
-      "id": 9,
-      "name": "8"
+      "id": 10,
+      "name": ""
     },
-    "price": 8,
+    "price": 333,
     "saleType": "fixedPrice",
-    "datePosted": "29. 9. 2025.",
+    "datePosted": "30. 9. 2025.",
     "deleted": false,
     "seller": {
       "id": 1,
       "username": "nadja"
     },
     "location": {
-      "longitude": "8",
-      "latitude": "8",
-      "street": "8",
-      "city": "8",
-      "postalCode": "8"
+      "longitude": "3",
+      "latitude": "3",
+      "street": "kolo s",
+      "city": "",
+      "postalCode": ""
     },
     "offers": [],
-    "status": "Sold",
+    "status": "Obrada",
     "buyerId": 2
   },
   {
-    "id": 2,
-    "name": "Voda",
-    "description": "Hladna",
+    "id": 4,
+    "name": "Dress",
+    "description": "Crvena",
     "images": [],
     "category": {
-      "id": 3,
-      "name": "Drinks"
+      "id": 4,
+      "name": "Chlotes"
     },
-    "price": 60,
+    "price": 1900,
     "saleType": "auction",
-    "datePosted": "29. 9. 2025.",
+    "datePosted": "30. 9. 2025.",
     "deleted": false,
     "seller": {
       "id": 1,
@@ -49,20 +49,158 @@
       "latitude": "8",
       "street": "Ulica",
       "city": "Grad",
-      "postalCode": "292"
+      "postalCode": "21000"
     },
     "offers": [
       {
         "id": 2,
-        "price": 89,
+        "price": 2100,
         "customerId": 2
       },
       {
         "id": 1,
-        "price": 67,
+        "price": 2000,
         "customerId": 2
       }
     ],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 5,
+    "name": "Voda",
+    "description": "Ukusna",
+    "images": [],
+    "category": {
+      "id": 11,
+      "name": "Food"
+    },
+    "price": 100,
+    "saleType": "fixedPrice",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "1",
+      "latitude": "1",
+      "street": "Kolo srpskih sestara ",
+      "city": "Novi Sad",
+      "postalCode": "12345"
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 7,
+    "name": "Torba",
+    "description": "lepa",
+    "images": [],
+    "category": {
+      "id": 12,
+      "name": "accessories"
+    },
+    "price": 3000,
+    "saleType": "auction",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "8",
+      "latitude": "8",
+      "street": "nikolina",
+      "city": "Sremska Mitrovica",
+      "postalCode": "1234567"
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 8,
+    "name": "Sveska",
+    "description": "sarena sveska",
+    "images": [],
+    "category": {
+      "id": 8,
+      "name": "School"
+    },
+    "price": 200,
+    "saleType": "fixedPrice",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "1",
+      "latitude": "1",
+      "street": "Markoviceva",
+      "city": "Brcko",
+      "postalCode": "123"
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 9,
+    "name": "Telefon",
+    "description": "crveni",
+    "images": [],
+    "category": {
+      "id": 6,
+      "name": "computer"
+    },
+    "price": 10000,
+    "saleType": "fixedPrice",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "1",
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 10,
+    "name": "Narukvica",
+    "description": "lepaa",
+    "images": [],
+    "category": {
+      "id": 12,
+      "name": "accessories"
+    },
+    "price": 1,
+    "saleType": "fixedPrice",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "2",
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
     "status": "Sold",
     "buyerId": 2
   }
