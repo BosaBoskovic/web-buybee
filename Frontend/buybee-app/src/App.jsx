@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { HashRouter, Routes, Route } from "react-router-dom";
 import ProductPage from "./pages/productsPage/productPage.jsx";
 import ProductDetails from "./pages/productsPage/components/productDetails.jsx";
@@ -8,21 +9,29 @@ import Header from "./pages/headerPages/headerPage.jsx";
 import "./App.css";
 
 function App() {
-    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const [user, setUser] = useState(null);
+
+    useEffect(() => {
+        const storedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        if (storedUser) {
+            setUser(storedUser);
+        }
+    }, []);
 
     const handleLogout = () => {
         localStorage.removeItem("loggedUser");
-        window.location.reload();
+        //window.location.reload();
+        setUser(null);
     };
 
     return (
         <HashRouter>
-            <Header user={loggedUser} onLogout={handleLogout} />
+            <Header user={user} onLogout={handleLogout} />
             <div className="App" style={{ marginTop: "80px" }}>
                 <Routes>
-                    <Route path="/products" element={<ProductPage />} />
+                    <Route path="/products" element={<ProductPage user={user} />} />
                     <Route path="/products/:id" element={<ProductDetails />} />
-                    <Route path="/users" element={<UsersPage />} />
+                    <Route path="/users" element={<UsersPage setUser={setUser} />} />
                     <Route path="/users/profile/:id" element={<UserProfilePage />} />
                     <Route path="/users/update" element={<UpdateProfilePage />} />
                 </Routes>

@@ -8,18 +8,15 @@ import { useProductsList } from "../../hooks/useProductsList.js";
 import "./ProductsPage.css";
 import "../headerPages/headerPage.css";
 
-export default function ProductsPage() {
+export default function ProductsPage({ user }) {
     const [products, dispatch] = useReducer(productsReducer, []);
     const [mode, setMode] = useState("BROWSE");
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [selectedProductId, setSelectedProductId] = useState(null);
-    const [user, setUser] = useState(() => {
-        return JSON.parse(localStorage.getItem("loggedUser"));
-    });
+    
     const productsList = useProductsList();
     const navigate = useNavigate();
 
-    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
     const isSeller = user?.role === "Prodavac";
 
     useEffect(() => {
@@ -27,9 +24,8 @@ export default function ProductsPage() {
     }, [productsList]);
 
     const showForm = () => {
-    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
-    const userId = loggedUser?.id;
-    const role = loggedUser?.role;
+    const userId = user?.id;
+    const role = user?.role;
 
     if (!userId) {
         alert("Morate se ulogovati da biste dodali proizvod!");
@@ -44,14 +40,13 @@ export default function ProductsPage() {
 
     setMode("CREATE");
 
-    // Popravljeno: dodato images i location
     setSelectedProduct({
         name: "",
         price: "",
         description: "",
         category: "",
         saleType: "fixedPrice",
-        images: [], // OBAVEZNO
+        images: [], 
         location: {
             longitude: "",
             latitude: "",
@@ -81,7 +76,7 @@ export default function ProductsPage() {
     if (mode === "CREATE") {
         const payload = {
             ...selectedProduct,
-            price: Number(selectedProduct.price), // OBAVEZNO broj
+            price: Number(selectedProduct.price), 
         };
 
         axios
@@ -94,7 +89,7 @@ export default function ProductsPage() {
                 dispatch({ type: productActions.ADD, payload: response.data });
             })
             .catch((err) => {
-                console.log(err.response?.data); // vidi razlog
+                console.log(err.response?.data); 
                 alert(
                     err.response?.data?.message || "Greška pri dodavanju proizvoda"
                 );
