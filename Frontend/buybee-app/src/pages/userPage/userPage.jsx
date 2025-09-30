@@ -2,11 +2,10 @@ import { useState } from "react";
 import axios from "axios";
 import UserForm from "./components/userForm";
 import { useNavigate } from "react-router-dom";
-//import "./UsersPage.css";
 
-export default function UsersPage() {
+export default function UsersPage({ setUser }) {
     const [mode, setMode] = useState("LOGIN"); // ili "REGISTER"
-    const [user, setUser] = useState({
+    const [user, setUserForm] = useState({
         name: "",
         surname: "",
         username: "",
@@ -17,19 +16,23 @@ export default function UsersPage() {
     });
 
     const navigate = useNavigate();
+
     const handleSubmit = () => {
         if (mode === "REGISTER") {
             axios
                 .post("http://localhost:5000/users/register", user)
                 .then((response) => {
                     alert("Registracija uspešna!");
-                    setMode("LOGIN");
+                    // Ako želiš da odmah loginuje korisnika:
+                    localStorage.setItem("loggedUser", JSON.stringify(response.data.user));
+                    setUser(response.data.user);
+                    navigate("/products");
+
+                    // Ako želiš samo da prebaci na login formu, onda samo:
+                    // setMode("LOGIN");
                 })
                 .catch((err) => {
-                    alert(
-                        err.response?.data?.message ||
-                            "Greška prilikom registracije"
-                    );
+                    alert(err.response?.data?.message || "Greška prilikom registracije");
                 });
         } else if (mode === "LOGIN") {
             axios
@@ -40,24 +43,13 @@ export default function UsersPage() {
                 .then((response) => {
                     alert("Prijava uspešna!");
                     console.log("Ulogovani korisnik:", response.data.user);
-                    // *Čuvanje logovanog korisnika*
-                    localStorage.setItem(
-                        "loggedUser",
-                        JSON.stringify(response.data.user)
-                    );
 
+                    localStorage.setItem("loggedUser", JSON.stringify(response.data.user));
+                    setUser(response.data.user);   // 🔑 odmah ažurira App.jsx state
                     navigate("/products");
-                     // **Čuvanje logovanog korisnika**
-                    localStorage.setItem("loggedUser",
-                    JSON.stringify(response.data.user)
-        );
-
-        navigate("/products");
                 })
                 .catch((err) => {
-                    alert(
-                        err.response?.data?.message || "Greška prilikom prijave"
-                    );
+                    alert(err.response?.data?.message || "Greška prilikom prijave");
                 });
         }
     };
@@ -68,7 +60,7 @@ export default function UsersPage() {
             <UserForm
                 mode={mode}
                 user={user}
-                setUser={setUser}
+                setUser={setUserForm}
                 handleSubmit={handleSubmit}
             />
             <div className="switch-mode">

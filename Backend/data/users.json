@@ -44,5 +44,22 @@
     ],
     "reviews": [],
     "averageGrade": 0
+  },
+  {
+    "id": 3,
+    "name": "Marko",
+    "surname": "Markovic",
+    "username": "maki",
+    "email": "markec@gmail.com",
+    "phone": "0987654",
+    "password": "maki",
+    "birthDate": null,
+    "profilePicture": "",
+    "description": "",
+    "role": "Kupac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
   }
 ]
