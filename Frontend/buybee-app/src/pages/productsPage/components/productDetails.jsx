@@ -15,7 +15,7 @@ export default function ProductDetails() {
     const [rejectionReason, setRejectionReason] = useState("");
     const [offerPrice, setOfferPrice] = useState("");
 
-    const userId = localStorage.getItem("userId") || 2;
+    const userId = loggedUser?.id;
 
     const statusMap = {
         InProgress: "Dostupan",
@@ -43,7 +43,10 @@ export default function ProductDetails() {
 
     const handleUpdate = () => {
         axios
-            .put(`http://localhost:5000/products/${id}`, product)
+            .put(`http://localhost:5000/products/${id}`, product, {
+            headers: { "user-id": loggedUser.id }
+        })
+        
             .then(() => {
                 alert("Product successfully updated!");
                 setMode("VIEW");
@@ -57,7 +60,10 @@ export default function ProductDetails() {
     const handleDelete = () => {
         if (window.confirm("Are you sure you want to delete this product?")) {
             axios
-                .delete(`http://localhost:5000/products/${id}`)
+                .delete(`http://localhost:5000/products/${id}`, {
+                headers: { "user-id": loggedUser.id }
+            })
+            
                 .then(() => {
                     alert("Proizvod uspešno obrisan!");
                     navigate("/products");
@@ -111,6 +117,7 @@ export default function ProductDetails() {
                         "Greška pri završetku aukcije"
                 );
             });
+            
     };
 
     const handleBuy = () => {

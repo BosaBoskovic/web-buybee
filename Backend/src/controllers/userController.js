@@ -136,7 +136,7 @@ exports.updateProfile = (req, res) => {
     users = users.map((u) => (u.id === userId ? user : u));
     writeJSON(usersFilePath, users);
 
-    res.status(200).json({ message: "Profil uspešno ažuriran!", user });
+    res.status(200).json({ message: "Profile successfully apdated!", user });
 };
 
 // Pregled profila drugih korisnika

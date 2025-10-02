@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom"; // ➕ dodaj useNavigate
 import axios from "axios";
 import "./UserProfilePage.css";
 
 export default function UserProfilePage() {
     const { id } = useParams();
+    const navigate = useNavigate(); // ➕ koristi navigate
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    // ➕ loggedUser definisan ovde, dostupan svuda
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+
     useEffect(() => {
-        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
         if (!loggedUser) {
             setError("Morate biti ulogovani da biste videli profil.");
             setLoading(false);
@@ -34,68 +37,56 @@ export default function UserProfilePage() {
                 );
                 setLoading(false);
             });
-    }, [id]);
+    }, [id, loggedUser]);
 
     if (loading) return <p>Učitavanje...</p>;
     if (error) return <p style={{ color: "red" }}>{error}</p>;
 
     return (
         <div className="user-profile">
-            <h1>Profil korisnika: {profile.username}</h1>
-            <div className="basic-info">
-                <img
-                    src={profile.profilePicture || "/default-profile.png"}
-                    alt="Profile"
-                    width={150}
-                />
-                <p>
-                    <strong>Ime:</strong> {profile.name} {profile.surname}
-                </p>
-                <p>
-                    <strong>Email:</strong> {profile.email}
-                </p>
-                <p>
-                    <strong>Telefon:</strong> {profile.phone}
-                </p>
-                <p>
-                    <strong>Opis:</strong> {profile.description}
-                </p>
-                <p>
-                    <strong>Prosečna ocena:</strong>{" "}
-                    {profile.averageGrade || "Nema ocena"}
-                </p>
-            </div>
-
-            <div className="user-products">
-                <h2>Proizvodi</h2>
-                {profile.products.length === 0 ? (
-                    <p>Nema proizvoda</p>
-                ) : (
-                    <ul>
-                        {profile.products.map((p) => (
-                            <li key={p.id}>
-                                {p.name} - {p.price} RSD
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
-
-            <div className="user-reviews">
-                <h2>Recenzije</h2>
-                {profile.reviews.length === 0 ? (
-                    <p>Nema recenzija</p>
-                ) : (
-                    <ul>
-                        {profile.reviews.map((r, index) => (
-                            <li key={index}>
-                                <strong>{r.reviewerName}</strong>: {r.comment}{" "}
-                                (Ocena: {r.grade})
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
+        <div className="card basic-info">
+            <h1>{profile.username}</h1>
+            <img src={profile.profilePicture || "/default-profile.png"} alt="Profile" />
+            <p><strong>Ime:</strong> {profile.name} {profile.surname}</p>
+            <p><strong>Email:</strong> {profile.email}</p>
+            <p><strong>Telefon:</strong> {profile.phone}</p>
+            <p><strong>Opis:</strong> {profile.description}</p>
+            <p><strong>Prosečna ocena:</strong> {profile.averageGrade || "Nema ocena"}</p>
         </div>
+    
+        <div className="card user-products">
+            <h2>Proizvodi</h2>
+            {profile.products.length === 0 ? <p>Nema proizvoda</p> : (
+                <ul>
+                    {profile.products.map((p) => (
+                        <li key={p.id}>{p.name} - {p.price} RSD</li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    
+        <div className="card user-reviews">
+            <h2>Recenzije</h2>
+            {profile.reviews.length === 0 ? <p>Nema recenzija</p> : (
+                <ul>
+                    {profile.reviews.map((r, index) => (
+                        <li key={index}><strong>{r.reviewerName}</strong>: {r.comment} (Ocena: {r.grade})</li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    
+        {loggedUser?.id === profile.id && (
+            <div style={{ marginTop: "20px", textAlign: "center" }}>
+                <button
+                    onClick={() => navigate(`/users/update/${profile.id}`)}
+                    className="update-btn"
+                >
+                    🐝 Sweeten Your Profile
+                </button>
+            </div>
+        )}
+    </div>
+    
     );
 }
