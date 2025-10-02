@@ -2,9 +2,10 @@ import { useState } from "react";
 import axios from "axios";
 import UserForm from "./components/userForm";
 import { useNavigate } from "react-router-dom";
+import "./userPage.css";
 
 export default function UsersPage({ setUser }) {
-    const [mode, setMode] = useState("LOGIN"); // ili "REGISTER"
+    const [mode, setMode] = useState("LOGIN");
     const [user, setUserForm] = useState({
         name: "",
         surname: "",
@@ -23,13 +24,9 @@ export default function UsersPage({ setUser }) {
                 .post("http://localhost:5000/users/register", user)
                 .then((response) => {
                     alert("Registracija uspešna!");
-                    // Ako želiš da odmah loginuje korisnika:
                     localStorage.setItem("loggedUser", JSON.stringify(response.data.user));
                     setUser(response.data.user);
                     navigate("/products");
-
-                    // Ako želiš samo da prebaci na login formu, onda samo:
-                    // setMode("LOGIN");
                 })
                 .catch((err) => {
                     alert(err.response?.data?.message || "Greška prilikom registracije");
@@ -42,10 +39,8 @@ export default function UsersPage({ setUser }) {
                 })
                 .then((response) => {
                     alert("Prijava uspešna!");
-                    console.log("Ulogovani korisnik:", response.data.user);
-
                     localStorage.setItem("loggedUser", JSON.stringify(response.data.user));
-                    setUser(response.data.user);   // 🔑 odmah ažurira App.jsx state
+                    setUser(response.data.user); 
                     navigate("/products");
                 })
                 .catch((err) => {
@@ -56,29 +51,36 @@ export default function UsersPage({ setUser }) {
 
     return (
         <div id="users-page">
-            <h1>{mode === "REGISTER" ? "Registracija" : "Prijava"}</h1>
-            <UserForm
-                mode={mode}
-                user={user}
-                setUser={setUserForm}
-                handleSubmit={handleSubmit}
-            />
-            <div className="switch-mode">
-                {mode === "REGISTER" ? (
-                    <p>
-                        Već imate nalog?{" "}
-                        <button onClick={() => setMode("LOGIN")}>
-                            Prijavite se
-                        </button>
-                    </p>
-                ) : (
-                    <p>
-                        Nemate nalog?{" "}
-                        <button onClick={() => setMode("REGISTER")}>
-                            Registrujte se
-                        </button>
-                    </p>
-                )}
+            <div className="form-container">
+                <h1>{mode === "REGISTER" ? "Join the Hive" : "Buzz in"}</h1>
+                <h2 className="page-subtitle">
+                    {mode === "REGISTER"
+                        ? "Create an account to start buzzing with shopping!"
+                        : "Sign in to your hive."}
+                </h2>
+                <UserForm
+                    mode={mode}
+                    user={user}
+                    setUser={setUserForm}
+                    handleSubmit={handleSubmit}
+                />
+                <div className="switch-mode">
+                    {mode === "REGISTER" ? (
+                        <p>
+                            Already part of the hive?{" "}
+                            <button onClick={() => setMode("LOGIN")} className="switch-btn">
+                                Buzz in
+                            </button>
+                        </p>
+                    ) : (
+                        <p>
+                            Not buzzing with us yet?{" "}
+                            <button onClick={() => setMode("REGISTER")} className="switch-btn">
+                                Join the Hive
+                            </button>
+                        </p>
+                    )}
+                </div>
             </div>
         </div>
     );

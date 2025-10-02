@@ -7,9 +7,7 @@ export default function Header({ user, onLogout }) {
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const handleProfileClick = () => {
-        setMenuOpen(!menuOpen);
-    };
+    const handleProfileClick = () => setMenuOpen(!menuOpen);
 
     const handleViewProfile = () => {
         if (user) navigate(`/users/profile/${user.id}`);
@@ -23,31 +21,42 @@ export default function Header({ user, onLogout }) {
 
     return (
         <header>
-            <div className="header-container">
-                <div className="logo">BuyBee</div>
-                <div className="header-buttons">
-                    {user ? (
-                        <>
-                            <button className="profile-btn" onClick={handleProfileClick}>
-                                <MdOutlinePerson size={24} />
-                                {user.name}
-                            </button>
-                            <div className={`profile-menu ${menuOpen ? "open" : ""}`}>
-                                <button onClick={handleViewProfile}>
-                                    <MdOutlinePerson style={{ marginRight: "0.5rem" }} />
-                                    View Profile
-                                </button>
-                                <button onClick={handleLogout}>
-                                    <IoLogOutOutline style={{ marginRight: "0.5rem" }} />
-                                    Logout
-                                </button>
-                            </div>
-                        </>
-                    ) : (
-                        <button onClick={() => navigate("/users")}>Login / Register</button>
-                    )}
-                </div>
-            </div>
-        </header>
+  <div className="header-container">
+    <div className="logo">BuyBee</div>
+
+    <div className="profile-wrapper">
+      {user ? (
+        <>
+          <button className="profile-btn" onClick={handleProfileClick}>
+            <MdOutlinePerson size={20} />
+            {user.name}
+          </button>
+          <div className={`profile-menu ${menuOpen ? "open" : ""}`}>
+            <button onClick={handleViewProfile}>
+              <MdOutlinePerson style={{ marginRight: "0.5rem" }} />
+              View Profile
+            </button>
+            <button onClick={handleLogout}>
+              <IoLogOutOutline style={{ marginRight: "0.5rem" }} />
+              Logout
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <button className="profile-btn" onClick={handleProfileClick}>
+            Login / Register
+          </button>
+          <div className={`profile-menu ${menuOpen ? "open" : ""}`}>
+            <button onClick={() => navigate("/users/login")}>Login</button>
+            <button onClick={() => navigate("/users/register")}>Register</button>
+          </div>
+        </>
+      )}
+    </div>
+
+  </div>
+</header>
+
     );
 }
