@@ -10,8 +10,6 @@
     "role": "Prodavac",
     "blocked": false,
     "products": [
-      7,
-      8,
       9
     ],
     "reviews": [
@@ -48,7 +46,12 @@
       4,
       5,
       9,
-      10
+      10,
+      8,
+      7,
+      11,
+      12,
+      14
     ],
     "reviews": [],
     "averageGrade": 0
@@ -65,6 +68,43 @@
     "profilePicture": "",
     "description": "",
     "role": "Kupac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
+  },
+  {
+    "id": 4,
+    "name": "ana",
+    "surname": "anic",
+    "username": "ana",
+    "email": "ana@gmail.com",
+    "phone": "1121",
+    "password": "ana",
+    "birthDate": null,
+    "profilePicture": "",
+    "description": "",
+    "role": "Kupac",
+    "blocked": false,
+    "products": [
+      13,
+      15
+    ],
+    "reviews": [],
+    "averageGrade": 0
+  },
+  {
+    "id": 5,
+    "name": "marija",
+    "surname": "mikic",
+    "username": "marija",
+    "email": "makica@gmail.com",
+    "phone": "+381678392",
+    "password": "marija",
+    "birthDate": null,
+    "profilePicture": "",
+    "description": "",
+    "role": "Prodavac",
     "blocked": false,
     "products": [],
     "reviews": [],

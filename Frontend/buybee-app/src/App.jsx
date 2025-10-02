@@ -33,7 +33,7 @@ function App() {
                     <Route path="/products/:id" element={<ProductDetails />} />
                     <Route path="/users" element={<UsersPage setUser={setUser} />} />
                     <Route path="/users/profile/:id" element={<UserProfilePage />} />
-                    <Route path="/users/update" element={<UpdateProfilePage />} />
+                    <Route path="/users/update/:id" element={<UpdateProfilePage />} />
                 </Routes>
             </div>
         </HashRouter>

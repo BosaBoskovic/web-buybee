@@ -112,19 +112,36 @@ exports.updateProduct = (req, res) => {
         });
     }
 
+    // prvo izvuci podatke iz requesta
     const { name, description, category, price, saleType } = req.body;
 
+    // obradi kategoriju
+    const categories = readJSON(categoriesFilePath);
+    let categoryObj = category;
+
+    if (typeof category === "string") {
+        categoryObj = categories.find(c => c.name.toLowerCase() === category.toLowerCase());
+        if (!categoryObj) {
+            const newCategoryId = getNextId(categories);
+            categoryObj = { id: newCategoryId, name: category };
+            categories.push(categoryObj);
+            writeJSON(categoriesFilePath, categories);
+        }
+    }
+
+    // update polja
     product.name = name;
     product.description = description;
-    product.category = category;
+    product.category = categoryObj; // ✅ ovde ubacujemo pravi objekat
     product.price = price;
     product.saleType = saleType;
 
     products = products.map((p) => (p.id === id ? product : p));
     writeJSON(productsFilePath, products);
 
-    res.status(201).json(product);
+    res.status(200).json(product);
 };
+
 
 exports.deleteProduct = (req, res) => {
     const loggedUserId = parseInt(req.headers["user-id"]);
@@ -186,10 +203,8 @@ exports.endAuction = (req, res) => {
     }
 
     const highestOffer = product.offers.sort((a, b) => b.price - a.price)[0];
-    const buyerId =
-        highestOffer.userId ||
-        highestOffer.customerId ||
-        highestOffer.customer?.id;
+    const buyerId = highestOffer.userId;
+
 
     if (!buyerId) {
         return res.status(400).json({ message: "Ponuda nema validnog kupca." });
@@ -241,7 +256,7 @@ exports.buyProduct = (req, res) => {
 
         // Aukcija
     } else if (product.saleType === "auction") {
-        const offer = Number(offerPrice); // <--- obavezno pretvori u broj
+        const offer = Number(offerPrice);
         const highestOffer = product.offers.length
             ? Math.max(...product.offers.map((o) => o.price))
             : product.price;
@@ -256,7 +271,7 @@ exports.buyProduct = (req, res) => {
         product.offers.push({
             id: getNextId(product.offers),
             price: offer,
-            customerId: buyer.id,
+            userId: buyer.id,
         });
     }
 

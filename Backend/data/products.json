@@ -118,8 +118,15 @@
       "city": "Sremska Mitrovica",
       "postalCode": "1234567"
     },
-    "offers": [],
-    "status": "InProgress"
+    "offers": [
+      {
+        "id": 1,
+        "price": 3020,
+        "customerId": 2
+      }
+    ],
+    "status": "Obrada",
+    "buyerId": 2
   },
   {
     "id": 8,
@@ -146,7 +153,8 @@
       "postalCode": "123"
     },
     "offers": [],
-    "status": "InProgress"
+    "status": "Sold",
+    "buyerId": 2
   },
   {
     "id": 9,
@@ -203,5 +211,167 @@
     "offers": [],
     "status": "Sold",
     "buyerId": 2
+  },
+  {
+    "id": 11,
+    "name": "aaa",
+    "description": "mmm",
+    "images": [],
+    "category": {
+      "id": 13,
+      "name": "aa"
+    },
+    "price": 111,
+    "saleType": "auction",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "1",
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [
+      {
+        "id": 2,
+        "price": 131,
+        "customerId": 2
+      },
+      {
+        "id": 1,
+        "price": 121,
+        "customerId": 2
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 12,
+    "name": "mmm",
+    "description": "mmm",
+    "images": [],
+    "category": {
+      "id": 14,
+      "name": "mmmmmmm"
+    },
+    "price": 123,
+    "saleType": "fixedPrice",
+    "datePosted": "30. 9. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 13,
+    "name": "marama",
+    "description": "super",
+    "images": [],
+    "category": {
+      "id": 1,
+      "name": "Clothes"
+    },
+    "price": 111,
+    "saleType": "fixedPrice",
+    "datePosted": "1. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 4
+  },
+  {
+    "id": 14,
+    "name": "patike",
+    "description": "airmax",
+    "images": [],
+    "category": {
+      "id": 1,
+      "name": "Clothes"
+    },
+    "price": 1000,
+    "saleType": "auction",
+    "datePosted": "1. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [
+      {
+        "id": 2,
+        "price": 1300,
+        "userId": 2
+      },
+      {
+        "id": 1,
+        "price": 1200,
+        "userId": 4
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 15,
+    "name": "lak za noktee",
+    "description": "plavi",
+    "images": [],
+    "category": {
+      "id": 12,
+      "name": "accessories"
+    },
+    "price": "120",
+    "saleType": "fixedPrice",
+    "datePosted": "1. 10. 2025.",
+    "deleted": true,
+    "seller": {
+      "id": 5,
+      "username": "marija"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 4
   }
 ]
