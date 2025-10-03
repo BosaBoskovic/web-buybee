@@ -44,6 +44,8 @@ export default function UserProfilePage() {
 
     return (
         <div className="user-profile">
+    
+    <div className="section-wrapper">
         <div className="card basic-info">
             <h1>{profile.username}</h1>
             <img src={profile.profilePicture || "/default-profile.png"} alt="Profile" />
@@ -53,7 +55,9 @@ export default function UserProfilePage() {
             <p><strong>Opis:</strong> {profile.description}</p>
             <p><strong>Prosečna ocena:</strong> {profile.averageGrade || "Nema ocena"}</p>
         </div>
-    
+    </div>
+
+    <div className="section-wrapper">
         <div className="card user-products">
             <h2>Proizvodi</h2>
             {profile.products.length === 0 ? <p>Nema proizvoda</p> : (
@@ -64,7 +68,9 @@ export default function UserProfilePage() {
                 </ul>
             )}
         </div>
-    
+    </div>
+
+    <div className="section-wrapper">
         <div className="card user-reviews">
             <h2>Recenzije</h2>
             {profile.reviews.length === 0 ? <p>Nema recenzija</p> : (
@@ -75,18 +81,21 @@ export default function UserProfilePage() {
                 </ul>
             )}
         </div>
-    
-        {loggedUser?.id === profile.id && (
-            <div style={{ marginTop: "20px", textAlign: "center" }}>
-                <button
-                    onClick={() => navigate(`/users/update/${profile.id}`)}
-                    className="update-btn"
-                >
-                    🐝 Sweeten Your Profile
-                </button>
-            </div>
-        )}
     </div>
+
+    {loggedUser?.id === profile.id && (
+        <div style={{ marginTop: "20px", textAlign: "center" }}>
+            <button
+                onClick={() => navigate(`/users/update/${profile.id}`)}
+                className="update-btn"
+            >
+                🐝 Sweeten Your Profile
+            </button>
+        </div>
+    )}
+
+</div>
+
     
     );
 }

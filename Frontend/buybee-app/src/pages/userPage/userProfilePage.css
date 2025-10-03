@@ -1,32 +1,49 @@
+/* Glavni container – samo centriranje, bez bež pozadine */
 .user-profile {
     min-height: 60vh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 30px; /* razmak između sekcija */
     padding: 30px 20px;
-    background: rgba(246, 230, 194, 0.9); /* soft honey background */
     font-family: "Poppins", sans-serif;
 }
 
-/* Card style for all sections */
+/* Sekcija koja dobija bež pozadinu */
+.section-wrapper {
+    background: rgba(246, 230, 194, 0.9); /* svetla bež pozadina */
+    border-radius: 25px;
+    padding: 20px; /* unutrašnji razmak */
+    width: 100%;
+    max-width: 750px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+    /* da bela kartica nikad ne "beži" van */
+    box-sizing: border-box;
+}
+
+/* Unutrašnja kartica (bela) */
 .card {
     background-color: rgba(255, 255, 255, 0.95);
     border-radius: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     padding: 25px 30px;
-    margin-bottom: 25px;
+    
+    /* ovde je trik 👇 */
     width: 100%;
-    max-width: 700px;
+    box-sizing: border-box; /* računa padding u širinu */
 }
 
-/* Headings */
+
+
+/* Naslovi */
 .user-profile h1, .user-profile h2 {
     color: #7a4720;
     text-align: center;
     margin-bottom: 15px;
 }
 
-/* Profile image */
+/* Profilna slika */
 .basic-info img {
     border-radius: 50%;
     width: 150px;
@@ -37,27 +54,27 @@
     box-shadow: 0 4px 10px rgba(228, 111, 32, 0.2);
 }
 
-/* Info items */
+/* Tekst info */
 .basic-info p {
     font-size: 1rem;
     color: #7a4720;
     margin: 5px 0;
 }
 
-/* Lists for products & reviews */
+/* Liste proizvoda i recenzija */
 .user-products ul, .user-reviews ul {
     list-style: none;
     padding: 0;
 }
 
 .user-products li, .user-reviews li {
-    background-color: rgba(252, 178, 121, 0.2);
+    background-color: rgba(252, 178, 121, 0.15); /* lagana narandžasta pozadina */
     border-radius: 10px;
     padding: 8px 12px;
     margin-bottom: 8px;
 }
 
-/* Update profile button */
+/* Dugme */
 .update-btn {
     background-color: #E46F20;
     color: white;
