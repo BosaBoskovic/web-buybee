@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import ProductForm from "./components/productForm";
 import ProductTable from "./components/productTable";
 import { productActions, productsReducer } from "./productsReducer";
@@ -16,12 +16,25 @@ export default function ProductsPage({ user }) {
     
     const productsList = useProductsList();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const isSeller = user?.role === "Prodavac";
 
     useEffect(() => {
-        dispatch({ type: productActions.SET, payload: productsList || [] });
-    }, [productsList]);
+        const params = new URLSearchParams(location.search);
+        const search = params.get("search");
+
+        if (search) {
+            axios
+            .get(`http://localhost:5000/products/search?q=${encodeURIComponent(search)}`)
+            .then((res) => {
+                dispatch({ type: productActions.SET, payload: res.data });
+            })
+            .catch((err) => console.error(err));
+        } else {
+            dispatch({ type: productActions.SET, payload: productsList || [] });
+        }
+    }, [productsList, location.search]);
 
     const showForm = () => {
     const userId = user?.id;
@@ -57,45 +70,82 @@ export default function ProductsPage({ user }) {
     });
 };
 
-    const handleSubmit = () => {
-    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
-    const userId = loggedUser?.id;
-    const role = loggedUser?.role;
+    const handleSubmit = async () => {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        const userId = loggedUser?.id;
+        const role = loggedUser?.role;
 
-    if (!userId) {
-        alert("Morate se ulogovati da biste dodali proizvod!");
-        navigate("/users");
-        return;
-    }
+        if (!userId) {
+            alert("Morate se ulogovati da biste dodali proizvod!");
+            navigate("/users");
+            return;
+        }
 
-    if (role !== "Prodavac") {
-        alert("Samo prodavci mogu da dodaju proizvode!");
-        return;
-    }
+        if (role !== "Prodavac") {
+            alert("Samo prodavci mogu da dodaju proizvode!");
+            return;
+        }
 
-    if (mode === "CREATE") {
-        const payload = {
-            ...selectedProduct,
-            price: Number(selectedProduct.price), 
-        };
-
-        axios
-            .post("http://localhost:5000/products", payload, {
-                headers: { "user-id": userId },
-            })
-            .then((response) => {
-                alert("Novi proizvod uspešno kreiran");
-                setMode("BROWSE");
-                dispatch({ type: productActions.ADD, payload: response.data });
-            })
-            .catch((err) => {
-                console.log(err.response?.data); 
-                alert(
-                    err.response?.data?.message || "Greška pri dodavanju proizvoda"
-                );
+        try {
+            // 1. Upload slika ako postoje
+            let imageUrls = selectedProduct.images || []; // ako već ima starih URL-ova
+            if (selectedProduct.imageFiles && selectedProduct.imageFiles.length > 0) {
+            const formData = new FormData();
+            selectedProduct.imageFiles.forEach(file => {
+                formData.append("images", file);
             });
-    }
-};
+
+            const uploadResponse = await axios.post(
+                "http://localhost:5000/api/upload",
+                formData,
+                { headers: { "Content-Type": "multipart/form-data" } }
+            );
+
+            imageUrls = uploadResponse.data.urls; // npr. ["/uploads/img1.jpg"]
+            }
+
+            // 2. Payload za backend
+            const payload = {
+            ...selectedProduct,
+            price: Number(selectedProduct.price),
+            images: imageUrls,
+            imageFiles: undefined // ne šaljemo fajlove
+            };
+
+            console.log("PAYLOAD koji se šalje:", JSON.stringify(payload, null, 2));
+
+            // 3. Slanje proizvoda
+            let response;
+            if (mode === "EDIT") {
+            response = await axios.put(
+                `http://localhost:5000/products/${selectedProduct.id}`,
+                payload,
+                { headers: { "user-id": userId } }
+            );
+            } else {
+            response = await axios.post(
+                "http://localhost:5000/products",
+                payload,
+                { headers: { "user-id": userId } }
+            );
+            }
+
+            console.log("SUCCESS:", response.data);
+            alert("Proizvod uspešno sačuvan!");
+
+            // 4. Osveži UI
+            if (mode === "CREATE") {
+            dispatch({ type: productActions.ADD, payload: response.data });
+            } else if (mode === "EDIT") {
+            dispatch({ type: productActions.UPDATE, payload: response.data });
+            }
+            setMode("BROWSE");
+
+        } catch (err) {
+            alert(err.response?.data?.message || "Greška pri dodavanju proizvoda");
+        }
+    };
+
 
     const handleRowClick = (product) => {
         setSelectedProduct(product);
