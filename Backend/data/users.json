@@ -10,7 +10,13 @@
     "role": "Prodavac",
     "blocked": false,
     "products": [
-      9
+      9,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
     ],
     "reviews": [
       {
