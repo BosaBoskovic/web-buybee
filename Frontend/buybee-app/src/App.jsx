@@ -6,6 +6,7 @@ import UsersPage from "./pages/userPage/userPage.jsx";
 import UserProfilePage from "./pages/userPage/userProfilePage.jsx";
 import UpdateProfilePage from "./pages/userPage/updateProfilePage.jsx";
 import Header from "./pages/headerPages/headerPage.jsx";
+import MyPurchasesPage from "./pages/headerPages/myPurchasesPage.jsx";
 import "./App.css";
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
                     <Route path="/users" element={<UsersPage setUser={setUser} />} />
                     <Route path="/users/profile/:id" element={<UserProfilePage />} />
                     <Route path="/users/update/:id" element={<UpdateProfilePage />} />
+                    <Route path="/purchases/:id" element={<MyPurchasesPage />} />
                 </Routes>
             </div>
         </HashRouter>

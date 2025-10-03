@@ -45,7 +45,7 @@ class Product {
         seller,
         location,
         offers = [],
-        status = "InProgress", //InProgress, Sold, Declined, Canceled
+        status = "InProgress", //InProgress, Sold, Declined, Canceled, Obrada
         reviewedByCustomer = false,
         reviewedBySeller = false,
         deleted

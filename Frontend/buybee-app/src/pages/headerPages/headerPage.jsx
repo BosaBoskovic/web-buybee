@@ -48,8 +48,8 @@ export default function Header({ user, onLogout }) {
             Login / Register
           </button>
           <div className={`profile-menu ${menuOpen ? "open" : ""}`}>
-            <button onClick={() => navigate("/users/login")}>Login</button>
-            <button onClick={() => navigate("/users/register")}>Register</button>
+            <button onClick={() => navigate("/users")}>Login</button>
+            <button onClick={() => navigate("/users")}>Register</button>
           </div>
         </>
       )}

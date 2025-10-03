@@ -408,3 +408,15 @@ exports.searchProducts = (req, res) => {
 
     res.status(200).json(products);
 };
+
+// GET proizvode kupljene od strane određenog kupca
+exports.getPurchasesByUser = (req, res) => {
+    const userId = parseInt(req.params.userId);
+    const products = readJSON(productsFilePath);
+
+    const purchasedProducts = products.filter(
+        p => p.buyerId === userId && p.status === "Sold"
+    );
+
+    res.status(200).json(purchasedProducts);
+};

@@ -13,7 +13,8 @@ const {
     rejectPurchase,
     cancelPurchase,
     endAuction,
-    searchProducts
+    searchProducts,
+    getPurchasesByUser
 } = require("../controllers/ProductController");
 
 //dodavanje novog proizvoda
@@ -49,6 +50,7 @@ router.post("/:id/reject", rejectPurchase);
 //otkazivanje kupovine
 router.post("/:id/cancel", cancelPurchase);
 
-
+//kupljeni proizvodi kupca
+router.get("/purchases/:userId", getPurchasesByUser);
 
 module.exports = router;

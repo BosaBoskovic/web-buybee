@@ -1,5 +1,5 @@
 .update-profile-page {
-    min-height: 100vh; /* ovo daje visinu celog ekrana */
+    min-height: 60vh; /* ovo daje visinu celog ekrana */
     display: flex;
     align-items: center;
     justify-content: center;
