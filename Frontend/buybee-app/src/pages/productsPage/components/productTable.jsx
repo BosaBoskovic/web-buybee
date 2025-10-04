@@ -17,7 +17,7 @@ export default function ProductTable({ products, selectedProductId }) {
           className={`product-card ${selectedProductId === p.id ? "selected" : ""}`}
           onClick={() => navigate(`/products/${p.id}`)}
         >
-          <div className="product-image">
+          <div className="product-card-image">
             <img
               src={
                 p.images?.[0]

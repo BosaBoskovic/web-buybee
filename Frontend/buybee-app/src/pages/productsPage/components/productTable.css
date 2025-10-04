@@ -24,7 +24,7 @@
     border: 3px solid #d3f4ff;
 }
 
-.product-image img {
+.product-card-image img {
     width: 100%;
     height: 150px;
     object-fit: cover;

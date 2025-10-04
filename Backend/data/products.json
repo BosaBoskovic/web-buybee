@@ -430,7 +430,7 @@
     "offers": [],
     "status": "Sold",
     "buyerId": 2
-  },
+ },
   {
     "id": 18,
     "name": "o",
@@ -487,7 +487,7 @@
       "postalCode": "7"
     },
     "offers": [],
-    "status": "Sold",
+    "status": "Obrada",
     "buyerId": 2
   },
   {
@@ -521,6 +521,11 @@
         "id": 1,
         "price": 20,
         "userId": 2
+      },
+      {
+        "id": 2,
+        "price": 100,
+        "userId": 2
       }
     ],
     "status": "InProgress"
@@ -533,7 +538,7 @@
       "/uploads/1759484865638-411544092.jpg"
     ],
     "category": {
-      "id": 11,
+      "id": 7,
       "name": "Apartment"
     },
     "price": 100000,

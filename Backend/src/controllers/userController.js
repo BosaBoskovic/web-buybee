@@ -125,7 +125,7 @@ exports.updateProfile = (req, res) => {
     if (phone) user.phone = phone;
     if (birthDate) user.birthDate = birthDate;
     if (description) user.description = description;
-    if (profilePicture) user.profilePicture = profilePicture;
+    if (profilePicture !== undefined) user.profilePicture = profilePicture;
 
     // ažuriranje osetljivih podataka
     if (username) user.username = username;

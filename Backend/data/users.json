@@ -84,8 +84,9 @@
         }
       }
     ],
-    "averageGrade": 3.83,
-    "description": "Nadja je naj"
+    "averageGrade": 5,
+    "description": "Nadja je naj",
+    "profilePicture": "/uploads/1759594126125-343815131.png"
   },
   {
     "id": 2,
@@ -96,7 +97,7 @@
     "phone": "+381629661256",
     "password": "bosa",
     "birthDate": "2002-11-22",
-    "profilePicture": "",
+    "profilePicture": "/uploads/1759594207785-143738196.png",
     "description": "Bosa je naj",
     "role": "Kupac",
     "blocked": false,
@@ -207,14 +208,14 @@
   },
   {
     "id": 4,
-    "name": "ana",
+    "name": "anaaaaa",
     "surname": "anic",
     "username": "ana",
     "email": "ana@gmail.com",
     "phone": "1121",
     "password": "ana",
     "birthDate": null,
-    "profilePicture": "",
+    "profilePicture": "/uploads/1759593820319-110234838.jpg",
     "description": "",
     "role": "Kupac",
     "blocked": false,

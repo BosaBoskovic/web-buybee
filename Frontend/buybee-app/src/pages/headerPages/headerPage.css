@@ -1,15 +1,16 @@
 header {
   background-color: #F6E6C2;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  height: 50px; /* povećaj malo da sve stane */
+  height: 60px;
 }
 
 .header-container {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* LOGO LEVO - DUGME DESNO */
+  justify-content: space-between;
   height: 100%;
   padding: 0 2rem;
+  gap: 1rem;
 }
 
 .logo {
@@ -19,11 +20,183 @@ header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  cursor: pointer;
 }
 
-.profile-wrapper {
+.header-actions {
   display: flex;
   align-items: center;
+  gap: 1rem;
+}
+
+/* Action buttons (Categories, Filters) */
+.dropdown-wrapper {
+  position: relative;
+}
+
+.header-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 18px;
+  background-color: #fcb279;
+  color: #7A4720;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(122, 71, 32, 0.2);
+}
+
+.header-action-btn:hover {
+  background-color: #E46F20;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  background-color: #F6E6C2;
+  border: 2px solid #7A4720;
+  border-radius: 8px;
+  min-width: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+  overflow: hidden;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.dropdown-menu.open {
+  display: block;
+  animation: slideDown 0.2s ease-out;
+}
+
+.dropdown-header {
+  padding: 0.9rem 1.2rem;
+  background-color: #E46F20;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-bottom: 2px solid #7A4720;
+}
+
+.dropdown-item {
+  background: none;
+  border: none;
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  color: #7A4720;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(228, 111, 32, 0.1);
+}
+
+.dropdown-item:not(:last-child) {
+  border-bottom: 1px solid rgba(122, 71, 32, 0.2);
+}
+
+/* Filters menu specific styles */
+.filters-menu {
+  min-width: 300px;
+}
+
+.filter-group {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(122, 71, 32, 0.2);
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #7A4720;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.filter-input,
+.filter-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #fcb279;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #7A4720;
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: #E46F20;
+  box-shadow: 0 0 4px rgba(228, 111, 32, 0.3);
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price-inputs input {
+  flex: 1;
+}
+
+.price-inputs span {
+  color: #7A4720;
+  font-weight: 600;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.2rem;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-btn {
+  background-color: #ddd;
+  color: #7A4720;
+}
+
+.reset-btn:hover {
+  background-color: #ccc;
+}
+
+.apply-btn {
+  background-color: #E46F20;
+  color: white;
+}
+
+.apply-btn:hover {
+  background-color: #fcb279;
+}
+
+/* Profile button */
+.profile-wrapper {
+  position: relative;
 }
 
 .profile-btn {
@@ -31,7 +204,7 @@ header {
   align-items: center;
   gap: 0.5rem;
   padding: 10px 18px;
-  background-color: #E46F20 ;
+  background-color: #E46F20;
   color: white;
   border-radius: 10px;
   border: none;
@@ -47,6 +220,10 @@ header {
   transform: translateY(-2px);
 }
 
+.profile-btn:active {
+  transform: translateY(1px);
+}
+
 .search-form {
   display: flex;
   align-items: center;
@@ -54,7 +231,7 @@ header {
 }
 
 .search-input {
-  padding: 6px 12px;
+  padding: 8px 12px;
   border: 2px solid #7A4720;
   border-radius: 8px;
   font-size: 1rem;
@@ -67,7 +244,7 @@ header {
 }
 
 .search-btn {
-  padding: 6px 12px;
+  padding: 8px 16px;
   border: none;
   background-color: #E46F20;
   color: white;
@@ -79,15 +256,6 @@ header {
 
 .search-btn:hover {
   background-color: #fcb279;
-}
-
-
-.profile-btn:active {
-  transform: translateY(1px);
-}
-
-.profile-btn:focus {
-  outline: none;
 }
 
 .menu-overlay {
@@ -145,6 +313,9 @@ header {
   transition: background-color 0.2s;
 }
 
+.profile-menu button:hover {
+  background-color: rgba(228, 111, 32, 0.1);
+}
 
 .profile-menu button:not(:last-child) {
   border-bottom: 1px solid rgba(122, 71, 32, 0.2);
@@ -155,14 +326,9 @@ header {
     font-size: 2rem;
   }
   
+  .header-action-btn,
   .profile-btn {
-    padding: 0.5rem 1rem;
+    padding: 8px 12px;
     font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .logo {
-    font-size: 1.3rem;
   }
 }

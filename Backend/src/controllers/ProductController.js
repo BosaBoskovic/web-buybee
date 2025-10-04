@@ -469,9 +469,15 @@ exports.searchProducts = (req, res) => {
 
     // filtriranje po lokaciji
     if (location) {
-        products = products.filter(
-            p => p.location?.toLowerCase().includes(location.toLowerCase())
-        );
+       const lowerLocation = location.toLowerCase();
+        products = products.filter(p => {
+            if (!p.location) return false;
+            
+            const city = p.location.city?.toLowerCase() || "";
+            const street = p.location.street?.toLowerCase() || "";
+            
+            return city.includes(lowerLocation) || street.includes(lowerLocation);
+    });
     }
 
     res.status(200).json(products);

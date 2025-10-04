@@ -31,6 +31,7 @@ function App() {
             <Header user={user} onLogout={handleLogout} />
             <div className="App" style={{ marginTop: "80px" }}>
                 <Routes>
+                    <Route path="/categories/:id/products" element={<ProductPage user={user} />} />
                     <Route path="/products" element={<ProductPage user={user} />} />
                     <Route path="/products/:id" element={<ProductDetails />} />
                     <Route path="/users" element={<UsersPage setUser={setUser} />} />

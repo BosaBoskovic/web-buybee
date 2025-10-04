@@ -25,3 +25,18 @@ exports.getProductsByCategory = (req, res) => {
 
     res.status(200).json(filteredProducts);
 };
+
+// Pretraga kategorija po nazivu
+exports.searchCategories = (req, res) => {
+    let categories = readJSON(categoriesFilePath);
+    const { q } = req.query;
+
+    if (q) {
+        const lowerQ = q.toLowerCase();
+        categories = categories.filter(c =>
+            c.name.toLowerCase().includes(lowerQ)
+        );
+    }
+
+    res.status(200).json(categories);
+};

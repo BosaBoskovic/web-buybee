@@ -268,6 +268,19 @@ export default function ProductDetails() {
             {mode === "VIEW" ? (
                 <div className="product-details">
                     <h2>{product.name}</h2>
+                    {product.images && product.images.length > 0 && (
+                        <div className="product-images">
+                            {product.images.map((img, index) => (
+                                <img
+                                    key={index}
+                                    src={`http://localhost:5000${img}`}
+                                    alt={`${product.name} - ${index + 1}`}
+                                    className="product-image"
+                                />
+                            ))}
+                        </div>
+                    )}
+
                     <p>
                         <strong>Description:</strong> {product.description}
                     </p>
@@ -280,7 +293,9 @@ export default function ProductDetails() {
                     <p>
                         <strong>Sale Type:</strong> {product.saleType}
                     </p>
-{loggedUser?.role === "Kupac" && product.status === "Obrada" && product.buyerId === loggedUser.id && (
+
+
+                    {loggedUser?.role === "Kupac" && product.status === "Obrada" && product.buyerId === loggedUser.id && (
                         <button onClick={handleCancel}>Cancel Purchase</button>
                     )}
 
@@ -329,6 +344,53 @@ export default function ProductDetails() {
                         </div>
                     )}
 
+                    
+                    <div className="profile-links">
+                        {product.seller && (
+                            <p>
+                            <button
+                                className="ProfileButton"
+                                onClick={() => navigate(`/users/profile/${product.seller.id}`)}
+                            >
+                                👤 Seller bee
+                            </button>
+                            </p>
+                        )}
+                    </div>
+                    <div className="profile-links">
+                    {product.saleType === "auction" && product.status === "InProgress" && (
+                        <div className="highest-bidder-section">
+                            {product.offers && product.offers.length > 0 ? (
+                                <button
+                                    className="ProfileButton"
+                                    onClick={() => {
+                                        const highestOffer = product.offers.reduce((max, o) =>
+                                            o.price > max.price ? o : max
+                                        );
+                                        navigate(`/users/profile/${highestOffer.userId}`);
+                                    }}
+                                >
+                                    🏆 Top buzz
+                                </button>
+                            ) : (
+                                <p></p>
+                            )}
+                        </div>
+                    )}
+                    </div>
+
+                    <div className="profile-links">
+                        {product.status !== "InProgress" && product.buyerId && (
+                            <p>
+                            <button
+                                className="ProfileButton"
+                                onClick={() => navigate(`/users/profile/${product.buyerId}`)}
+                            >
+                                🧾 Buyer bee
+                            </button>
+                            </p>
+                        )}
+                    </div>
 
                 </div>
 ) : (

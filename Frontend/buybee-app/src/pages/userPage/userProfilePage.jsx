@@ -47,8 +47,10 @@ export default function UserProfilePage() {
     
     <div className="section-wrapper">
         <div className="card basic-info">
+            {profile.profilePicture && (
+                <img src={`http://localhost:5000${profile.profilePicture}`} alt="Profile" className="profile-image" />
+            )}
             <h1>{profile.username}</h1>
-            <img src={profile.profilePicture || "/default-profile.png"} alt="Profile" />
             <p><strong>Ime:</strong> {profile.name} {profile.surname}</p>
             <p><strong>Email:</strong> {profile.email}</p>
             <p><strong>Telefon:</strong> {profile.phone}</p>
