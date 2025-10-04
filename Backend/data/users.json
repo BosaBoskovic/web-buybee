@@ -22,8 +22,20 @@
       {
         "id": 1,
         "grade": 5,
-        "comment": "Odlican prodavac, brza dostava!",
-        "date": "29. 9. 2025.",
+        "comment": "bravo",
+        "date": "3. 10. 2025.",
+        "productId": 12,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      },
+      {
+        "id": 2,
+        "grade": 5,
+        "comment": "odlicno",
+        "date": "3. 10. 2025.",
+        "productId": 4,
         "user": {
           "id": 2,
           "username": "bosa"

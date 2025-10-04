@@ -108,7 +108,13 @@ exports.updateProduct = (req, res) => {
 
     if (product.seller.id !== loggedUserId) {
         return res.status(403).json({
-            message: "Samo vlasnik proizvoda može da menja proizvod.",
+            message: "Only the product owner can update the product.",
+        });
+    }
+
+    if (product.saleType === "auction" && product.offers && product.offers.length > 0) {
+        return res.status(400).json({
+            message: "Auction product can only be updated if there are no bids."
         });
     }
 
