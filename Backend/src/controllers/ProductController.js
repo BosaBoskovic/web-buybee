@@ -5,6 +5,8 @@ const { getNextId } = require("../utils/idHelper");
 const productsFilePath = path.join(__dirname, "../../data/products.json");
 const usersFilePath = path.join(__dirname, "../../data/users.json");
 const categoriesFilePath = path.join(__dirname, "../../data/categories.json");
+const { sendEmail } = require("../utils/emailHelper");
+
 
 exports.addProduct = (req, res) => {
     const { name, description, category, price, saleType, images, location } =
@@ -234,12 +236,12 @@ exports.endAuction = (req, res) => {
     res.status(200).json({ message: "Aukcija završena.", product });
 };
 
-exports.buyProduct = (req, res) => {
+exports.buyProduct = async (req, res) => {
     const products = readJSON(productsFilePath);
     const users = readJSON(usersFilePath);
 
     const productId = parseInt(req.params.id);
-    const { userId, offerPrice } = req.body; // offerPrice je samo za aukciju
+    const { userId, offerPrice } = req.body;
 
     const product = products.find((p) => p.id === productId);
     const buyer = users.find((u) => u.id === parseInt(userId));
@@ -255,13 +257,39 @@ exports.buyProduct = (req, res) => {
             .status(400)
             .json({ message: "Proizvod nije dostupan za kupovinu." });
 
+    const seller = users.find(u => u.id === product.seller.id);
+
     // Fiksna cena
     if (product.saleType === "fixedPrice") {
         product.status = "Obrada";
         product.buyerId = buyer.id;
 
-        // Aukcija
-    } else if (product.saleType === "auction") {
+        // Sačuvaj promene ODMAH
+        writeJSON(productsFilePath, products);
+        writeJSON(usersFilePath, users);
+
+        // Sada šalji mejlove (async, ne blokiraj odgovor)
+        sendEmail({
+            to: buyer.email,
+            subject: `Kupovina proizvoda: ${product.name}`,
+            text: `Poštovani ${buyer.name},\n\nUspešno ste kupili proizvod "${product.name}" od prodavca ${product.seller.username}.\n\nCena: ${product.price} RSD\n\nHvala što koristite BuyBee!`,
+        }).catch(err => console.error("Greška pri slanju mejla kupcu:", err));
+
+        if (seller?.email) {
+            sendEmail({
+                to: seller.email,
+                subject: `Prodat proizvod: ${product.name}`,
+                text: `Poštovani ${seller.name},\n\nVaš proizvod "${product.name}" je prodat kupcu ${buyer.username}.\n\nCena: ${product.price} RSD\n\nMolimo vas da potvrdite prodaju u sistemu.`,
+            }).catch(err => console.error("Greška pri slanju mejla prodavcu:", err));
+        }
+
+        return res.status(200).json({ 
+            message: "Kupovina uspešno zabeležena. Mejlovi su poslati.", 
+            product 
+        });
+    }
+    // Aukcija
+    else if (product.saleType === "auction") {
         const offer = Number(offerPrice);
         const highestOffer = product.offers.length
             ? Math.max(...product.offers.map((o) => o.price))
@@ -273,21 +301,34 @@ exports.buyProduct = (req, res) => {
                 .json({ message: "Ponuda mora biti veća od prethodne." });
         }
 
-        // dodaj ponudu
+        // Dodaj ponudu
         product.offers.push({
             id: getNextId(product.offers),
             price: offer,
             userId: buyer.id,
         });
+
+        // Sačuvaj promene ODMAH
+        writeJSON(productsFilePath, products);
+        writeJSON(usersFilePath, users);
+
+        // Pošalji mejl prodavcu o novoj ponudi (async)
+        if (seller?.email) {
+            sendEmail({
+                to: seller.email,
+                subject: `Nova ponuda na aukciji: ${product.name}`,
+                text: `Poštovani ${seller.name},\n\nKorisnik ${buyer.username} je ponudio ${offer} RSD za vaš proizvod "${product.name}" na aukciji.\n\nPrethodno najveća ponuda: ${highestOffer} RSD\n\nPogledajte aukciju na BuyBee platformi.`,
+            }).catch(err => console.error("Greška pri slanju mejla prodavcu:", err));
+        }
+
+        return res.status(200).json({ 
+            message: "Ponuda uspešno dodata. Mejl je poslat prodavcu.", 
+            product 
+        });
     }
-
-    writeJSON(productsFilePath, products);
-    writeJSON(usersFilePath, users);
-
-    res.status(200).json({ message: "Kupovina uspešno zabeležena.", product });
 };
 
-exports.approvePurchase = (req, res) => {
+exports.approvePurchase = async (req, res) => {
     const products = readJSON(productsFilePath);
     const users = readJSON(usersFilePath);
 
@@ -300,6 +341,8 @@ exports.approvePurchase = (req, res) => {
     const buyer = users.find(u => u.id === product.buyerId);
     if (!buyer) return res.status(404).json({ message: "Kupac nije pronađen." });
 
+    const seller = users.find(u => u.id === product.seller.id);
+
     // Promeni status proizvoda
     product.status = "Sold";
 
@@ -310,18 +353,37 @@ exports.approvePurchase = (req, res) => {
     }
 
     // Ukloni proizvod iz liste prodavca
-    const seller = users.find(u => u.id === product.seller.id);
     if (seller && Array.isArray(seller.products)) {
         seller.products = seller.products.filter(pid => Number(pid) !== Number(product.id));
     }
 
-
+    // Sačuvaj promene ODMAH
     writeJSON(productsFilePath, products);
     writeJSON(usersFilePath, users);
 
-    res.status(200).json({ message: "Kupovina odobrena i proizvod dodat kupcu.", product });
-};
+    // Pošalji mejl kupcu da je kupovina odobrena
+    if (buyer?.email) {
+        sendEmail({
+            to: buyer.email,
+            subject: `Kupovina odobrena: ${product.name}`,
+            text: `Poštovani ${buyer.name},\n\nVaša kupovina proizvoda "${product.name}" je odobrena od strane prodavca ${product.seller.username}.\n\nCena: ${product.price} RSD\n\nProizvod je sada vaš!\n\nHvala što koristite BuyBee!`,
+        }).catch(err => console.error("Greška pri slanju mejla kupcu:", err));
+    }
 
+    // Pošalji mejl prodavcu da je prodaja završena
+    if (seller?.email) {
+        sendEmail({
+            to: seller.email,
+            subject: `Prodaja završena: ${product.name}`,
+            text: `Poštovani ${seller.name},\n\nUspešno ste završili prodaju proizvoda "${product.name}" kupcu ${buyer.username}.\n\nCena: ${product.price} RSD\n\nČestitamo!\n\nBuyBee Tim`,
+        }).catch(err => console.error("Greška pri slanju mejla prodavcu:", err));
+    }
+
+    res.status(200).json({ 
+        message: "Kupovina odobrena i proizvod dodat kupcu. Mejlovi poslati.", 
+        product 
+    });
+};
 
 
 
@@ -419,10 +481,53 @@ exports.searchProducts = (req, res) => {
 exports.getPurchasesByUser = (req, res) => {
     const userId = parseInt(req.params.userId);
     const products = readJSON(productsFilePath);
-
+    const users = readJSON(usersFilePath);
+  
+    // proizvodi koje je korisnik kupio i koji su prodati
     const purchasedProducts = products.filter(
-        p => p.buyerId === userId && p.status === "Sold"
+      (p) => p.buyerId === userId && p.status === "Sold"
     );
+  
+    // za svaki proizvod dodaj kompletne podatke o prodavcu (uključujući reviews)
+    const enrichedProducts = purchasedProducts.map((p) => {
+      const seller = users.find((u) => u.id === p.seller.id);
+      return {
+        ...p,
+        seller: {
+          id: seller.id,
+          username: seller.username,
+          reviews: seller.reviews || [],
+        },
+      };
+    });
+  
+    res.status(200).json(enrichedProducts);
+  };
+  
+  // GET: svi proizvodi koje je prodavac prodao (status "Sold")
+  // ProductController.js
+exports.getSoldProductsBySeller = (req, res) => {
+    const sellerId = parseInt(req.params.sellerId);
+    const products = readJSON(productsFilePath);
+    const users = readJSON(usersFilePath);
 
-    res.status(200).json(purchasedProducts);
+    const soldProducts = products
+        .filter(p => p.seller.id === sellerId && p.status === "Sold" && !p.deleted)
+        .map(p => {
+            const buyer = users.find(u => u.id === p.buyerId);
+            return {
+                ...p,
+                buyer: buyer
+                    ? {
+                          id: buyer.id,
+                          username: buyer.username,
+                          reviews: buyer.reviews || [] // ovde dodajemo review-e
+                      }
+                    : null,
+            };
+        });
+
+    res.status(200).json(soldProducts);
 };
+
+

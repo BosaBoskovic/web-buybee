@@ -35,7 +35,7 @@ export default function MyPurchasesPage() {
 
   const handleSubmitRating = () => {
     if (!selectedProduct) return;
-
+  
     axios
       .post(`http://localhost:5000/users/${selectedProduct.seller.id}/rate`, {
         grade: rating,
@@ -43,55 +43,86 @@ export default function MyPurchasesPage() {
         customerId: loggedUser.id,
         productId: selectedProduct.id
       })
-      .then(() => {
+      .then((res) => {
         alert("Ocena uspešno poslata! 🐝");
+  
+        const newRating = {
+          grade: rating,
+          comment,
+          user: { id: loggedUser.id, username: loggedUser.username },
+          productId: selectedProduct.id
+        };
+  
+        // Ažuriraj lokalno stanje
         setPurchases((prev) =>
           prev.map((p) =>
             p.id === selectedProduct.id
-              ? { ...p, reviewedByCustomer: true }
+              ? {
+                  ...p,
+                  reviewedByCustomer: true,
+                  seller: {
+                    ...p.seller,
+                    reviews: [...(p.seller.reviews || []), newRating],
+                  },
+                }
               : p
           )
         );
+  
         setSelectedProduct(null);
         setComment("");
         setRating(5);
       })
       .catch((err) => console.error("Greška pri ocenjivanju:", err));
   };
+  
 
   if (loading) return <p>Učitavanje...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
     <div className="my-purchases">
-      <h1>🐝 Moje kupovine</h1>
+      <h1>My Honey Deals</h1>
 
       {purchases.length === 0 ? (
-        <p>Nema kupljenih proizvoda.</p>
-      ) : (
-        purchases.map((p) => (
-            <div key={p.id} className="section-wrapper">
-            <div className="card purchase-card">
-              <div className="purchase-details">
-                <h2>{p.name}</h2>
-                <p><strong>Cena:</strong> {p.price} RSD</p>
-                <p><strong>Status:</strong> {p.status}</p>
-                <p><strong>Prodavac:</strong> {p.seller.username}</p>
-              </div>
-          
-              {p.status === "Sold" && !p.reviewedByCustomer && (
-                <button
-                  className="rate-btn"
-                  onClick={() => setSelectedProduct(p)}
-                >
-                  Rate seller
-                </button>
-              )}
-            </div>
+  <p>Nema kupljenih proizvoda.</p>
+) : (
+  purchases.map((p) => {
+    const existingRating = p.seller.reviews?.find(
+      (r) => r.user.id === loggedUser.id && r.productId === p.id
+    );
+
+    return (
+      <div key={p.id} className="section-wrapper">
+        <div className="card purchase-card">
+          <div className="purchase-details">
+            <h2>{p.name}</h2>
+            <p><strong>Price:</strong> {p.price} RSD</p>
+            <p><strong>Status:</strong> {p.status}</p>
+            <p><strong>Seller:</strong> {p.seller.username}</p>
           </div>
-          
-        ))
-      )}
+
+          {/* Ako je prodat i nije ocenjen → prikaži dugme */}
+          {p.status === "Sold" && !existingRating ? (
+            <button
+              className="rate-btn"
+              onClick={() => setSelectedProduct(p)}
+            >
+              Rate seller
+            </button>
+          ) : p.status === "Sold" && existingRating ? (
+            // Ako je već ocenjen → prikaži ocenu
+            <div className="rated-info">
+              <span className="star-display">⭐</span>
+              <strong>Rated:</strong> {existingRating.grade}/5
+            </div>
+          ) : null}
+        </div>
+      </div>
+    );
+  })
+)}
+
 
       {/* Modal za ocenjivanje */}
       {selectedProduct && (

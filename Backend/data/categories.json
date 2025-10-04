@@ -22,5 +22,9 @@
   {
     "id": 6,
     "name": "computer"
+  },
+  {
+    "id": 7,
+    "name": "accessories"
   }
 ]

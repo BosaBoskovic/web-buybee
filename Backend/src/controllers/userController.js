@@ -228,3 +228,54 @@ exports.getMyReviews = (req, res) => {
 
     res.status(200).json(filteredReviews);
 };
+
+// Oceni kupca
+exports.rateBuyer = (req, res) => {
+    const { buyerId } = req.params;
+    const { grade, comment, sellerId, productId } = req.body;
+    const users = readJSON(usersFilePath);
+    const products = readJSON(productsFilePath);
+  
+    const buyer = users.find(u => u.id === parseInt(buyerId));
+    const seller = users.find(u => u.id === parseInt(sellerId));
+    const product = products.find(p => p.id === parseInt(productId));
+  
+    if (!buyer) return res.status(404).json({ message: "Kupac nije pronađen." });
+    if (!seller) return res.status(404).json({ message: "Prodavac nije pronađen." });
+    if (!product) return res.status(404).json({ message: "Proizvod nije pronađen." });
+  
+    // Proveri da li je prodavac stvarno prodao taj proizvod tom kupcu
+    if (product.seller.id !== seller.id || product.buyerId !== buyer.id || product.status !== "Sold") {
+      return res.status(403).json({ message: "Samo prodavac koji je prodao proizvod može oceniti kupca." });
+    }
+  
+    // Proveri da li je već ocenio tog kupca za taj proizvod
+    const alreadyRated = buyer.reviews.some(r => r.user.id === seller.id && r.productId === product.id);
+    if (alreadyRated) {
+      return res.status(403).json({ message: "Kupac je već ocenjen za ovaj proizvod." });
+    }
+  
+    // Kreiraj novu ocenu
+    const newRating = {
+      id: getNextId(buyer.reviews),
+      grade: Number(grade),
+      comment: comment,
+      date: new Date().toLocaleDateString("sr-RS"),
+      productId: product.id,
+      user: {
+        id: seller.id,
+        username: seller.username
+      }
+    };
+  
+    buyer.reviews.push(newRating);
+  
+    // Izračunaj prosečnu ocenu kupca
+    const total = buyer.reviews.reduce((acc, r) => acc + r.grade, 0);
+    buyer.averageGrade = parseFloat((total / buyer.reviews.length).toFixed(2));
+  
+    writeJSON(usersFilePath, users);
+  
+    res.status(201).json({ message: "Kupac ocenjen.", rating: newRating, averageGrade: buyer.averageGrade });
+  };
+  
