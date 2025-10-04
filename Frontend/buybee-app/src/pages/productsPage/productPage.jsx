@@ -21,20 +21,46 @@ export default function ProductsPage({ user }) {
     const isSeller = user?.role === "Prodavac";
 
     useEffect(() => {
+        console.log("=== useEffect fired ===");
+        console.log("location.pathname:", location.pathname);
+        console.log("location.search:", location.search);
+
+        if (location.pathname.startsWith("/categories/")) {
+            const categoryId = location.pathname.split("/")[2];
+            console.log("🔍 Category ID detected:", categoryId);
+            
+            axios
+                .get(`http://localhost:5000/categories/${categoryId}/products`)
+                .then((res) => {
+                    console.log("✅ Products received:", res.data);
+                    dispatch({ type: productActions.SET, payload: res.data });
+                })
+                .catch((err) => console.error("❌ Error:", err));
+            return;
+        }
         const params = new URLSearchParams(location.search);
         const search = params.get("search");
+        const category = params.get("category");
+        const priceFrom = params.get("priceFrom");
+        const priceTo = params.get("priceTo");
+        const saleType = params.get("saleType");
+        const locationFilter = params.get("location");
 
-        if (search) {
+        if (search || category || priceFrom || priceTo || saleType || locationFilter) {
+            // Napravi query string sa svim parametrima
+            const queryString = params.toString();
+            
             axios
-            .get(`http://localhost:5000/products/search?q=${encodeURIComponent(search)}`)
-            .then((res) => {
-                dispatch({ type: productActions.SET, payload: res.data });
-            })
-            .catch((err) => console.error(err));
+                .get(`http://localhost:5000/products/search?${queryString}`)
+                .then((res) => {
+                    dispatch({ type: productActions.SET, payload: res.data });
+                })
+                .catch((err) => console.error(err));
         } else {
+            // Ako nema parametara, prikaži sve proizvode
             dispatch({ type: productActions.SET, payload: productsList || [] });
         }
-    }, [productsList, location.search]);
+    }, [productsList, location.search, location.pathname]);
 
     const showForm = () => {
     const userId = user?.id;

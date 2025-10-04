@@ -3,6 +3,7 @@ import "./userForm.css";
 
 export default function UserForm({ mode, user, setUser, handleSubmit }) {
     const [errors, setErrors] = useState({});
+    const [confirmPassword, setConfirmPassword] = useState("");
 
     const updateField = (field, value) => {
         setUser({ ...user, [field]: value });
@@ -20,6 +21,8 @@ export default function UserForm({ mode, user, setUser, handleSubmit }) {
             if (!user.email?.trim()) newErrors.email = "We need your email to send some buzz!";
             if (!user.phone?.trim()) newErrors.phone = "A phone number helps us stay in touch!";
             if (!user.role?.trim()) newErrors.role = "Pick your role in the hive!";
+            if (!confirmPassword.trim()) newErrors.confirmPassword = "Please confirm your password!";
+            else if (user.password !== confirmPassword) newErrors.confirmPassword = "Passwords don't match!";
         }
         if (!user.username?.trim()) newErrors.username = "Choose a buzzing username!";
         if (!user.password?.trim()) newErrors.password = "Set a sweet password!";
@@ -124,6 +127,21 @@ export default function UserForm({ mode, user, setUser, handleSubmit }) {
             />
             {errors.password && <small className="error-msg">{errors.password}</small>}
             </div>
+
+            {mode === "REGISTER" && (
+                <div className="input-wrapper">
+                    <input
+                        type="password"
+                        placeholder="Confirm Password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className="input-field"
+                    />
+                    {errors.confirmPassword && (
+                        <small className="error-msg">{errors.confirmPassword}</small>
+                    )}
+                </div>
+            )}
 
             <button type="submit" className="submit-btn">
                 {mode === "REGISTER" ? "Register" : "Sign in"}

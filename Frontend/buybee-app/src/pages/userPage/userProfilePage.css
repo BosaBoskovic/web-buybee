@@ -94,3 +94,14 @@
 .update-btn:active {
     transform: translateY(1px);
 }
+
+.profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e46f20;
+    box-shadow: 0 4px 12px rgba(228, 111, 32, 0.3);
+    display: block;
+    margin: 20px auto;
+}

@@ -15,3 +15,47 @@ h2, p, h1 {
     text-align: left;
     font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
 }
+
+.product-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.product-image {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.product-image:hover {
+  transform: scale(1.05);
+}
+
+.profile-links {
+    margin-top: -10px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ProfileButton {
+    background-color: #a25d29;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.ProfileButton:hover {
+    background-color: #8c4f23;
+    transform: translateY(-2px);
+}
