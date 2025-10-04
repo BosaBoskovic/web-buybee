@@ -428,7 +428,8 @@
       "postalCode": "21000"
     },
     "offers": [],
-    "status": "InProgress"
+    "status": "Sold",
+    "buyerId": 2
   },
   {
     "id": 18,
@@ -486,7 +487,8 @@
       "postalCode": "7"
     },
     "offers": [],
-    "status": "InProgress"
+    "status": "Sold",
+    "buyerId": 2
   },
   {
     "id": 20,
@@ -551,5 +553,95 @@
     },
     "offers": [],
     "status": "InProgress"
+  },
+  {
+    "id": 22,
+    "name": "suknjica",
+    "description": "prelijepa",
+    "images": [
+      "/uploads/1759595014242-163768170.jpg"
+    ],
+    "category": {
+      "id": 1,
+      "name": "Clothes"
+    },
+    "price": 250,
+    "saleType": "fixedPrice",
+    "datePosted": "4. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 23,
+    "name": "prsten",
+    "description": "premali",
+    "images": [
+      "/uploads/1759595233619-390772270.jpg"
+    ],
+    "category": {
+      "id": 7,
+      "name": "accessories"
+    },
+    "price": 150,
+    "saleType": "fixedPrice",
+    "datePosted": "4. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 24,
+    "name": "sok",
+    "description": "ukusan",
+    "images": [
+      "/uploads/1759595814351-42211431.jpeg"
+    ],
+    "category": {
+      "id": 3,
+      "name": "Drinks"
+    },
+    "price": 100,
+    "saleType": "fixedPrice",
+    "datePosted": "4. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
   }
 ]
