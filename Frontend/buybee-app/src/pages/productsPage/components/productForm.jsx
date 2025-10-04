@@ -4,6 +4,8 @@ import "./productForm.css";
 
 export default function ProductForm({ selectedProduct, setSelectedProduct, mode, handleSubmit }) {
   const [errors, setErrors] = useState({});
+  const [categories, setCategories] = useState([]);
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -12,6 +14,12 @@ export default function ProductForm({ selectedProduct, setSelectedProduct, mode,
       });
     };
   }, [selectedProduct.images]);
+
+  useEffect(() => {
+    axios.get("http://localhost:5000/categories")
+      .then(res => setCategories(res.data))
+      .catch(err => console.error("Error loading categories:", err));
+  }, []);
 
   // Validacija pojedinačnih polja
   const validateField = (field, value) => {
@@ -90,6 +98,9 @@ const handleFormSubmit = (e) => {
     if (!selectedProduct.images || selectedProduct.images.length === 0)
       newErrors.images = "At least one image is required.";
 
+    if (!selectedProduct.category || selectedProduct.category.trim() === "") {
+      newErrors.category = "Category is required.";
+    }    
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
@@ -151,9 +162,52 @@ const handleFormSubmit = (e) => {
 
         {/* Category */}
         <div className="form-section">
-          <label htmlFor="category">Category (optional)</label>
-          <input type="text" name="category" id="category" value={selectedProduct.category || ""} onChange={handleChange} />
+          <label>Category</label>
+          <div className="category-row">
+            <select
+              value={selectedProduct.categorySelect || ""}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value === "new") {
+                  // korisnik želi novu kategoriju
+                  setSelectedProduct((prev) => ({
+                    ...prev,
+                    categorySelect: "new",
+                    category: "", // resetuj input
+                  }));
+                } else {
+                  // postojeća kategorija
+                  setSelectedProduct((prev) => ({
+                    ...prev,
+                    categorySelect: value,
+                    category: value,
+                  }));
+                }
+              }}
+            >
+              <option value="">Select</option>
+              <option value="new">Add new category</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.name}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+
+            {/* Input za novu kategoriju se prikazuje samo ako je izabrano "new" */}
+            {selectedProduct.categorySelect === "new" && (
+              <input
+                type="text"
+                name="category"
+                placeholder="Enter new category"
+                value={selectedProduct.category || ""}
+                onChange={handleChange}
+              />
+            )}
+            {errors.category && <span className="error">{errors.category}</span>}
+          </div>
         </div>
+
 
         {/* Sale Type */}
         <div className="form-section">

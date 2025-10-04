@@ -490,7 +490,7 @@
   },
   {
     "id": 20,
-    "name": "Suve maramice",
+    "name": "Suve maramiceee",
     "description": "Sa mirisom jagode",
     "images": [
       "/uploads/1759484320056-115889929.jpg"
@@ -500,7 +500,7 @@
       "name": "Cosmetics"
     },
     "price": 10,
-    "saleType": "fixedPrice",
+    "saleType": "auction",
     "datePosted": "3. 10. 2025.",
     "deleted": false,
     "seller": {
@@ -514,7 +514,13 @@
       "city": "9",
       "postalCode": "9"
     },
-    "offers": [],
+    "offers": [
+      {
+        "id": 1,
+        "price": 20,
+        "userId": 2
+      }
+    ],
     "status": "InProgress"
   },
   {

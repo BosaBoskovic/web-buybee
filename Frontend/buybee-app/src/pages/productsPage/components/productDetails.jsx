@@ -14,6 +14,7 @@ export default function ProductDetails() {
     const [showRejectInput, setShowRejectInput] = useState(false);
     const [rejectionReason, setRejectionReason] = useState("");
     const [offerPrice, setOfferPrice] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
     const userId = loggedUser?.id;
 
@@ -48,12 +49,13 @@ export default function ProductDetails() {
         })
         
             .then(() => {
+                setErrorMessage("");
                 alert("Product successfully updated!");
                 setMode("VIEW");
             })
             .catch((error) => {
-                console.error("Error while updating:", error);
-                alert("Error while updating");
+                const msg = error.response?.data?.message || "Error while updating.";
+                setErrorMessage(msg);
             });
     };
 
@@ -182,6 +184,26 @@ export default function ProductDetails() {
             })
             .catch(err => alert("Greška: " + err.response?.data?.message));
     };
+
+    const checkUpdateAllowed = () => {
+        axios
+            .put(
+                `http://localhost:5000/products/${id}`,
+                { ...product }, // pošaljemo trenutni product
+                { headers: { "user-id": loggedUser.id } }
+            )
+            .then(() => {
+                setErrorMessage(""); 
+                setMode("EDIT"); // tek ovde otvaramo formu
+            })
+            .catch((error) => {
+                const msg =
+                    error.response?.data?.message ||
+                    "Updating this product is not allowed.";
+                setErrorMessage(msg); // ispiši poruku ispod dugmeta
+            });
+    };
+    
     
     
     const getCurrentPrice = () => {
@@ -217,10 +239,10 @@ export default function ProductDetails() {
                             <button
                                 className="Update"
                                 onClick={() =>
-                                    setMode(mode === "EDIT" ? "VIEW" : "EDIT")
+                                    mode === "EDIT" ? setMode("VIEW") : checkUpdateAllowed()
                                 }
                             >
-                                {mode === "EDIT" ? "Otkaži" : "Update"}
+                                {mode === "EDIT" ? "Cancel" : "Update"}
                             </button>
 
                             <button className="Delete" onClick={handleDelete}>
@@ -238,6 +260,10 @@ export default function ProductDetails() {
                         </>
                     )}
             </div>
+            {errorMessage && (<div style={{ color: "red", marginTop: "10px" }}> ❌ {errorMessage}
+            </div>
+        )}
+
 
             {mode === "VIEW" ? (
                 <div className="product-details">
@@ -279,7 +305,7 @@ export default function ProductDetails() {
                     {product.status === "Odobreno" && <p style={{ color: "green" }}>✅ Purchase approved!</p>}
                     {product.status === "Odbijeno" && (
                         <p style={{ color: "red" }}>
-                            ❌ Purchase rejected. Reason: {product.rejectionReason}
+                            Purchase rejected. Reason: {product.rejectionReason}
                         </p>
                     )}
 

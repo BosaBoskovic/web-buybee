@@ -41,6 +41,7 @@ export default function MyPurchasesPage() {
         grade: rating,
         comment,
         customerId: loggedUser.id,
+        productId: selectedProduct.id
       })
       .then(() => {
         alert("Ocena uspešno poslata! 🐝");
@@ -83,7 +84,7 @@ export default function MyPurchasesPage() {
                   className="rate-btn"
                   onClick={() => setSelectedProduct(p)}
                 >
-                  ⭐ Oceni prodavca
+                  Rate seller
                 </button>
               )}
             </div>
@@ -94,32 +95,41 @@ export default function MyPurchasesPage() {
 
       {/* Modal za ocenjivanje */}
       {selectedProduct && (
-        <div className="modal">
-          <div className="modal-content">
-            <h2>Oceni prodavca: {selectedProduct.seller.username}</h2>
-            <label>
-              Ocena:
-              <select
-                value={rating}
-                onChange={(e) => setRating(Number(e.target.value))}
-              >
-                {[1, 2, 3, 4, 5].map((r) => (
-                  <option key={r} value={r}>{r}</option>
-                ))}
-              </select>
-            </label>
-            <textarea
-              placeholder="Dodaj komentar..."
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            />
-            <button onClick={handleSubmitRating} className="submit-rating">
-              ✅ Pošalji ocenu
-            </button>
-            <button onClick={() => setSelectedProduct(null)}>Otkaži</button>
+      <div className="modal">
+        <div className="modal-content">
+          <h2>Oceni prodavca: {selectedProduct.seller.username}</h2>
+
+            <div className="rating-row">
+            <label>Ocena:</label>
+            <div className="stars">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span
+                  key={star}
+                  className={`star ${star <= rating ? "filled" : ""}`}
+                  onClick={() => setRating(star)}
+                >
+                  ★
+                </span>
+              ))}
+            </div>
+
+          </div>
+
+          <textarea
+            placeholder="Dodaj komentar..."
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className="rating-comment"
+          />
+
+          <div className="rating-buttons">
+            <button onClick={handleSubmitRating} className="submit-rating">Pošalji ocenu</button>
+            <button onClick={() => setSelectedProduct(null)} className="cancel-rating">Otkaži</button>
           </div>
         </div>
-      )}
+      </div>
+    )}
+
     </div>
   );
 }
