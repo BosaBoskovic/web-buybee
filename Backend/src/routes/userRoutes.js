@@ -10,7 +10,7 @@ const {
 
 const { requireLogin } = require("../middlewares/authMiddleware");
 const { rateSeller, getSellerReviews } = require("../controllers/reviewController");
-const {getMyReviews} = require("../controllers/userController");
+const {getMyReviews, rateBuyer} = require("../controllers/userController");
 
 // registracija
 router.post("/register", register);
@@ -32,6 +32,10 @@ router.get("/:sellerId/reviews", getSellerReviews);
 
 // Pregled recenzija koje je kupac dao
 router.get("/:userId/reviews", getMyReviews);
+
+// Oceni kupca
+router.post('/:buyerId/rate-buyer', rateBuyer);
+
 
 
 module.exports = router;

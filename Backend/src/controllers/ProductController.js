@@ -419,10 +419,53 @@ exports.searchProducts = (req, res) => {
 exports.getPurchasesByUser = (req, res) => {
     const userId = parseInt(req.params.userId);
     const products = readJSON(productsFilePath);
-
+    const users = readJSON(usersFilePath);
+  
+    // proizvodi koje je korisnik kupio i koji su prodati
     const purchasedProducts = products.filter(
-        p => p.buyerId === userId && p.status === "Sold"
+      (p) => p.buyerId === userId && p.status === "Sold"
     );
+  
+    // za svaki proizvod dodaj kompletne podatke o prodavcu (uključujući reviews)
+    const enrichedProducts = purchasedProducts.map((p) => {
+      const seller = users.find((u) => u.id === p.seller.id);
+      return {
+        ...p,
+        seller: {
+          id: seller.id,
+          username: seller.username,
+          reviews: seller.reviews || [],
+        },
+      };
+    });
+  
+    res.status(200).json(enrichedProducts);
+  };
+  
+  // GET: svi proizvodi koje je prodavac prodao (status "Sold")
+  // ProductController.js
+exports.getSoldProductsBySeller = (req, res) => {
+    const sellerId = parseInt(req.params.sellerId);
+    const products = readJSON(productsFilePath);
+    const users = readJSON(usersFilePath);
 
-    res.status(200).json(purchasedProducts);
+    const soldProducts = products
+        .filter(p => p.seller.id === sellerId && p.status === "Sold" && !p.deleted)
+        .map(p => {
+            const buyer = users.find(u => u.id === p.buyerId);
+            return {
+                ...p,
+                buyer: buyer
+                    ? {
+                          id: buyer.id,
+                          username: buyer.username,
+                          reviews: buyer.reviews || [] // ovde dodajemo review-e
+                      }
+                    : null,
+            };
+        });
+
+    res.status(200).json(soldProducts);
 };
+
+
