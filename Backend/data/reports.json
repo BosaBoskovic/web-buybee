@@ -1,0 +1,203 @@
+[
+  {
+    "id": 1,
+    "reason": "prljavo",
+    "date": "5. 10. 2025.",
+    "reportedUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 2,
+    "reason": "Nije lepa",
+    "date": "5. 10. 2025.",
+    "reportedUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 3,
+    "reason": "ne valja",
+    "date": "5. 10. 2025.",
+    "reportedUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 4,
+    "reason": "Uaaa",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 5,
+    "reason": "UAAAA",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 6,
+    "reason": "Bosaaa nije dalaa paree",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 7,
+    "reason": "AUUU",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 8,
+    "reason": "Bosa uzas",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 9,
+    "reason": "BOSA UZAS",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 10,
+    "reason": "UZASSS",
+    "date": "5. 10. 2025.",
+    "productId": 4,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 11,
+    "reason": "NADJA NAJBOLJAAA",
+    "date": "5. 10. 2025.",
+    "productId": 5,
+    "reportedUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 12,
+    "reason": "JOOJ",
+    "date": "5. 10. 2025.",
+    "productId": 22,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  }
+]

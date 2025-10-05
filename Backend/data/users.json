@@ -82,9 +82,31 @@
           "id": 2,
           "username": "bosa"
         }
+      },
+      {
+        "id": 7,
+        "grade": 3,
+        "comment": "Nadja je najjj",
+        "date": "5. 10. 2025.",
+        "productId": 5,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      },
+      {
+        "id": 8,
+        "grade": 1,
+        "comment": "AUUUUUUUU",
+        "date": "5. 10. 2025.",
+        "productId": 8,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
       }
     ],
-    "averageGrade": 5,
+    "averageGrade": 3.38,
     "description": "Nadja je naj",
     "profilePicture": "/uploads/1759594126125-343815131.png"
   },
@@ -186,9 +208,53 @@
           "id": 1,
           "username": "nadja"
         }
+      },
+      {
+        "id": 7,
+        "grade": 2,
+        "comment": "uaaa",
+        "date": "5. 10. 2025.",
+        "productId": 11,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        }
+      },
+      {
+        "id": 8,
+        "grade": 3,
+        "comment": "UAAA",
+        "date": "5. 10. 2025.",
+        "productId": 12,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        }
+      },
+      {
+        "id": 9,
+        "grade": 2,
+        "comment": "UUUU",
+        "date": "5. 10. 2025.",
+        "productId": 17,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        }
+      },
+      {
+        "id": 10,
+        "grade": 4,
+        "comment": "SUKNJAAA",
+        "date": "5. 10. 2025.",
+        "productId": 22,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        }
       }
     ],
-    "averageGrade": 2.67
+    "averageGrade": 2.7
   },
   {
     "id": 3,
@@ -224,8 +290,20 @@
       13,
       15
     ],
-    "reviews": [],
-    "averageGrade": 0
+    "reviews": [
+      {
+        "id": 1,
+        "grade": 3,
+        "comment": "nanan",
+        "date": "5. 10. 2025.",
+        "productId": 13,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        }
+      }
+    ],
+    "averageGrade": 3
   },
   {
     "id": 5,
