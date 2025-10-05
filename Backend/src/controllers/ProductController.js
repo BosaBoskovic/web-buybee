@@ -488,7 +488,8 @@ exports.getPurchasesByUser = (req, res) => {
     const userId = parseInt(req.params.userId);
     const products = readJSON(productsFilePath);
     const users = readJSON(usersFilePath);
-  
+    const reports = readJSON(path.join(__dirname, "../../data/reports.json"));
+
     // proizvodi koje je korisnik kupio i koji su prodati
     const purchasedProducts = products.filter(
       (p) => p.buyerId === userId && p.status === "Sold"
@@ -497,6 +498,14 @@ exports.getPurchasesByUser = (req, res) => {
     // za svaki proizvod dodaj kompletne podatke o prodavcu (uključujući reviews)
     const enrichedProducts = purchasedProducts.map((p) => {
       const seller = users.find((u) => u.id === p.seller.id);
+
+      const alreadyReported = reports.some(
+            (r) =>
+                r.reportingUser.id === userId &&
+                r.reportedUser.id === p.seller.id &&
+                r.productId === p.id
+        );
+
       return {
         ...p,
         seller: {
@@ -504,6 +513,7 @@ exports.getPurchasesByUser = (req, res) => {
           username: seller.username,
           reviews: seller.reviews || [],
         },
+        reported: alreadyReported,
       };
     });
   
@@ -512,28 +522,44 @@ exports.getPurchasesByUser = (req, res) => {
   
   // GET: svi proizvodi koje je prodavac prodao (status "Sold")
   // ProductController.js
+// U productController.js, zameni postojeću funkciju getSoldProductsBySeller
+
 exports.getSoldProductsBySeller = (req, res) => {
     const sellerId = parseInt(req.params.sellerId);
     const products = readJSON(productsFilePath);
     const users = readJSON(usersFilePath);
+    const reports = readJSON(path.join(__dirname, "../../data/reports.json"));
 
     const soldProducts = products
         .filter(p => p.seller.id === sellerId && p.status === "Sold" && !p.deleted)
         .map(p => {
             const buyer = users.find(u => u.id === p.buyerId);
+            
+            //  Proveri da li je prodavac (sellerId) reportovao kupca za OVAJ proizvod
+            const isReported = reports.some(r => 
+                r.productId === p.id && 
+                r.reportingUser.id === sellerId && 
+                r.reportedUser.id === buyer?.id
+            );
+
+            //  Proveri da li je prodavac ocenio kupca za ovaj proizvod
+            const hasRated = buyer?.reviews?.some(r => 
+                r.user?.id === sellerId && r.productId === p.id
+            ) || false;
+            
             return {
                 ...p,
                 buyer: buyer
                     ? {
                           id: buyer.id,
                           username: buyer.username,
-                          reviews: buyer.reviews || [] // ovde dodajemo review-e
+                          reviews: buyer.reviews || []
                       }
                     : null,
+                reported: isReported, //  da li je reportovan
+                ratedBySeller: hasRated //  da li je ocenjen (čita iz buyer.reviews)
             };
         });
 
     res.status(200).json(soldProducts);
 };
-
-

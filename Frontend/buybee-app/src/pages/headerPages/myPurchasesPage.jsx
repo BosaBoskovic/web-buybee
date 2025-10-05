@@ -14,6 +14,11 @@ export default function MyPurchasesPage() {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
 
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("");
+  const [reportingSeller, setReportingSeller] = useState(null);
+  const [reportingSellerProduct, setReportingSellerProduct] = useState(null);
+
   useEffect(() => {
     if (!loggedUser) {
       setError("Morate biti ulogovani da biste videli kupovine.");
@@ -76,6 +81,39 @@ export default function MyPurchasesPage() {
       .catch((err) => console.error("Greška pri ocenjivanju:", err));
   };
   
+  const handleSubmitReport = () => {
+    if (!reportReason.trim()) {
+      alert("Molimo unesite razlog prijave.");
+      return;
+    }
+
+    axios
+      .post(
+        "http://localhost:5000/reports",
+        {
+          reportedUserId: reportingSeller.id,
+          productId: reportingSellerProduct.id,
+          reason: reportReason
+        },
+        {
+          headers: { "user-id": loggedUser.id }
+        }
+      )
+      .then((res) => {
+        alert("Prijava uspešno podneta!");
+        setPurchases((prev) =>
+          prev.map((p) =>
+            p.seller.id === reportingSeller.id ? { ...p, reported: true } : p
+          )
+        );
+        setReportModalOpen(false);
+        setReportReason("");
+        setReportingSeller(null);
+      })
+      .catch((err) => {
+        alert(err.response?.data?.message || "Greška pri podnošenju prijave.");
+      });
+  };
 
   if (loading) return <p>Učitavanje...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
@@ -102,6 +140,7 @@ export default function MyPurchasesPage() {
             <p><strong>Seller:</strong> {p.seller.username}</p>
           </div>
 
+          <div className="action-buttons">
           {/* Ako je prodat i nije ocenjen → prikaži dugme */}
           {p.status === "Sold" && !existingRating ? (
             <button
@@ -117,6 +156,23 @@ export default function MyPurchasesPage() {
               <strong>Rated:</strong> {existingRating.grade}/5
             </div>
           ) : null}
+
+          {p.status === "Sold" && !p.reported && (
+            <button
+              className="report-btn"
+              onClick={() => {
+                setReportingSeller(p.seller);
+                setReportingSellerProduct(p);
+                setReportModalOpen(true);
+              }}
+            >
+              Report Seller
+            </button>
+          )}
+          {p.status === "Sold" && p.reported && (
+            <p className="reported-label">⚠️ Reported</p>
+          )}
+          </div>
         </div>
       </div>
     );
@@ -156,6 +212,39 @@ export default function MyPurchasesPage() {
           <div className="rating-buttons">
             <button onClick={handleSubmitRating} className="submit-rating">Pošalji ocenu</button>
             <button onClick={() => setSelectedProduct(null)} className="cancel-rating">Otkaži</button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* Modal za prijavu */}
+    {reportModalOpen && reportingSeller && (
+      <div className="modal">
+        <div className="modal-content">
+          <h2>Prijavi prodavca: {reportingSeller.username}</h2>
+
+          <textarea
+            placeholder="Unesite razlog prijave..."
+            value={reportReason}
+            onChange={(e) => setReportReason(e.target.value)}
+            className="rating-comment"
+            rows="6"
+          />
+
+          <div className="rating-buttons">
+            <button onClick={handleSubmitReport} className="submit-rating">
+              Podnesi prijavu
+            </button>
+            <button 
+              onClick={() => {
+                setReportModalOpen(false);
+                setReportReason("");
+                setReportingSeller(null);
+              }} 
+              className="cancel-rating"
+            >
+              Otkaži
+            </button>
           </div>
         </div>
       </div>
