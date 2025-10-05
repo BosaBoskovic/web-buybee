@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { MdOutlinePerson, MdCategory, MdFilterList, MdShoppingCart, MdStorefront } from "react-icons/md";
+import { MdOutlinePerson, MdCategory, MdFilterList, MdShoppingCart, MdStorefront, MdAdminPanelSettings, MdRateReview } from "react-icons/md";
 import { IoLogOutOutline } from "react-icons/io5";
 import axios from "axios";
 
@@ -40,7 +40,7 @@ export default function Header({ user, onLogout }) {
   };
 
   const handleMySales = () => {
-    if (user) navigate(`/products/sales/${user.id}`);
+    if (user) navigate(`/sales/${user.id}`);
     setMenuOpen(false);
   };
 
@@ -274,6 +274,17 @@ export default function Header({ user, onLogout }) {
                       <MdStorefront size={18} />
                       My Sales
                     </button>
+                  ) : user.role === "Admin" ? (
+                    <>
+                      <button onClick={() => { navigate("/admin/reports"); setMenuOpen(false); }}>
+                        <MdAdminPanelSettings size={18} />
+                        Reports
+                      </button>
+                      <button onClick={() => { navigate("/admin/reviews"); setMenuOpen(false); }}>
+                        <MdRateReview size={18} />
+                        Reviews
+                      </button>
+                    </>
                   ) : null}
 
                   <button onClick={handleLogout}>

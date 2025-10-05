@@ -67,3 +67,101 @@ exports.getSellerReviews = (req, res) => {
         averageGrade: seller.averageGrade || 0
     });
 };
+
+// Dohvati SVE recenzije (za admina) - samo aktivne
+exports.getAllReviews = (req, res) => {
+    const users = readJSON(usersFilePath);
+    
+    const allReviews = [];
+    
+    users.forEach(user => {
+        if (user.reviews && user.reviews.length > 0) {
+            user.reviews.forEach(review => {
+                // Prikazuj samo recenzije koje nisu obrisane
+                if (!review.deleted) {
+                    allReviews.push({
+                        ...review,
+                        reviewedUser: {
+                            id: user.id,
+                            username: user.username,
+                            name: user.name,
+                            surname: user.surname,
+                            role: user.role
+                        }
+                    });
+                }
+            });
+        }
+    });
+
+    res.status(200).json({ reviews: allReviews });
+};
+
+// Izmeni recenziju (za admina)
+exports.updateReview = (req, res) => {
+    const { userId, reviewId } = req.params;
+    const { grade, comment } = req.body;
+    const users = readJSON(usersFilePath);
+
+    const user = users.find(u => u.id === parseInt(userId));
+    if (!user) return res.status(404).json({ message: "Korisnik nije pronađen." });
+
+    const review = user.reviews.find(r => r.id === parseInt(reviewId));
+    if (!review) return res.status(404).json({ message: "Recenzija nije pronađena." });
+    
+    // Proveri da li je recenzija obrisana
+    if (review.deleted) {
+        return res.status(400).json({ message: "Ne možete izmeniti obrisanu recenziju." });
+    }
+
+    // Izmeni recenziju
+    if (grade) review.grade = Number(grade);
+    if (comment) review.comment = comment;
+
+    // Preračunaj prosečnu ocenu (samo aktivne recenzije)
+    const activeReviews = user.reviews.filter(r => !r.deleted);
+    if (activeReviews.length > 0) {
+        const total = activeReviews.reduce((acc, r) => acc + r.grade, 0);
+        user.averageGrade = parseFloat((total / activeReviews.length).toFixed(2));
+    } else {
+        user.averageGrade = 0;
+    }
+
+    writeJSON(usersFilePath, users);
+
+    res.status(200).json({ message: "Recenzija izmenjena.", review, averageGrade: user.averageGrade });
+};
+
+// LOGIČKO brisanje recenzije (za admina)
+exports.deleteReview = (req, res) => {
+    const { userId, reviewId } = req.params;
+    const users = readJSON(usersFilePath);
+
+    const user = users.find(u => u.id === parseInt(userId));
+    if (!user) return res.status(404).json({ message: "Korisnik nije pronađen." });
+
+    const review = user.reviews.find(r => r.id === parseInt(reviewId));
+    if (!review) return res.status(404).json({ message: "Recenzija nije pronađena." });
+
+    // Proveri da li je već obrisana
+    if (review.deleted) {
+        return res.status(400).json({ message: "Recenzija je već obrisana." });
+    }
+
+    // LOGIČKO brisanje - samo označi kao obrisanu
+    review.deleted = true;
+    review.deletedAt = new Date().toISOString();
+
+    // Preračunaj prosečnu ocenu (samo aktivne recenzije)
+    const activeReviews = user.reviews.filter(r => !r.deleted);
+    if (activeReviews.length > 0) {
+        const total = activeReviews.reduce((acc, r) => acc + r.grade, 0);
+        user.averageGrade = parseFloat((total / activeReviews.length).toFixed(2));
+    } else {
+        user.averageGrade = 0;
+    }
+
+    writeJSON(usersFilePath, users);
+
+    res.status(200).json({ message: "Recenzija logički obrisana.", averageGrade: user.averageGrade });
+};

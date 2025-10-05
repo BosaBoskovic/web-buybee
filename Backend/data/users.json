@@ -19,14 +19,16 @@
     "reviews": [
       {
         "id": 1,
-        "grade": 5,
-        "comment": "bravo",
+        "grade": 4,
+        "comment": "bravooooo nADJAAA",
         "date": "3. 10. 2025.",
         "productId": 12,
         "user": {
           "id": 2,
           "username": "bosa"
-        }
+        },
+        "deleted": true,
+        "deletedAt": "2025-10-05T16:07:02.119Z"
       },
       {
         "id": 2,
@@ -106,7 +108,7 @@
         }
       }
     ],
-    "averageGrade": 3.38,
+    "averageGrade": 3.14,
     "description": "Nadja je naj",
     "profilePicture": "/uploads/1759594126125-343815131.png"
   },
@@ -317,6 +319,23 @@
     "profilePicture": "",
     "description": "",
     "role": "Prodavac",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
+  },
+  {
+    "id": 6,
+    "name": "Admin",
+    "surname": "Admin",
+    "username": "admin",
+    "email": "funduknadja29@gmail.com",
+    "phone": "0606231990",
+    "password": "admin",
+    "birthDate": null,
+    "profilePicture": "",
+    "description": "",
+    "role": "Admin",
     "blocked": false,
     "products": [],
     "reviews": [],

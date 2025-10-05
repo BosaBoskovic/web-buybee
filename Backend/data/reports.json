@@ -13,7 +13,8 @@
       "username": "bosa",
       "role": "Kupac"
     },
-    "status": "Pending"
+    "status": "Declined",
+    "declineReason": "mrs ne moze nadja naj"
   },
   {
     "id": 2,
