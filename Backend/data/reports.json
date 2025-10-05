@@ -200,5 +200,81 @@
       "role": "Prodavac"
     },
     "status": "Pending"
+  },
+  {
+    "id": 13,
+    "reason": "Marija je najgora ikada",
+    "date": "5. 10. 2025.",
+    "productId": 3,
+    "reportedUser": {
+      "id": 5,
+      "username": "marija",
+      "email": "makica@gmail.com",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "email": "boskovic.bosa22@gmail.com",
+      "role": "Kupac"
+    },
+    "status": "Accepted"
+  },
+  {
+    "id": 14,
+    "reason": "bosa mi nije dala pare",
+    "date": "5. 10. 2025.",
+    "productId": 5,
+    "reportedUser": {
+      "id": 2,
+      "username": "bosa",
+      "email": "boskovic.bosa22@gmail.com",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "email": "funduk.nadjaa@gmail.com",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 15,
+    "reason": "uzas",
+    "date": "5. 10. 2025.",
+    "productId": 8,
+    "reportedUser": {
+      "id": 1,
+      "username": "nadja",
+      "email": "funduk.nadjaa@gmail.com",
+      "role": "Prodavac"
+    },
+    "reportingUser": {
+      "id": 2,
+      "username": "bosa",
+      "email": "boskovic.bosa22@gmail.com",
+      "role": "Kupac"
+    },
+    "status": "Pending"
+  },
+  {
+    "id": 16,
+    "reason": "ua ana",
+    "date": "5. 10. 2025.",
+    "productId": 13,
+    "reportedUser": {
+      "id": 4,
+      "username": "ana",
+      "email": "ana@gmail.com",
+      "role": "Kupac"
+    },
+    "reportingUser": {
+      "id": 1,
+      "username": "nadja",
+      "email": "funduk.nadjaa@gmail.com",
+      "role": "Prodavac"
+    },
+    "status": "Pending"
   }
 ]
