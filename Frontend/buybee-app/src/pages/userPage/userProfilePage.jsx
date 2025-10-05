@@ -15,23 +15,27 @@ export default function UserProfilePage() {
     const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
 
     useEffect(() => {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        
         if (!loggedUser) return;
-
+    
         axios
             .get(`http://localhost:5000/users/${id}/reviews-overview`)
             .then((res) => {
                 setReviews(res.data.reviews || []);
             })
             .catch((err) => console.error("Greška pri učitavanju recenzija:", err));
-    }, [id, loggedUser]);
-
+    }, [id]); // ← samo id
+    
     useEffect(() => {
+        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+        
         if (!loggedUser) {
             setError("Morate biti ulogovani da biste videli profil.");
             setLoading(false);
             return;
         }
-
+    
         axios
             .get(`http://localhost:5000/users/${id}`, {
                 headers: {
@@ -49,7 +53,7 @@ export default function UserProfilePage() {
                 );
                 setLoading(false);
             });
-    }, [id, loggedUser]);
+    }, [id]); // ← samo id
 
     if (loading) return <p>Učitavanje...</p>;
     if (error) return <p style={{ color: "red" }}>{error}</p>;

@@ -115,9 +115,20 @@
           "id": 2,
           "username": "bosa"
         }
+      },
+      {
+        "id": 10,
+        "grade": 5,
+        "comment": "top",
+        "date": "5. 10. 2025.",
+        "productId": 8,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
       }
     ],
-    "averageGrade": 4.11,
+    "averageGrade": 4.2,
     "description": "Nadja je naj",
     "profilePicture": "/uploads/1759594126125-343815131.png"
   },
