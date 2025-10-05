@@ -16,7 +16,8 @@ const {
     getSellerReviews,
     getAllReviews,
     updateReview,
-    deleteReview
+    deleteReview,
+    getReviewsOverview
 } = require("../controllers/reviewController");
 
 // registracija
@@ -27,6 +28,9 @@ router.post("/login", login);
 
 // ažuriranje profila samo ako je ulogovan
 router.put("/:id", requireLogin, updateProfile);
+
+//Pregled recenzija koje je kupac dao
+router.get("/:id/reviews-overview", getReviewsOverview);
 
 // pregled profila drugih korisnika
 router.get("/:id", requireLogin, getUserProfile);
@@ -54,3 +58,4 @@ router.put("/admin/:userId/reviews/:reviewId", requireLogin, requireAdmin, updat
 router.delete("/admin/:userId/reviews/:reviewId", requireLogin, requireAdmin, deleteReview);
 
 module.exports = router;
+

@@ -43,15 +43,24 @@ export default function ProductDetails() {
     }, [id]);
 
     const handleUpdate = () => {
-        axios
-            .put(`http://localhost:5000/products/${id}`, product, {
+        const payload = {
+            name: product.name,
+            description: product.description,
+            price: Number(product.price),
+            saleType: product.saleType,
+            category: typeof product.category === "object" ? product.category.name : product.category
+        };
+        
+        axios.put(`http://localhost:5000/products/${id}`, payload, {
             headers: { "user-id": loggedUser.id }
         })
+        
         
             .then(() => {
                 setErrorMessage("");
                 alert("Product successfully updated!");
                 setMode("VIEW");
+                navigate(`/products/${id}`);
             })
             .catch((error) => {
                 const msg = error.response?.data?.message || "Error while updating.";
@@ -186,23 +195,22 @@ export default function ProductDetails() {
     };
 
     const checkUpdateAllowed = () => {
-        axios
-            .put(
-                `http://localhost:5000/products/${id}`,
-                { ...product }, // pošaljemo trenutni product
-                { headers: { "user-id": loggedUser.id } }
-            )
-            .then(() => {
-                setErrorMessage(""); 
-                setMode("EDIT"); // tek ovde otvaramo formu
-            })
-            .catch((error) => {
-                const msg =
-                    error.response?.data?.message ||
-                    "Updating this product is not allowed.";
-                setErrorMessage(msg); // ispiši poruku ispod dugmeta
-            });
+        // ako je prodavac i ako nema ponuda na aukciji
+        if (product.seller.id !== loggedUser.id) {
+            setErrorMessage("Only the product owner can update the product.");
+            return;
+        }
+    
+        if (product.saleType === "auction" && product.offers && product.offers.length > 0) {
+            setErrorMessage("Auction product can only be updated if there are no bids.");
+            return;
+        }
+    
+        // ako je sve ok:
+        setErrorMessage("");
+        setMode("EDIT");
     };
+    
     
     
     

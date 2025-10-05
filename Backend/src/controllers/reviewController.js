@@ -165,3 +165,103 @@ exports.deleteReview = (req, res) => {
 
     res.status(200).json({ message: "Recenzija logički obrisana.", averageGrade: user.averageGrade });
 };
+
+exports.getReviewsOverview = (req, res) => {
+    const userId = parseInt(req.params.id);
+    const users = readJSON(usersFilePath);
+
+    const currentUser = users.find(u => u.id === userId);
+    if (!currentUser) {
+        return res.status(404).json({ message: "Korisnik nije pronađen." });
+    }
+
+    const receivedReviews = [];
+    const reviewedProductIds = new Set();
+    
+    if (currentUser.role === "Kupac") {
+        // LOGIKA ZA KUPCA
+        // 1️⃣ Prvo pronadji koje je proizvode kupac ocenio
+        users.forEach(seller => {
+            if (seller.role === "Prodavac" && seller.reviews) {
+                seller.reviews.forEach(r => {
+                    if (r.user.id === currentUser.id) {
+                        reviewedProductIds.add(r.productId);
+                    }
+                });
+            }
+        });
+
+        // 2️⃣ Pronadji recenzije koje je kupac dobio za te proizvode
+        if (currentUser.reviews) {
+            currentUser.reviews.forEach(r => {
+                if (!r.targetUserId || r.targetUserId !== currentUser.id) {
+                    return;
+                }
+                
+                if (reviewedProductIds.has(r.productId)) {
+                    receivedReviews.push({
+                        reviewId: r.id,
+                        sellerId: r.user.id,
+                        sellerName: r.user.username,
+                        reviewerId: r.user.id,
+                        reviewerName: r.user.username,
+                        grade: r.grade,
+                        comment: r.comment,
+                        date: r.date,
+                        productId: r.productId,
+                        source: "Prodavac ➜ Ja",
+                        type: "received"
+                    });
+                }
+            });
+        }
+    } else if (currentUser.role === "Prodavac") {
+        // LOGIKA ZA PRODAVCA
+        // 1️⃣ Prvo pronadji koje je proizvode (kupce) prodavac ocenio
+        users.forEach(buyer => {
+            if (buyer.role === "Kupac" && buyer.reviews) {
+                buyer.reviews.forEach(r => {
+                    if (r.user.id === currentUser.id && r.targetUserId === buyer.id) {
+                        // Prodavac je dao ovu recenziju kupcu za ovaj proizvod
+                        reviewedProductIds.add(r.productId);
+                    }
+                });
+            }
+        });
+
+        // 2️⃣ Pronadji recenzije koje je prodavac dobio za te proizvode
+        if (currentUser.reviews) {
+            currentUser.reviews.forEach(r => {
+                // Ovo su recenzije koje je prodavac DOBIO od kupaca (nemaju targetUserId)
+                if (r.targetUserId) {
+                    return; // Ovo je recenzija koju je prodavac DAO kupcu
+                }
+                
+                if (reviewedProductIds.has(r.productId)) {
+                    receivedReviews.push({
+                        reviewId: r.id,
+                        buyerId: r.user.id,
+                        buyerName: r.user.username,
+                        reviewerId: r.user.id,
+                        reviewerName: r.user.username,
+                        grade: r.grade,
+                        comment: r.comment,
+                        date: r.date,
+                        productId: r.productId,
+                        source: "Kupac ➜ Ja",
+                        type: "received"
+                    });
+                }
+            });
+        }
+    }
+
+    // 3️⃣ Sortiraj po datumu (najnovije prvo)
+    receivedReviews.sort((a, b) => {
+        const dateA = new Date(a.date.split('. ').reverse().join('-'));
+        const dateB = new Date(b.date.split('. ').reverse().join('-'));
+        return dateB - dateA;
+    });
+
+    res.status(200).json({ reviews: receivedReviews });
+};
