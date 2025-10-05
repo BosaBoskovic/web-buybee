@@ -334,7 +334,10 @@
     "description": "",
     "role": "Prodavac",
     "blocked": false,
-    "products": [],
+    "products": [
+      26,
+      27
+    ],
     "reviews": [
       {
         "id": 1,

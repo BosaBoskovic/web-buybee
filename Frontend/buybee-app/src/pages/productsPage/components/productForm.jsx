@@ -108,9 +108,11 @@ const handleFormSubmit = (e) => {
     if (!selectedProduct.images || selectedProduct.images.length === 0)
       newErrors.images = "At least one image is required.";
 
-    if (!selectedProduct.category || selectedProduct.category.trim() === "") {
+    if (!selectedProduct.category || 
+      (typeof selectedProduct.category === 'string' && selectedProduct.category.trim() === "") ||
+      (typeof selectedProduct.category === 'object' && !selectedProduct.category.name)) {
       newErrors.category = "Category is required.";
-    }    
+  }  
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {

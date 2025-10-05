@@ -66,18 +66,18 @@ export default function UserProfilePage() {
                 <img src={`http://localhost:5000${profile.profilePicture}`} alt="Profile" className="profile-image" />
             )}
             <h1>{profile.username}</h1>
-            <p><strong>Ime:</strong> {profile.name} {profile.surname}</p>
+            <p><strong>Name:</strong> {profile.name} {profile.surname}</p>
             <p><strong>Email:</strong> {profile.email}</p>
-            <p><strong>Telefon:</strong> {profile.phone}</p>
-            <p><strong>Opis:</strong> {profile.description}</p>
-            <p><strong>Prosečna ocena:</strong> {profile.averageGrade || "Nema ocena"}</p>
+            <p><strong>Phone:</strong> {profile.phone}</p>
+            <p><strong>Description:</strong> {profile.description}</p>
+            <p><strong>Average grade:</strong> {profile.averageGrade || "Nema ocena"}</p>
         </div>
     </div>
 
     <div className="section-wrapper">
         <div className="card user-products">
-            <h2>Proizvodi</h2>
-            {profile.products.length === 0 ? <p>Nema proizvoda</p> : (
+            <h2>Products</h2>
+            {profile.products.length === 0 ? <p>No products</p> : (
                 <ul>
                     {profile.products.map((p) => (
                         <li key={p.id}>{p.name} - {p.price} RSD</li>
@@ -89,18 +89,18 @@ export default function UserProfilePage() {
 
     <div className="section-wrapper">
         <div className="card user-reviews">
-            <h2>💬 Recenzije koje sam dobio od prodavaca</h2>
+            <h2>💬 Reviews I received from sellers</h2>
 
             {receivedReviews.length === 0 ? (
-                <p>Nema dostupnih recenzija.</p>
+                <p>No reviews.</p>
             ) : (
                 <ul>
                     {receivedReviews.map((r, index) => (
                         <li key={`received-${index}`} className="review-item">
                             <strong>{r.reviewerName}</strong> ➜ <em>Ja</em>
                             <div className="review-details">
-                                <span className="review-grade">⭐ Ocena: {r.grade}/5</span>
-                                <span className="review-date">📅 {r.date}</span>
+                                <span className="review-grade">⭐ Grade: {r.grade}/5</span>
+                                <span className="review-date">   📅 {r.date}</span>
                             </div>
                             <p className="review-comment">{r.comment}</p>
                         </li>

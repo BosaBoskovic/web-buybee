@@ -224,7 +224,7 @@
     "price": 111,
     "saleType": "auction",
     "datePosted": "30. 9. 2025.",
-    "deleted": false,
+    "deleted": true,
     "seller": {
       "id": 1,
       "username": "nadja"
@@ -263,7 +263,7 @@
     "price": 123,
     "saleType": "fixedPrice",
     "datePosted": "30. 9. 2025.",
-    "deleted": false,
+    "deleted": true,
     "seller": {
       "id": 1,
       "username": "nadja"
@@ -652,5 +652,63 @@
     ],
     "status": "Sold",
     "buyerId": 2
+  },
+  {
+    "id": 26,
+    "name": "kisobran",
+    "description": "ne propusta vodu",
+    "images": [
+      "/uploads/1759679148275-730347078.avif"
+    ],
+    "category": {
+      "id": 8,
+      "name": "School"
+    },
+    "price": 123,
+    "saleType": "fixedPrice",
+    "datePosted": "5. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 5,
+      "username": "marija"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 27,
+    "name": "radijator",
+    "description": "topao",
+    "images": [
+      "/uploads/1759679230699-198364363.jpg"
+    ],
+    "category": {
+      "id": 9,
+      "name": "house"
+    },
+    "price": 30000,
+    "saleType": "fixedPrice",
+    "datePosted": "5. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 5,
+      "username": "marija"
+    },
+    "location": {
+      "longitude": null,
+      "latitude": null,
+      "street": "",
+      "city": "",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "InProgress"
   }
 ]
