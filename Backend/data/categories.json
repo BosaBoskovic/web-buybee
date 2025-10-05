@@ -26,5 +26,9 @@
   {
     "id": 7,
     "name": "Apartment"
+  },
+  {
+    "id": 8,
+    "name": "School"
   }
 ]

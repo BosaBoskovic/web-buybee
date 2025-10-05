@@ -430,7 +430,7 @@
     "offers": [],
     "status": "Sold",
     "buyerId": 2
- },
+  },
   {
     "id": 18,
     "name": "o",
@@ -646,6 +646,42 @@
       "postalCode": ""
     },
     "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 25,
+    "name": "Peretonica",
+    "description": "Prava za skolu",
+    "images": [
+      "/uploads/1759597985603-351276904.jpg"
+    ],
+    "category": {
+      "id": 8,
+      "name": "School"
+    },
+    "price": 200,
+    "saleType": "auction",
+    "datePosted": "4. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "8",
+      "latitude": "8",
+      "street": "8",
+      "city": "8",
+      "postalCode": "8"
+    },
+    "offers": [
+      {
+        "id": 1,
+        "price": 1992932939,
+        "userId": 2
+      }
+    ],
     "status": "Sold",
     "buyerId": 2
   }
