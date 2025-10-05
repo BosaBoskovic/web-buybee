@@ -115,9 +115,31 @@
           "id": 2,
           "username": "bosa"
         }
+      },
+      {
+        "id": 10,
+        "grade": 4,
+        "comment": "jojoj",
+        "date": "5. 10. 2025.",
+        "productId": 5,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      },
+      {
+        "id": 11,
+        "grade": 3,
+        "comment": "sveska 3",
+        "date": "5. 10. 2025.",
+        "productId": 8,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
       }
     ],
-    "averageGrade": 4.11,
+    "averageGrade": 4,
     "description": "Nadja je naj",
     "profilePicture": "/uploads/1759594126125-343815131.png"
   },
@@ -318,22 +340,35 @@
       13,
       15
     ],
-    "reviews": [],
-    "averageGrade": 0
+    "reviews": [
+      {
+        "id": 1,
+        "grade": 4,
+        "comment": "marama 4",
+        "date": "5. 10. 2025.",
+        "productId": 13,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        },
+        "targetUserId": 4
+      }
+    ],
+    "averageGrade": 4
   },
   {
     "id": 5,
     "name": "marija",
     "surname": "mikic",
     "username": "marija",
-    "email": "makica@gmail.com",
+    "email": "funduk.nadjaa@gmail.com",
     "phone": "+381678392",
     "password": "marija",
     "birthDate": null,
     "profilePicture": "",
     "description": "",
     "role": "Prodavac",
-    "blocked": false,
+    "blocked": true,
     "products": [
       26,
       27
@@ -352,5 +387,22 @@
       }
     ],
     "averageGrade": 5
+  },
+  {
+    "id": 6,
+    "name": "Admin",
+    "surname": "Admin",
+    "username": "admin",
+    "email": "funduknadja29@gmail.com",
+    "phone": "0606231990",
+    "password": "admin",
+    "birthDate": null,
+    "profilePicture": "",
+    "description": "",
+    "role": "Admin",
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
   }
 ]

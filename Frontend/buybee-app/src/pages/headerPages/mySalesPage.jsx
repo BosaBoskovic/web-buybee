@@ -34,10 +34,13 @@ export default function MySalesPage() {
           comment,
           sellerId: loggedUser.id,
           productId: selectedProduct.id,
+        },
+        {
+          headers: { "user-id": loggedUser.id }
         }
       );
 
-      alert("🐝 Buyer successfully rated!");
+      alert("Buyer successfully rated!");
 
       setSales((prev) =>
         prev.map((p) =>
@@ -52,6 +55,7 @@ export default function MySalesPage() {
       setComment("");
     } catch (err) {
       console.error("Greška pri ocenjivanju kupca:", err);
+      alert(err.response?.data?.message || "Greška pri ocenjivanju kupca");
     }
   };
 
@@ -74,7 +78,7 @@ export default function MySalesPage() {
         }
       );
 
-      alert("🐝 Report successfully submitted!");
+      alert("Report successfully submitted!");
       
       setSales(prev =>
         prev.map(p =>
@@ -88,7 +92,7 @@ export default function MySalesPage() {
       setReportingBuyerProduct(null);
     } catch (err) {
       console.error("Greška pri slanju prijave:", err);
-      alert("Došlo je do greške pri slanju prijave.");
+      alert(err.response?.data?.message || "Greška pri slanju prijave");
     }
   };
 
@@ -114,7 +118,6 @@ export default function MySalesPage() {
 
               {p.status === "Sold" && (
                 <div className="actions">
-                  {/* Ocenjivanje kupca */}
                   {!p.buyer?.reviews?.some(r => r.productId === p.id) ? (
                     <button
                       className="rate-btn"
@@ -130,7 +133,6 @@ export default function MySalesPage() {
                     </div>
                   )}
 
-                  {/* Reportovanje kupca */}
                   {p.reported ? (
                     <span className="reported-flag">⚠️ Reported</span>
                   ) : (
@@ -152,7 +154,6 @@ export default function MySalesPage() {
         ))
       )}
 
-      {/* Modal za ocenjivanje */}
       {selectedProduct && (
         <div className="modal">
           <div className="modal-content">
@@ -199,7 +200,6 @@ export default function MySalesPage() {
         </div>
       )}
 
-      {/* Modal za reportovanje */}
       {reportModalOpen && reportingBuyer && (
         <div className="modal">
           <div className="modal-content">
