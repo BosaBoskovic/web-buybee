@@ -9,7 +9,7 @@ const {
 } = require("../controllers/userController");
 
 const { requireLogin } = require("../middlewares/authMiddleware");
-const { rateSeller, getSellerReviews } = require("../controllers/reviewController");
+const { rateSeller, getSellerReviews, getReviewsOverview } = require("../controllers/reviewController");
 const {getMyReviews, rateBuyer} = require("../controllers/userController");
 
 // registracija
@@ -20,6 +20,9 @@ router.post("/login", login);
 
 // ažuriranje profila samo ako je ulogovan
 router.put("/:id", requireLogin, updateProfile);
+
+//Pregled recenzija koje je kupac dao
+router.get("/:id/reviews-overview", getReviewsOverview);
 
 // pregled profila drugih korisnika
 router.get("/:id", requireLogin, getUserProfile);
@@ -35,6 +38,7 @@ router.get("/:userId/reviews", getMyReviews);
 
 // Oceni kupca
 router.post('/:buyerId/rate-buyer', rateBuyer);
+
 
 
 

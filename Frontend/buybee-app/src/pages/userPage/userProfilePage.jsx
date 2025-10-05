@@ -9,9 +9,21 @@ export default function UserProfilePage() {
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [reviews, setReviews] = useState([]);
 
     // ➕ loggedUser definisan ovde, dostupan svuda
     const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+
+    useEffect(() => {
+        if (!loggedUser) return;
+
+        axios
+            .get(`http://localhost:5000/users/${id}/reviews-overview`)
+            .then((res) => {
+                setReviews(res.data.reviews || []);
+            })
+            .catch((err) => console.error("Greška pri učitavanju recenzija:", err));
+    }, [id, loggedUser]);
 
     useEffect(() => {
         if (!loggedUser) {
@@ -41,6 +53,9 @@ export default function UserProfilePage() {
 
     if (loading) return <p>Učitavanje...</p>;
     if (error) return <p style={{ color: "red" }}>{error}</p>;
+
+    // Sve su recenzije koje je korisnik dobio
+    const receivedReviews = reviews;
 
     return (
         <div className="user-profile">
@@ -74,16 +89,28 @@ export default function UserProfilePage() {
 
     <div className="section-wrapper">
         <div className="card user-reviews">
-            <h2>Recenzije</h2>
-            {profile.reviews.length === 0 ? <p>Nema recenzija</p> : (
+            <h2>💬 Recenzije koje sam dobio od prodavaca</h2>
+
+            {receivedReviews.length === 0 ? (
+                <p>Nema dostupnih recenzija.</p>
+            ) : (
                 <ul>
-                    {profile.reviews.map((r, index) => (
-                        <li key={index}><strong>{r.reviewerName}</strong>: {r.comment} (Ocena: {r.grade})</li>
+                    {receivedReviews.map((r, index) => (
+                        <li key={`received-${index}`} className="review-item">
+                            <strong>{r.reviewerName}</strong> ➜ <em>Ja</em>
+                            <div className="review-details">
+                                <span className="review-grade">⭐ Ocena: {r.grade}/5</span>
+                                <span className="review-date">📅 {r.date}</span>
+                            </div>
+                            <p className="review-comment">{r.comment}</p>
+                        </li>
                     ))}
                 </ul>
             )}
         </div>
     </div>
+
+
 
     {loggedUser?.id === profile.id && (
         <div style={{ marginTop: "20px", textAlign: "center" }}>

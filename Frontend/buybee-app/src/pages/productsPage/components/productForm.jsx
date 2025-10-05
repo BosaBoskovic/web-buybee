@@ -20,6 +20,16 @@ export default function ProductForm({ selectedProduct, setSelectedProduct, mode,
       .then(res => setCategories(res.data))
       .catch(err => console.error("Error loading categories:", err));
   }, []);
+  
+  useEffect(() => {
+    if (mode === "EDIT" && selectedProduct?.category && !selectedProduct.categorySelect) {
+      setSelectedProduct(prev => ({
+        ...prev,
+        categorySelect: prev.category?.name || prev.category
+      }));
+    }
+  }, [mode, selectedProduct, setSelectedProduct]);
+
 
   // Validacija pojedinačnih polja
   const validateField = (field, value) => {
@@ -169,21 +179,21 @@ const handleFormSubmit = (e) => {
               onChange={(e) => {
                 const value = e.target.value;
                 if (value === "new") {
-                  // korisnik želi novu kategoriju
                   setSelectedProduct((prev) => ({
                     ...prev,
                     categorySelect: "new",
-                    category: "", // resetuj input
+                    category: "",
                   }));
                 } else {
-                  // postojeća kategorija
+                  const selectedCat = categories.find(cat => cat.name === value);
                   setSelectedProduct((prev) => ({
                     ...prev,
                     categorySelect: value,
-                    category: value,
+                    category: selectedCat || value,
                   }));
                 }
               }}
+              
             >
               <option value="">Select</option>
               <option value="new">Add new category</option>

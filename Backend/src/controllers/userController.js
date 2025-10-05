@@ -265,7 +265,8 @@ exports.rateBuyer = (req, res) => {
       user: {
         id: seller.id,
         username: seller.username
-      }
+      },
+      targetUserId: buyer.id
     };
   
     buyer.reviews.push(newRating);
