@@ -82,9 +82,42 @@
           "id": 2,
           "username": "bosa"
         }
+      },
+      {
+        "id": 7,
+        "grade": 5,
+        "comment": "predobro",
+        "date": "5. 10. 2025.",
+        "productId": 25,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      },
+      {
+        "id": 8,
+        "grade": 4,
+        "comment": "skoro savrseno",
+        "date": "5. 10. 2025.",
+        "productId": 24,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      },
+      {
+        "id": 9,
+        "grade": 5,
+        "comment": "peeeerfektnp",
+        "date": "5. 10. 2025.",
+        "productId": 23,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
       }
     ],
-    "averageGrade": 5,
+    "averageGrade": 4.11,
     "description": "Nadja je naj",
     "profilePicture": "/uploads/1759594126125-343815131.png"
   },
@@ -118,7 +151,8 @@
       22,
       23,
       24,
-      25
+      25,
+      3
     ],
     "reviews": [
       {
@@ -186,9 +220,69 @@
           "id": 1,
           "username": "nadja"
         }
+      },
+      {
+        "id": 7,
+        "grade": 5,
+        "comment": "fenomenalno",
+        "date": "5. 10. 2025.",
+        "productId": 11,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        },
+        "targetUserId": 2
+      },
+      {
+        "id": 8,
+        "grade": 5,
+        "comment": "wow",
+        "date": "5. 10. 2025.",
+        "productId": 3,
+        "user": {
+          "id": 5,
+          "username": "marija"
+        },
+        "targetUserId": 2
+      },
+      {
+        "id": 9,
+        "grade": 1,
+        "comment": "katastrofa",
+        "date": "5. 10. 2025.",
+        "productId": 25,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        },
+        "targetUserId": 2
+      },
+      {
+        "id": 10,
+        "grade": 3,
+        "comment": "bzvz",
+        "date": "5. 10. 2025.",
+        "productId": 24,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        },
+        "targetUserId": 2
+      },
+      {
+        "id": 11,
+        "grade": 5,
+        "comment": "topcina",
+        "date": "5. 10. 2025.",
+        "productId": 23,
+        "user": {
+          "id": 1,
+          "username": "nadja"
+        },
+        "targetUserId": 2
       }
     ],
-    "averageGrade": 2.67
+    "averageGrade": 3.18
   },
   {
     "id": 3,
@@ -240,8 +334,23 @@
     "description": "",
     "role": "Prodavac",
     "blocked": false,
-    "products": [],
-    "reviews": [],
-    "averageGrade": 0
+    "products": [
+      26,
+      27
+    ],
+    "reviews": [
+      {
+        "id": 1,
+        "grade": 5,
+        "comment": "savrsenoo",
+        "date": "5. 10. 2025.",
+        "productId": 3,
+        "user": {
+          "id": 2,
+          "username": "bosa"
+        }
+      }
+    ],
+    "averageGrade": 5
   }
 ]

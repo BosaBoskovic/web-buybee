@@ -96,26 +96,27 @@ export default function ProductsPage({ user }) {
     });
 };
 
-    const handleSubmit = async () => {
-        const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
-        const userId = loggedUser?.id;
-        const role = loggedUser?.role;
+const handleSubmit = async () => {
+    const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
+    const userId = loggedUser?.id;
+    const role = loggedUser?.role;
 
-        if (!userId) {
-            alert("Morate se ulogovati da biste dodali proizvod!");
-            navigate("/users");
-            return;
-        }
+    if (!userId) {
+        alert("Morate se ulogovati da biste dodali proizvod!");
+        navigate("/users");
+        return;
+    }
 
-        if (role !== "Prodavac") {
-            alert("Samo prodavci mogu da dodaju proizvode!");
-            return;
-        }
+    if (role !== "Prodavac") {
+        alert("Samo prodavci mogu da dodaju proizvode!");
+        return;
+    }
 
-        try {
-            // 1. Upload slika ako postoje
-            let imageUrls = selectedProduct.images || []; // ako već ima starih URL-ova
-            if (selectedProduct.imageFiles && selectedProduct.imageFiles.length > 0) {
+    try {
+        let imageUrls = [];
+
+        // 1. Upload NOVIH slika (imageFiles)
+        if (selectedProduct.imageFiles && selectedProduct.imageFiles.length > 0) {
             const formData = new FormData();
             selectedProduct.imageFiles.forEach(file => {
                 formData.append("images", file);
@@ -127,51 +128,62 @@ export default function ProductsPage({ user }) {
                 { headers: { "Content-Type": "multipart/form-data" } }
             );
 
-            imageUrls = uploadResponse.data.urls; // npr. ["/uploads/img1.jpg"]
-            }
+            imageUrls = uploadResponse.data.urls;
+        }
 
-            // 2. Payload za backend
-            const payload = {
-            ...selectedProduct,
+        // 2. Dodaj postojeće slike (ako je EDIT mode) - one koje nisu blob
+        const existingImages = selectedProduct.images?.filter(img => !img.startsWith('blob:')) || [];
+        const allImages = [...existingImages, ...imageUrls];
+
+        // 3. Pripremi payload
+        const payload = {
+            name: selectedProduct.name,
+            description: selectedProduct.description,
             price: Number(selectedProduct.price),
-            images: imageUrls,
-            imageFiles: undefined // ne šaljemo fajlove
-            };
+            saleType: selectedProduct.saleType,
+            images: allImages,
+            category: typeof selectedProduct.category === 'string' 
+                ? selectedProduct.category 
+                : selectedProduct.category?.name || "",
+            location: selectedProduct.location
+        };
 
-            console.log("PAYLOAD koji se šalje:", JSON.stringify(payload, null, 2));
+        console.log("📦 PAYLOAD:", payload);
 
-            // 3. Slanje proizvoda
-            let response;
-            if (mode === "EDIT") {
+        // 4. Pošalji na backend
+        let response;
+        if (mode === "EDIT") {
             response = await axios.put(
                 `http://localhost:5000/products/${selectedProduct.id}`,
                 payload,
                 { headers: { "user-id": userId } }
             );
-            } else {
+        } else {
             response = await axios.post(
                 "http://localhost:5000/products",
                 payload,
                 { headers: { "user-id": userId } }
             );
-            }
-
-            console.log("SUCCESS:", response.data);
-            alert("Proizvod uspešno sačuvan!");
-
-            // 4. Osveži UI
-            if (mode === "CREATE") {
-            dispatch({ type: productActions.ADD, payload: response.data });
-            } else if (mode === "EDIT") {
-            dispatch({ type: productActions.UPDATE, payload: response.data });
-            }
-            setMode("BROWSE");
-
-        } catch (err) {
-            alert(err.response?.data?.message || "Greška pri dodavanju proizvoda");
         }
-    };
 
+        console.log("✅ SUCCESS:", response.data);
+        alert("Proizvod uspešno sačuvan!");
+
+        // 5. Ažuriraj UI
+        if (mode === "CREATE") {
+            dispatch({ type: productActions.ADD, payload: response.data });
+        } else if (mode === "EDIT") {
+            dispatch({ type: productActions.UPDATE, payload: response.data });
+        }
+        
+        setMode("BROWSE");
+        setSelectedProduct(null);
+
+    } catch (err) {
+        console.error("❌ ERROR:", err);
+        alert(err.response?.data?.message || "Greška pri čuvanju proizvoda");
+    }
+};
 
     const handleRowClick = (product) => {
         setSelectedProduct(product);
