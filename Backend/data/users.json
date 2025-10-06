@@ -4,40 +4,24 @@
     "name": "Nađa",
     "surname": "Funduk",
     "username": "nadja",
-    "email": "funduk.nadjaa@gmail.com",
+    "email": "funduknadja29@gmail.com",
     "phone": "0606231990",
     "password": "nadja",
     "birthDate": null,
-    "profilePicture": "/uploads/1759769267453-563336630.png",
-    "description": "Ja sam fer i imam najbolje proizvode. Kupite od mene!",
+    "profilePicture": "/uploads/1759771504636-792331324.png",
+    "description": "",
     "role": "Prodavac",
-    "blocked": true,
-    "products": [],
-    "reviews": [
-      {
-        "id": 1,
-        "grade": 5,
-        "comment": "Nadja nije izvadila pare iz torbe!",
-        "date": "6. 10. 2025.",
-        "productId": 1,
-        "user": {
-          "id": 2,
-          "username": "bosa"
-        }
-      },
-      {
-        "id": 2,
-        "grade": 5,
-        "comment": "SAt je super, samo je muski...",
-        "date": "6. 10. 2025.",
-        "productId": 2,
-        "user": {
-          "id": 2,
-          "username": "bosa"
-        }
-      }
+    "blocked": false,
+    "products": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
     ],
-    "averageGrade": 5
+    "reviews": [],
+    "averageGrade": 0
   },
   {
     "id": 2,
@@ -45,53 +29,23 @@
     "surname": "Bošković",
     "username": "bosa",
     "email": "boskovic.bosa22@gmail.com",
-    "phone": "0640983522",
+    "phone": "0658328523",
     "password": "bosa",
-    "birthDate": "2002-11-22",
-    "profilePicture": "/uploads/1759769136474-564441755.png",
-    "description": "Ja sam najbolji kupac kojeg cete ikad imati",
+    "birthDate": null,
+    "profilePicture": "/uploads/1759771573314-291584396.png",
+    "description": "",
     "role": "Kupac",
-    "blocked": true,
-    "products": [
-      1,
-      2
-    ],
-    "reviews": [
-      {
-        "id": 1,
-        "grade": 5,
-        "comment": "Bosa je super kupila",
-        "date": "6. 10. 2025.",
-        "productId": 1,
-        "user": {
-          "id": 1,
-          "username": "nadja"
-        },
-        "targetUserId": 2
-      },
-      {
-        "id": 2,
-        "grade": 3,
-        "comment": "Bosa nije ispostovala dogovor",
-        "date": "6. 10. 2025.",
-        "productId": 2,
-        "user": {
-          "id": 1,
-          "username": "nadja"
-        },
-        "targetUserId": 2
-      }
-    ],
-    "averageGrade": 4,
-    "blockReason": "Bosa je puno kupila",
-    "blockedDate": "2025-10-06T17:10:34.750Z"
+    "blocked": false,
+    "products": [],
+    "reviews": [],
+    "averageGrade": 0
   },
   {
     "id": 3,
     "name": "Admin",
     "surname": "Admin",
     "username": "admin",
-    "email": "funduknadja29@gmail.com",
+    "email": "funduk.nadjaa@gmail.com",
     "phone": "0606231990",
     "password": "admin",
     "birthDate": null,

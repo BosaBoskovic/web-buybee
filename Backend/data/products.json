@@ -2,9 +2,9 @@
   {
     "id": 1,
     "name": "Torba",
-    "description": "Velika i lepa",
+    "description": "Velika, i lepa, za svaki dan.",
     "images": [
-      "/uploads/1759768741462-587263453.avif"
+      "/uploads/1759770895107-70755898.avif"
     ],
     "category": {
       "id": 1,
@@ -13,37 +13,7 @@
     "price": 1000,
     "saleType": "fixedPrice",
     "datePosted": "6. 10. 2025.",
-    "deleted": true,
-    "seller": {
-      "id": 1,
-      "username": "nadja"
-    },
-    "location": {
-      "longitude": "20.456897",
-      "latitude": "44.817813",
-      "street": "Kneza Milosa",
-      "city": "Beograd",
-      "postalCode": "11106"
-    },
-    "offers": [],
-    "status": "Sold",
-    "buyerId": 2
-  },
-  {
-    "id": 2,
-    "name": "Sat",
-    "description": "Muski braon plavi sat.",
-    "images": [
-      "/uploads/1759768882966-436649414.jpg"
-    ],
-    "category": {
-      "id": 1,
-      "name": "Accessories"
-    },
-    "price": 30826,
-    "saleType": "auction",
-    "datePosted": "6. 10. 2025.",
-    "deleted": true,
+    "deleted": false,
     "seller": {
       "id": 1,
       "username": "nadja"
@@ -53,21 +23,154 @@
       "latitude": "45.255134",
       "street": "Trg Slobode",
       "city": "Novi Sad",
-      "postalCode": "21101"
+      "postalCode": "21000"
     },
-    "offers": [
-      {
-        "id": 2,
-        "price": 30826,
-        "userId": 2
-      },
-      {
-        "id": 1,
-        "price": 20000,
-        "userId": 2
-      }
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 2,
+    "name": "Sat",
+    "description": "Muski sat, za svaku priliku",
+    "images": [
+      "/uploads/1759770956601-438335596.jpg"
     ],
-    "status": "Sold",
-    "buyerId": 2
+    "category": {
+      "id": 1,
+      "name": "Accessories"
+    },
+    "price": 5000,
+    "saleType": "auction",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "20.456897",
+      "latitude": "44.817813",
+      "street": "Alekse Santica",
+      "city": "Beograd",
+      "postalCode": "11106"
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 3,
+    "name": "Stolica",
+    "description": "Trpezarijska stolica",
+    "images": [
+      "/uploads/1759771033261-164147530.jpg"
+    ],
+    "category": {
+      "id": 2,
+      "name": "Furniture"
+    },
+    "price": 2000,
+    "saleType": "auction",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "19.613643",
+      "latitude": "44.982419",
+      "street": "Matije Huđi 58",
+      "city": "Sremska Mitrovica",
+      "postalCode": "22000"
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 4,
+    "name": "Mercedes-auto",
+    "description": "Elektricni auto, nov, malo kroscen.",
+    "images": [
+      "/uploads/1759771161503-965995035.png"
+    ],
+    "category": {
+      "id": 3,
+      "name": "Car"
+    },
+    "price": 500000,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "20.919250",
+      "latitude": "44.013025",
+      "street": "Trg Slobode",
+      "city": "Kragujevac",
+      "postalCode": "34114"
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 5,
+    "name": "Haljina",
+    "description": "Crvena, s velicina",
+    "images": [
+      "/uploads/1759771356302-597707065.webp"
+    ],
+    "category": {
+      "id": 4,
+      "name": "Clothes"
+    },
+    "price": 500,
+    "saleType": "auction",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "19.665327",
+      "latitude": "46.100206",
+      "street": "Trg Slobode",
+      "city": "Subotica",
+      "postalCode": "24000"
+    },
+    "offers": [],
+    "status": "InProgress"
+  },
+  {
+    "id": 6,
+    "name": "Suknjica",
+    "description": "Za izlaske, i sve prilike",
+    "images": [
+      "/uploads/1759771450013-695302710.webp"
+    ],
+    "category": {
+      "id": 4,
+      "name": "Clothes"
+    },
+    "price": 1990,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "20.456897",
+      "latitude": "44.817813",
+      "street": "Trg Slobode",
+      "city": "Begorad",
+      "postalCode": "11106"
+    },
+    "offers": [],
+    "status": "InProgress"
   }
 ]

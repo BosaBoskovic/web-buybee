@@ -20,108 +20,102 @@ export default function MapPicker({ location, onLocationChange }) {
   const [isSearching, setIsSearching] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
 
-  // Inicijalizuj mapu
+  // ✅ inicijalizacija mape
   useEffect(() => {
     if (!mapRef.current || mapInstanceRef.current) return;
 
-    try {
-      // Marker layer
-      const markerSource = new VectorSource();
-      const markerLayer = new VectorLayer({
-        source: markerSource,
-        style: new Style({
-          image: new Icon({
-            anchor: [0.5, 1],
-            scale: 0.8,
-            src: 'https://cdn.mapmarker.io/api/v1/pin?size=50&background=%23E46F20&text=%20&color=%23FFFFFF',
+    const initMap = () => {
+      try {
+        // marker sloj
+        const markerSource = new VectorSource();
+        const markerLayer = new VectorLayer({
+          source: markerSource,
+          style: new Style({
+            image: new Icon({
+              anchor: [0.5, 1],
+              scale: 0.8,
+              src: 'https://cdn.mapmarker.io/api/v1/pin?size=50&background=%23E46F20&text=%20&color=%23FFFFFF',
+            }),
           }),
-        }),
-      });
-      markerLayerRef.current = markerLayer;
+        });
+        markerLayerRef.current = markerLayer;
 
-      // Podrazumevana lokacija (Kragujevac, Srbija)
-      const defaultCenter = location?.longitude && location?.latitude
-        ? [parseFloat(location.longitude), parseFloat(location.latitude)]
-        : [20.9139, 44.0165];
+        const defaultCenter = location?.longitude && location?.latitude
+          ? [parseFloat(location.longitude), parseFloat(location.latitude)]
+          : [20.9139, 44.0165]; // Kragujevac
 
-      const map = new Map({
-        target: mapRef.current,
-        layers: [
-          new TileLayer({
-            source: new OSM(),
+        const map = new Map({
+          target: mapRef.current,
+          layers: [
+            new TileLayer({ source: new OSM() }),
+            markerLayer,
+          ],
+          view: new View({
+            center: fromLonLat(defaultCenter),
+            zoom: 13,
           }),
-          markerLayer,
-        ],
-        view: new View({
-          center: fromLonLat(defaultCenter),
-          zoom: 13,
-        }),
-      });
+        });
 
-      // Dodaj marker ako postoji lokacija
-      if (location?.longitude && location?.latitude) {
-        addMarker(parseFloat(location.longitude), parseFloat(location.latitude));
-      }
-
-      // Klik na mapu - postavi marker i reverse geocode
-      map.on('click', async (event) => {
-        const coords = toLonLat(event.coordinate);
-        const [lon, lat] = coords;
-
-        addMarker(lon, lat);
-
-        // Reverse geocoding
-        try {
-          const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`,
-            {
-              headers: {
-                'User-Agent': 'ProductLocationPicker/1.0'
-              }
-            }
-          );
-          const data = await response.json();
-
-          onLocationChange({
-            longitude: lon.toFixed(6),
-            latitude: lat.toFixed(6),
-            street: data.address?.road || '',
-            city: data.address?.city || data.address?.town || data.address?.village || '',
-            postalCode: data.address?.postcode || '',
-          });
-        } catch (error) {
-          console.error('Greška pri reverse geocoding:', error);
-          onLocationChange({
-            longitude: lon.toFixed(6),
-            latitude: lat.toFixed(6),
-            street: '',
-            city: '',
-            postalCode: '',
-          });
+        // ako postoji već lokacija — marker
+        if (location?.longitude && location?.latitude) {
+          addMarker(parseFloat(location.longitude), parseFloat(location.latitude));
         }
-      });
 
-      // Čekaj da se učita mapa
-      map.once('postrender', () => {
-        setMapLoaded(true);
-      });
+        // klik na mapu — postavi marker + reverse geocode
+        map.on('click', async (event) => {
+          const coords = toLonLat(event.coordinate);
+          const [lon, lat] = coords;
+          addMarker(lon, lat);
 
-      mapInstanceRef.current = map;
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`,
+              { headers: { 'User-Agent': 'ProductLocationPicker/1.0' } }
+            );
+            const data = await res.json();
 
-      return () => {
-        map.setTarget(null);
-      };
-    } catch (error) {
-      console.error('Greška pri inicijalizaciji mape:', error);
-    }
+            onLocationChange({
+              longitude: lon.toFixed(6),
+              latitude: lat.toFixed(6),
+              street: data.address?.road || '',
+              city: data.address?.city || data.address?.town || data.address?.village || '',
+              postalCode: data.address?.postcode || '',
+            });
+          } catch (err) {
+            console.error('Reverse geocoding error:', err);
+          }
+        });
+
+        // ✅ sada ćemo sigurno sakriti loader kad mapa renderuje
+        map.once('rendercomplete', () => {
+          setMapLoaded(true);
+        });
+
+        mapInstanceRef.current = map;
+
+        // ✅ sačekaj da DOM dobije dimenzije pa updateSize
+        setTimeout(() => {
+          map.updateSize();
+        }, 300);
+
+        return () => {
+          map.setTarget(null);
+        };
+      } catch (err) {
+        console.error('Greška pri inicijalizaciji mape:', err);
+      }
+    };
+
+    // ⚡ mali delay da DOM sigurno postoji
+    const t = setTimeout(initMap, 100);
+    return () => clearTimeout(t);
   }, []);
 
-  // Update marker kada se promeni lokacija spolja
+  // kad se promeni lokacija spolja — pomeri marker
   useEffect(() => {
     if (mapInstanceRef.current && location?.longitude && location?.latitude) {
       const lon = parseFloat(location.longitude);
       const lat = parseFloat(location.latitude);
-      
       if (!isNaN(lon) && !isNaN(lat)) {
         addMarker(lon, lat);
         mapInstanceRef.current.getView().animate({
@@ -135,71 +129,47 @@ export default function MapPicker({ location, onLocationChange }) {
 
   const addMarker = (lon, lat) => {
     if (!markerLayerRef.current) return;
-    
-    const markerSource = markerLayerRef.current.getSource();
-    markerSource.clear();
-
-    const marker = new Feature({
-      geometry: new Point(fromLonLat([lon, lat])),
-    });
-
-    markerSource.addFeature(marker);
+    const src = markerLayerRef.current.getSource();
+    src.clear();
+    src.addFeature(new Feature({ geometry: new Point(fromLonLat([lon, lat])) }));
   };
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
-
     setIsSearching(true);
-
     try {
       const response = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&limit=1&countrycodes=rs`,
-        {
-          headers: {
-            'User-Agent': 'ProductLocationPicker/1.0'
-          }
-        }
+        { headers: { 'User-Agent': 'ProductLocationPicker/1.0' } }
       );
       const data = await response.json();
-
       if (data.length > 0) {
         const result = data[0];
-        const longitude = parseFloat(result.lon);
-        const latitude = parseFloat(result.lat);
-
-        // Pomeri mapu
+        const lon = parseFloat(result.lon);
+        const lat = parseFloat(result.lat);
         mapInstanceRef.current.getView().animate({
-          center: fromLonLat([longitude, latitude]),
+          center: fromLonLat([lon, lat]),
           zoom: 15,
           duration: 1000,
         });
-
-        addMarker(longitude, latitude);
-
-        // Reverse geocode za tačne detalje
-        const reverseResponse = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`,
-          {
-            headers: {
-              'User-Agent': 'ProductLocationPicker/1.0'
-            }
-          }
+        addMarker(lon, lat);
+        const reverse = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`,
+          { headers: { 'User-Agent': 'ProductLocationPicker/1.0' } }
         );
-        const reverseData = await reverseResponse.json();
-
+        const reverseData = await reverse.json();
         onLocationChange({
-          longitude: longitude.toFixed(6),
-          latitude: latitude.toFixed(6),
+          longitude: lon.toFixed(6),
+          latitude: lat.toFixed(6),
           street: reverseData.address?.road || '',
           city: reverseData.address?.city || reverseData.address?.town || reverseData.address?.village || '',
           postalCode: reverseData.address?.postcode || '',
         });
       } else {
-        alert('Lokacija nije pronađena. Pokušajte sa nazivom grada u Srbiji.');
+        alert('Lokacija nije pronađena.');
       }
-    } catch (error) {
-      console.error('Greška pri pretrazi:', error);
-      alert('Greška pri pretrazi lokacije.');
+    } catch (e) {
+      console.error('Greška pri pretrazi:', e);
     } finally {
       setIsSearching(false);
     }
@@ -215,20 +185,19 @@ export default function MapPicker({ location, onLocationChange }) {
   return (
     <div className="map-picker">
       <div className="map-instructions">
-        💡 <strong>Click on the map</strong> to select a location or search for a city/address
-        </div>
-
+        💡 <strong>Klikni na mapu</strong> da izabereš lokaciju ili pretraži po adresi.
+      </div>
 
       <div className="map-search">
         <input
           type="text"
-          placeholder="E.g.: Kragujevac, Beograd, Novi Sad..."
+          placeholder="npr. Kragujevac, Beograd..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           onKeyPress={handleKeyPress}
         />
         <button type="button" onClick={handleSearch} disabled={isSearching}>
-          {isSearching ? '🔍 Searching...' : '🔍 Search'}
+          {isSearching ? '🔍 Pretraga...' : '🔍 Traži'}
         </button>
       </div>
 
@@ -240,21 +209,7 @@ export default function MapPicker({ location, onLocationChange }) {
             <p>Učitavanje mape...</p>
           </div>
         )}
-      </div>
-
-      {location?.longitude && location?.latitude && (
-        <div className="location-info">
-          <p className="location-title">📍 Chosen location:</p>
-          <p className="location-address">
-            {location.street && <><strong>{location.street}</strong><br /></>}
-            {location.city && `${location.city} `}
-            {location.postalCode && `${location.postalCode}`}
-          </p>
-          <p className="coords">
-            Koordinate: {parseFloat(location.latitude).toFixed(6)}, {parseFloat(location.longitude).toFixed(6)}
-          </p>
         </div>
-      )}
     </div>
   );
 }
