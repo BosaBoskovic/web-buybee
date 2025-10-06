@@ -14,7 +14,8 @@
       16,
       18,
       20,
-      21
+      21,
+      30
     ],
     "reviews": [
       {
@@ -322,7 +323,7 @@
     "profilePicture": "",
     "description": "",
     "role": "Kupac",
-    "blocked": false,
+    "blocked": true,
     "products": [],
     "reviews": [],
     "averageGrade": 0

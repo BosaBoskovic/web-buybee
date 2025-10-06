@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import MapPicker from "./mapPicker";
 import "./productForm.css";
 
 export default function ProductForm({ selectedProduct, setSelectedProduct, mode, handleSubmit }) {
   const [errors, setErrors] = useState({});
   const [categories, setCategories] = useState([]);
-  const [isAddingCategory, setIsAddingCategory] = useState(false);
+  const [showMap, setShowMap] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -30,8 +31,6 @@ export default function ProductForm({ selectedProduct, setSelectedProduct, mode,
     }
   }, [mode, selectedProduct, setSelectedProduct]);
 
-
-  // Validacija pojedinačnih polja
   const validateField = (field, value) => {
     let error = "";
 
@@ -48,7 +47,6 @@ export default function ProductForm({ selectedProduct, setSelectedProduct, mode,
     });
   };
 
-  // Promena input polja
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -65,30 +63,26 @@ export default function ProductForm({ selectedProduct, setSelectedProduct, mode,
     validateField(name, value);
   };
 
-  // Dodavanje slika - šalji fajlove na server
-const handleFilesChange = (e) => {
-  const files = Array.from(e.target.files);
-  
-  // Kreiraj privremene URL-ove
-  const imageUrls = files.map(file => URL.createObjectURL(file));
-  
-  setSelectedProduct((prev) => {
-    const currentImages = Array.isArray(prev.images) ? prev.images : [];
-    return { 
-      ...prev, 
-      images: [...currentImages, ...imageUrls],
-      imageFiles: [...(prev.imageFiles || []), ...files] // Čuvaj i fajlove za upload
-    };
-  });
-  
-  setErrors((prev) => {
-    const newErrors = { ...prev };
-    delete newErrors.images;
-    return newErrors;
-  });
-};
+  const handleFilesChange = (e) => {
+    const files = Array.from(e.target.files);
+    const imageUrls = files.map(file => URL.createObjectURL(file));
+    
+    setSelectedProduct((prev) => {
+      const currentImages = Array.isArray(prev.images) ? prev.images : [];
+      return { 
+        ...prev, 
+        images: [...currentImages, ...imageUrls],
+        imageFiles: [...(prev.imageFiles || []), ...files]
+      };
+    });
+    
+    setErrors((prev) => {
+      const newErrors = { ...prev };
+      delete newErrors.images;
+      return newErrors;
+    });
+  };
 
-  // Uklanjanje slike
   const removeImage = (index) => {
     setSelectedProduct((prev) => ({
       ...prev,
@@ -96,8 +90,14 @@ const handleFilesChange = (e) => {
     }));
   };
 
-  // Submit forme
-const handleFormSubmit = (e) => {
+  const handleLocationChange = (newLocation) => {
+    setSelectedProduct((prev) => ({
+      ...prev,
+      location: newLocation
+    }));
+  };
+
+  const handleFormSubmit = (e) => {
     e.preventDefault();
 
     const newErrors = {};
@@ -112,40 +112,37 @@ const handleFormSubmit = (e) => {
       (typeof selectedProduct.category === 'string' && selectedProduct.category.trim() === "") ||
       (typeof selectedProduct.category === 'object' && !selectedProduct.category.name)) {
       newErrors.category = "Category is required.";
-  }  
+    }  
+    
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      handleSubmit(); // ← Poziva prop funkciju iz ProductsPage
+      handleSubmit();
     }
-};
+  };
 
   return (
     <form id="form" onSubmit={handleFormSubmit} className="product-form">
       <div className="form-grid">
 
-        {/* Name */}
         <div className="form-section">
           <label htmlFor="name">Name</label>
           <input type="text" name="name" id="name" value={selectedProduct.name || ""} onChange={handleChange} />
           {errors.name && <span className="error">{errors.name}</span>}
         </div>
 
-        {/* Price */}
         <div className="form-section">
           <label htmlFor="price">Price</label>
           <input type="number" name="price" id="price" value={selectedProduct.price || ""} onChange={handleChange} />
           {errors.price && <span className="error">{errors.price}</span>}
         </div>
 
-        {/* Description */}
         <div className="form-section">
           <label htmlFor="description">Description</label>
           <textarea name="description" id="description" value={selectedProduct.description || ""} onChange={handleChange} />
           {errors.description && <span className="error">{errors.description}</span>}
         </div>
 
-        {/* Images */}
         <div className="form-section">
           <label htmlFor="images">Images</label>
           <input type="file" accept="image/*" multiple onChange={handleFilesChange} />
@@ -160,19 +157,67 @@ const handleFormSubmit = (e) => {
           </div>
         </div>
 
-        {/* Location */}
-        <div className="form-section">
-          <label>Location (optional)</label>
+        {/* NOVA SEKCIJA ZA MAPU */}
+        <div className="form-section location-section">
+          <div className="location-header">
+            <label>Location (optional)</label>
+            <button 
+              type="button" 
+              className="toggle-map-btn"
+              onClick={() => setShowMap(!showMap)}
+            >
+              {showMap ? '🗺️ Hide map' : '🗺️ Choose on the map'}
+            </button>
+          </div>
+
+          {showMap && (
+            <MapPicker 
+              location={selectedProduct.location}
+              onLocationChange={handleLocationChange}
+            />
+          )}
+
           <div className="location-row">
-            <input type="number" name="location.longitude" placeholder="Longitude" value={selectedProduct.location?.longitude || ""} onChange={handleChange} />
-            <input type="number" name="location.latitude" placeholder="Latitude" value={selectedProduct.location?.latitude || ""} onChange={handleChange} />
-            <input type="text" name="location.street" placeholder="Street" value={selectedProduct.location?.street || ""} onChange={handleChange} />
-            <input type="text" name="location.city" placeholder="City" value={selectedProduct.location?.city || ""} onChange={handleChange} />
-            <input type="text" name="location.postalCode" placeholder="Postal Code" value={selectedProduct.location?.postalCode || ""} onChange={handleChange} />
+            <input 
+              type="number" 
+              step="any"
+              name="location.longitude" 
+              placeholder="Longitude" 
+              value={selectedProduct.location?.longitude || ""} 
+              onChange={handleChange} 
+            />
+            <input 
+              type="number" 
+              step="any"
+              name="location.latitude" 
+              placeholder="Latitude" 
+              value={selectedProduct.location?.latitude || ""} 
+              onChange={handleChange} 
+            />
+            <input 
+              type="text" 
+              name="location.street" 
+              placeholder="Street" 
+              value={selectedProduct.location?.street || ""} 
+              onChange={handleChange} 
+            />
+            <input 
+              type="text" 
+              name="location.city" 
+              placeholder="City" 
+              value={selectedProduct.location?.city || ""} 
+              onChange={handleChange} 
+            />
+            <input 
+              type="text" 
+              name="location.postalCode" 
+              placeholder="Postal Code" 
+              value={selectedProduct.location?.postalCode || ""} 
+              onChange={handleChange} 
+            />
           </div>
         </div>
 
-        {/* Category */}
         <div className="form-section">
           <label>Category</label>
           <div className="category-row">
@@ -195,7 +240,6 @@ const handleFormSubmit = (e) => {
                   }));
                 }
               }}
-              
             >
               <option value="">Select</option>
               <option value="new">Add new category</option>
@@ -206,7 +250,6 @@ const handleFormSubmit = (e) => {
               ))}
             </select>
 
-            {/* Input za novu kategoriju se prikazuje samo ako je izabrano "new" */}
             {selectedProduct.categorySelect === "new" && (
               <input
                 type="text"
@@ -220,8 +263,6 @@ const handleFormSubmit = (e) => {
           </div>
         </div>
 
-
-        {/* Sale Type */}
         <div className="form-section">
           <label htmlFor="saleType">Sale Type</label>
           <select name="saleType" id="saleType" value={selectedProduct.saleType || ""} onChange={handleChange}>

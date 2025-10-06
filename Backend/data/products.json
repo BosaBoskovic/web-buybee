@@ -783,5 +783,34 @@
     ],
     "status": "Obrada",
     "buyerId": 2
+  },
+  {
+    "id": 30,
+    "name": "majicica",
+    "description": "slatkica",
+    "images": [
+      "/uploads/1759759493115-40240167.jpg"
+    ],
+    "category": {
+      "id": 6,
+      "name": "computer"
+    },
+    "price": 100,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "20.892935",
+      "latitude": "43.622177",
+      "street": "Немањина",
+      "city": "Vrnjacka Banja Municipality",
+      "postalCode": "36210"
+    },
+    "offers": [],
+    "status": "InProgress"
   }
 ]
