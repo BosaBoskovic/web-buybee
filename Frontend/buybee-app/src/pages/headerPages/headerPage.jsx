@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { MdOutlinePerson, MdCategory, MdFilterList, MdShoppingCart, MdStorefront, MdAdminPanelSettings, MdRateReview } from "react-icons/md";
 import { IoLogOutOutline } from "react-icons/io5";
 import axios from "axios";
+import { MdWarning } from "react-icons/md";
 
 export default function Header({ user, onLogout }) {
   const navigate = useNavigate();
@@ -283,6 +284,10 @@ export default function Header({ user, onLogout }) {
                       <button onClick={() => { navigate("/admin/reviews"); setMenuOpen(false); }}>
                         <MdRateReview size={18} />
                         Reviews
+                      </button>
+                      <button onClick={() => { navigate("/admin/suspicious"); setMenuOpen(false); }}>
+                        <MdWarning size={18} />
+                        Suspicious Users
                       </button>
                     </>
                   ) : null}

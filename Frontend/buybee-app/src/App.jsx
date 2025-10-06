@@ -10,6 +10,7 @@ import MyPurchasesPage from "./pages/headerPages/myPurchasesPage.jsx";
 import MySalesPage from "./pages/headerPages/mySalesPage.jsx";
 import AdminReportsPage from "./pages/headerPages/adminReportsPage.jsx";
 import AdminReviewsPage from "./pages/headerPages/adminReviewsPage.jsx";
+import SuspiciousUsers from "./pages/headerPages/suspiciousUsersPage.jsx";
 import "./App.css";
 
 function App() {
@@ -43,6 +44,7 @@ function App() {
                     <Route path="/sales/:id" element={<MySalesPage />} />
                     <Route path="/admin/reports" element={<AdminReportsPage />} />
                     <Route path="/admin/reviews" element={<AdminReviewsPage />} />
+                    <Route path="/admin/suspicious" element={<SuspiciousUsers />} />
                 </Routes>
             </div>
         </HashRouter>
