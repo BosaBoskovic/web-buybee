@@ -436,11 +436,11 @@ exports.searchProducts = (req, res) => {
 
     products = products.filter(p => !p.deleted);
 
-    const { q, priceFrom, priceTo, saleType, category, location } = req.query;
+    const { search, priceFrom, priceTo, saleType, category, location } = req.query;
 
     // pretraga po nazivu i opisu
-    if (q) {
-        const lowerQ = q.toLowerCase();
+    if (search) {
+        const lowerQ = search.toLowerCase();
         products = products.filter(p =>
             p.name.toLowerCase().includes(lowerQ) ||
             p.description.toLowerCase().includes(lowerQ)

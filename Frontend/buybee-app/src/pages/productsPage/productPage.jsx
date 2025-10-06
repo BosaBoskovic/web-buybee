@@ -27,17 +27,18 @@ export default function ProductsPage({ user }) {
 
         if (location.pathname.startsWith("/categories/")) {
             const categoryId = location.pathname.split("/")[2];
-            console.log("🔍 Category ID detected:", categoryId);
+            console.log("Category ID detected:", categoryId);
             
             axios
                 .get(`http://localhost:5000/categories/${categoryId}/products`)
                 .then((res) => {
-                    console.log("✅ Products received:", res.data);
+                    console.log("Products received:", res.data);
                     dispatch({ type: productActions.SET, payload: res.data });
                 })
-                .catch((err) => console.error("❌ Error:", err));
+                .catch((err) => console.error("Error:", err));
             return;
         }
+        
         const params = new URLSearchParams(location.search);
         const search = params.get("search");
         const category = params.get("category");
@@ -53,14 +54,21 @@ export default function ProductsPage({ user }) {
             axios
                 .get(`http://localhost:5000/products/search?${queryString}`)
                 .then((res) => {
+                    console.log("🔍 Search results:", res.data);
                     dispatch({ type: productActions.SET, payload: res.data });
                 })
                 .catch((err) => console.error(err));
         } else {
             // Ako nema parametara, prikaži sve proizvode
-            dispatch({ type: productActions.SET, payload: productsList || [] });
+            axios  // ← DODAJ axios ovde!
+                .get("http://localhost:5000/products")
+                .then((res) => {
+                    console.log("📦 All products:", res.data);
+                    dispatch({ type: productActions.SET, payload: res.data });
+                })
+                .catch((err) => console.error("❌ Error loading products:", err));
         }
-    }, [productsList, location.search, location.pathname]);
+    }, [location.search, location.pathname]);
 
     const showForm = () => {
     const userId = user?.id;
