@@ -89,7 +89,7 @@ export default function UserProfilePage() {
 
     <div className="section-wrapper">
         <div className="card user-reviews">
-            <h2>💬 Reviews I received from sellers</h2>
+            <h2>💬 Reviews I received</h2>
 
             {receivedReviews.length === 0 ? (
                 <p>No reviews.</p>

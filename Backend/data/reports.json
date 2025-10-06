@@ -47,7 +47,8 @@
       "username": "bosa",
       "role": "Kupac"
     },
-    "status": "Pending"
+    "status": "Declined",
+    "declineReason": "mrs"
   },
   {
     "id": 4,
