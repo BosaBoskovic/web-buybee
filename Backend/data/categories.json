@@ -2,5 +2,17 @@
   {
     "id": 1,
     "name": "Accessories"
+  },
+  {
+    "id": 2,
+    "name": "Furniture"
+  },
+  {
+    "id": 3,
+    "name": "Car"
+  },
+  {
+    "id": 4,
+    "name": "Clothes"
   }
 ]
