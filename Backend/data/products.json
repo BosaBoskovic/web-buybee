@@ -686,5 +686,56 @@
     },
     "offers": [],
     "status": "InProgress"
+  },
+  {
+    "id": 28,
+    "name": "Zelena Majica",
+    "description": "Zelena, M velicina",
+    "images": [
+      "/uploads/1759753719869-541023821.jpg"
+    ],
+    "category": {
+      "id": 1,
+      "name": "Clothes"
+    },
+    "price": 410,
+    "saleType": "auction",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "7",
+      "latitude": "7",
+      "street": "7",
+      "city": "7",
+      "postalCode": "7"
+    },
+    "offers": [
+      {
+        "id": 4,
+        "price": 410,
+        "userId": 2
+      },
+      {
+        "id": 3,
+        "price": 400,
+        "userId": 2
+      },
+      {
+        "id": 2,
+        "price": 350,
+        "userId": 4
+      },
+      {
+        "id": 1,
+        "price": 200,
+        "userId": 4
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
   }
 ]

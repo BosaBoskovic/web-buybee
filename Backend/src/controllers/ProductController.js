@@ -218,6 +218,7 @@ exports.endAuction = (req, res) => {
         return res.status(400).json({ message: "Ponuda nema validnog kupca." });
     }
 
+    product.price = highestOffer.price;
     product.buyerId = buyerId;
     product.status = "Obrada";
 
