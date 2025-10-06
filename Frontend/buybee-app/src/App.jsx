@@ -10,11 +10,8 @@ import MyPurchasesPage from "./pages/headerPages/myPurchasesPage.jsx";
 import MySalesPage from "./pages/headerPages/mySalesPage.jsx";
 import AdminReportsPage from "./pages/headerPages/adminReportsPage.jsx";
 import AdminReviewsPage from "./pages/headerPages/adminReviewsPage.jsx";
-<<<<<<< HEAD
 import AllUsers from "./pages/headerPages/allUsers.jsx";
-=======
 import SuspiciousUsers from "./pages/headerPages/suspiciousUsersPage.jsx";
->>>>>>> de68e15ccc8f2259a4265a597469adaaa9dd12f3
 import "./App.css";
 
 function App() {

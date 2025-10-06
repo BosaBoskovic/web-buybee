@@ -32,17 +32,23 @@
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    position: relative; 
 }
 
 .user-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
+    flex-direction: column; 
+    gap: 5px;
+    margin: 0;          
+    padding: 0;
 }
 
 .user-header h3 {
     margin: 0;
+    padding: 0;
     color: #333;
 }
 
@@ -53,39 +59,61 @@
     border-radius: 20px;
     font-size: 0.9rem;
     font-weight: bold;
+    position: absolute;
+    top: 10px;   
+    right: 10px;    
 }
-
 .user-info {
-    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;          
+    padding: 0;
 }
 
 .user-info p {
-    margin: 5px 0;
-    color: #555;
+    display: flex;
+    gap: 5px; 
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.user-info .label {
+    width: 60px; 
+    font-weight: bold;
+}
+
+.user-info .value {
+    flex: 1; 
 }
 
 .cancellations-details {
-    margin: 15px 0;
+    margin: 0;
     border-top: 1px solid #eee;
-    padding-top: 15px;
+    padding-top: 10px;
 }
 
 .cancellations-details summary {
     cursor: pointer;
     color: #007bff;
     font-weight: 500;
+    font-size: 0.95rem;
 }
 
 .cancellations-list {
     list-style: none;
     padding: 10px 0 0 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .cancellations-list li {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 5px 0;
     border-bottom: 1px solid #f0f0f0;
 }
 
@@ -100,8 +128,11 @@
 
 .block-section {
     margin-top: 15px;
-    padding-top: 15px;
+    padding-top: 10px;
     border-top: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .block-section textarea {
@@ -116,7 +147,7 @@
 .block-actions {
     display: flex;
     gap: 10px;
-    margin-top: 10px;
+    flex-wrap: wrap;
 }
 
 .btn-cancel, .btn-block, .btn-block-user {

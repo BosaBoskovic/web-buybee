@@ -1,1 +1,73 @@
-[]
+[
+  {
+    "id": 1,
+    "name": "Torba",
+    "description": "Velika i lepa",
+    "images": [
+      "/uploads/1759768741462-587263453.avif"
+    ],
+    "category": {
+      "id": 1,
+      "name": "Accessories"
+    },
+    "price": 1000,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": true,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "20.456897",
+      "latitude": "44.817813",
+      "street": "Kneza Milosa",
+      "city": "Beograd",
+      "postalCode": "11106"
+    },
+    "offers": [],
+    "status": "Sold",
+    "buyerId": 2
+  },
+  {
+    "id": 2,
+    "name": "Sat",
+    "description": "Muski braon plavi sat.",
+    "images": [
+      "/uploads/1759768882966-436649414.jpg"
+    ],
+    "category": {
+      "id": 1,
+      "name": "Accessories"
+    },
+    "price": 30826,
+    "saleType": "auction",
+    "datePosted": "6. 10. 2025.",
+    "deleted": true,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "19.845176",
+      "latitude": "45.255134",
+      "street": "Trg Slobode",
+      "city": "Novi Sad",
+      "postalCode": "21101"
+    },
+    "offers": [
+      {
+        "id": 2,
+        "price": 30826,
+        "userId": 2
+      },
+      {
+        "id": 1,
+        "price": 20000,
+        "userId": 2
+      }
+    ],
+    "status": "Sold",
+    "buyerId": 2
+  }
+]

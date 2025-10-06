@@ -1,42 +1,6 @@
 [
   {
     "id": 1,
-    "name": "Clothes"
-  },
-  {
-    "id": 2,
-    "name": "7"
-  },
-  {
-    "id": 3,
-    "name": "Drinks"
-  },
-  {
-    "id": 4,
-    "name": "Chlotes"
-  },
-  {
-    "id": 5,
-    "name": "Vehicles"
-  },
-  {
-    "id": 6,
-    "name": "computer"
-  },
-  {
-    "id": 7,
-    "name": "Apartment"
-  },
-  {
-    "id": 8,
-    "name": "School"
-  },
-  {
-    "id": 9,
-    "name": "house"
-  },
-  {
-    "id": 10,
-    "name": "Food"
+    "name": "Accessories"
   }
 ]
