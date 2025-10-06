@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "userId": 2,
+    "productId": 33,
+    "date": "2025-10-06T14:22:56.144Z",
+    "timestamp": 1759760576144
+  },
+  {
+    "id": 2,
+    "userId": 2,
+    "productId": 33,
+    "date": "2025-10-06T14:23:07.999Z",
+    "timestamp": 1759760587999
+  },
+  {
+    "id": 3,
+    "userId": 3,
+    "productId": 32,
+    "date": "2025-10-06T14:23:36.448Z",
+    "timestamp": 1759760616448
+  },
+  {
+    "id": 4,
+    "userId": 3,
+    "productId": 32,
+    "date": "2025-10-06T14:23:41.299Z",
+    "timestamp": 1759760621299
+  },
+  {
+    "id": 5,
+    "userId": 3,
+    "productId": 32,
+    "date": "2025-10-06T14:23:44.615Z",
+    "timestamp": 1759760624615
+  },
+  {
+    "id": 6,
+    "userId": 3,
+    "productId": 32,
+    "date": "2025-10-06T14:23:48.086Z",
+    "timestamp": 1759760628086
+  },
+  {
+    "id": 7,
+    "userId": 3,
+    "productId": 32,
+    "date": "2025-10-06T14:23:51.287Z",
+    "timestamp": 1759760631287
+  },
+  {
+    "id": 8,
+    "userId": 3,
+    "productId": 31,
+    "date": "2025-10-06T14:24:36.354Z",
+    "timestamp": 1759760676354
+  },
+  {
+    "id": 9,
+    "userId": 3,
+    "productId": 32,
+    "date": "2025-10-06T14:24:56.916Z",
+    "timestamp": 1759760696916
+  }
+]

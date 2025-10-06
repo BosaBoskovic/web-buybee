@@ -141,32 +141,40 @@ export default function ProductDetails() {
             .catch((err) => alert("Greška: " + err.response?.data?.message));
     };
 
-     const handleCancel = () => {
-        if (product.saleType === "fixedPrice") {
-            // samo resetuj status
-            axios
-                .post(`http://localhost:5000/products/${id}/cancel`, { userId })
-                .then((res) => {
-                    alert(res.data.message);
-                    setProduct(res.data.product);
-                })
-                .catch((err) => alert("Greška: " + err.response?.data?.message));
-        } else if (product.saleType === "auction") {
-            const currentPrice = getCurrentPrice();
-            if (!offerPrice || Number(offerPrice) <= currentPrice) {
-                alert(`Ponuda mora biti veća od trenutne cene (${currentPrice} RSD)!`);
-                return;
-            }
-            axios
-                .post(`http://localhost:5000/products/${id}/cancel`, { userId })
-                .then((res) => {
-                    alert(res.data.message);
-                    setProduct(res.data.product);
-                    setOfferPrice("");
-                })
-                .catch((err) => alert("Greška: " + err.response?.data?.message));
-        }
-    };
+     // Zameni samo handleCancel funkciju u ProductDetails.jsx
+
+const handleCancel = () => {
+    console.log("🟡 handleCancel pozvana na frontendu");
+    console.log("🟡 ProductId:", id);
+    console.log("🟡 UserId:", userId);
+    console.log("🟡 Product status:", product.status);
+    console.log("🟡 Product buyerId:", product.buyerId);
+
+    // Proveri da li je kupovina u statusu "Obrada"
+    if (product.status !== "Obrada") {
+        alert("Kupovina se može otkazati samo u statusu Obrada.");
+        return;
+    }
+
+    // Proveri da li je ulogovani korisnik zaista kupac
+    if (product.buyerId !== userId) {
+        alert("Ne možete otkazati tuđu kupovinu.");
+        return;
+    }
+
+    // Pozovi backend
+    axios
+        .post(`http://localhost:5000/products/${id}/cancel`, { userId })
+        .then((res) => {
+            console.log("✅ Cancel uspešan:", res.data);
+            alert(res.data.message);
+            setProduct(res.data.product);
+        })
+        .catch((err) => {
+            console.error(" Greška pri cancel:", err);
+            alert("Greška: " + (err.response?.data?.message || "nepoznata greška"));
+        });
+};
 
     const handleApprovePurchase = () => {
         axios

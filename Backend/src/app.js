@@ -22,6 +22,8 @@ app.use("/categories", categoryRoutes);
 const reportRoutes = require("./routes/reportRoutes");
 app.use("/reports", reportRoutes);
 
+const suspiciousUserRoutes = require("./routes/suspiciousUserRoutes");
+app.use("/suspicious-users", suspiciousUserRoutes);
 
 app.use('/uploads', express.static('uploads'));
 
