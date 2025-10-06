@@ -6,7 +6,7 @@ const productsFilePath = path.join(__dirname, "../../data/products.json");
 const usersFilePath = path.join(__dirname, "../../data/users.json");
 const categoriesFilePath = path.join(__dirname, "../../data/categories.json");
 const { sendEmail } = require("../utils/emailHelper");
-
+const { recordCancellation } = require("./suspiciousUserController.js");
 
 exports.addProduct = (req, res) => {
     const { name, description, category, price, saleType, images, location } =
@@ -442,27 +442,55 @@ exports.rejectPurchase = (req, res) => {
     res.status(200).json({ message: "Kupovina odbijena.", product });
 };
 
+// Samo cancelPurchase funkcija sa debug logovima
+
 exports.cancelPurchase = (req, res) => {
+    console.log("🟢 cancelPurchase funkcija pozvana");
+    
     const products = readJSON(productsFilePath);
     const productId = parseInt(req.params.id);
     const { userId } = req.body;
 
+    console.log(`🟢 ProductId: ${productId}, UserId: ${userId}`);
+
     const product = products.find((p) => p.id === productId);
-    if (!product)
+    
+    if (!product) {
+        console.log("❌ Proizvod nije pronađen");
         return res.status(404).json({ message: "Proizvod nije pronađen." });
-    if (product.status !== "Obrada")
+    }
+    
+    if (product.status !== "Obrada") {
+        console.log(`❌ Status nije Obrada, već: ${product.status}`);
         return res.status(400).json({
             message: "Kupovina se može otkazati samo u statusu Obrada.",
         });
-    if (product.buyerId !== parseInt(userId))
+    }
+    
+    if (product.buyerId !== parseInt(userId)) {
+        console.log(`❌ BuyerId (${product.buyerId}) ne odgovara userId (${userId})`);
         return res
             .status(403)
             .json({ message: "Ne možete otkazati tuđu kupovinu." });
+    }
 
     product.status = "InProgress";
     product.buyerId = null;
 
     writeJSON(productsFilePath, products);
+    console.log("✅ Proizvod sačuvan, pozivam recordCancellation...");
+
+    // Proveri da li funkcija postoji
+    console.log("🟢 recordCancellation tip:", typeof recordCancellation);
+    
+    try {
+        // Zabelezi otkazivanje
+        recordCancellation(parseInt(userId), productId);
+        console.log("✅ recordCancellation pozvan uspešno");
+    } catch (error) {
+        console.error("❌ GREŠKA pri pozivu recordCancellation:", error);
+    }
+
     res.status(200).json({ message: "Kupovina otkazana.", product });
 };
 

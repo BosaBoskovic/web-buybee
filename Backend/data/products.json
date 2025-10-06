@@ -783,5 +783,160 @@
     ],
     "status": "Obrada",
     "buyerId": 2
+  },
+  {
+    "id": 30,
+    "name": "plazma",
+    "description": "lepa",
+    "images": [
+      "/uploads/1759758091396-921239942.jpg"
+    ],
+    "category": {
+      "id": 7,
+      "name": "Apartment"
+    },
+    "price": 100,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 7,
+      "username": "isa"
+    },
+    "location": {
+      "longitude": "8",
+      "latitude": "8",
+      "street": "8",
+      "city": "8",
+      "postalCode": "8"
+    },
+    "offers": [],
+    "status": "InProgress",
+    "buyerId": 2,
+    "rejectionReason": "uaaa"
+  },
+  {
+    "id": 31,
+    "name": "isabisa",
+    "description": "js",
+    "images": [
+      "/uploads/1759758113324-609794221.webp"
+    ],
+    "category": {
+      "id": 10,
+      "name": "Food"
+    },
+    "price": 1919,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 7,
+      "username": "isa"
+    },
+    "location": {
+      "longitude": "8",
+      "latitude": "8",
+      "street": "8",
+      "city": "8",
+      "postalCode": "8"
+    },
+    "offers": [],
+    "status": "InProgress",
+    "buyerId": null,
+    "rejectionReason": "uaaa bosi nista"
+  },
+  {
+    "id": 32,
+    "name": "vosa keoa",
+    "description": "hlada",
+    "images": [
+      "/uploads/1759758148556-155716099.jpg"
+    ],
+    "category": {
+      "id": 10,
+      "name": "Food"
+    },
+    "price": 10101,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 7,
+      "username": "isa"
+    },
+    "location": {
+      "longitude": "10",
+      "latitude": "01",
+      "street": "1121",
+      "city": "",
+      "postalCode": "7"
+    },
+    "offers": [],
+    "status": "InProgress",
+    "buyerId": null,
+    "rejectionReason": "ne"
+  },
+  {
+    "id": 33,
+    "name": "laprop",
+    "description": "veliki",
+    "images": [
+      "/uploads/1759758181066-607907430.jpg"
+    ],
+    "category": {
+      "id": 5,
+      "name": "Vehicles"
+    },
+    "price": 8181,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 7,
+      "username": "isa"
+    },
+    "location": {
+      "longitude": "9",
+      "latitude": "9",
+      "street": "9",
+      "city": "9",
+      "postalCode": "9"
+    },
+    "offers": [],
+    "status": "Obrada",
+    "buyerId": 2,
+    "rejectionReason": "ne"
+  },
+  {
+    "id": 34,
+    "name": "punjac",
+    "description": "dug",
+    "images": [
+      "/uploads/1759758213705-527429131.jpg"
+    ],
+    "category": {
+      "id": 9,
+      "name": "house"
+    },
+    "price": 192,
+    "saleType": "fixedPrice",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 7,
+      "username": "isa"
+    },
+    "location": {
+      "longitude": "10",
+      "latitude": "101",
+      "street": "0101",
+      "city": "0101",
+      "postalCode": ""
+    },
+    "offers": [],
+    "status": "Declined",
+    "buyerId": 2,
+    "rejectionReason": "ne"
   }
 ]
