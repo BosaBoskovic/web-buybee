@@ -8,6 +8,8 @@ import UpdateProfilePage from "./pages/userPage/updateProfilePage.jsx";
 import Header from "./pages/headerPages/headerPage.jsx";
 import MyPurchasesPage from "./pages/headerPages/myPurchasesPage.jsx";
 import MySalesPage from "./pages/headerPages/mySalesPage.jsx";
+import AdminReportsPage from "./pages/headerPages/adminReportsPage.jsx";
+import AdminReviewsPage from "./pages/headerPages/adminReviewsPage.jsx";
 import "./App.css";
 
 function App() {
@@ -38,7 +40,9 @@ function App() {
                     <Route path="/users/profile/:id" element={<UserProfilePage />} />
                     <Route path="/users/update/:id" element={<UpdateProfilePage />} />
                     <Route path="/purchases/:id" element={<MyPurchasesPage />} />
-                    <Route path="/products/sales/:id" element={<MySalesPage />} />
+                    <Route path="/sales/:id" element={<MySalesPage />} />
+                    <Route path="/admin/reports" element={<AdminReportsPage />} />
+                    <Route path="/admin/reviews" element={<AdminReviewsPage />} />
                 </Routes>
             </div>
         </HashRouter>

@@ -19,6 +19,9 @@ app.use("/users", userRoutes);
 const categoryRoutes = require("./routes/categoryRoutes");
 app.use("/categories", categoryRoutes);
 
+const reportRoutes = require("./routes/reportRoutes");
+app.use("/reports", reportRoutes);
+
 
 app.use('/uploads', express.static('uploads'));
 
@@ -38,8 +41,6 @@ app.post('/api/upload', upload.array('images'), (req, res) => {
   const urls = req.files.map(file => `/uploads/${file.filename}`);
   res.json({ urls });
 });
-
-
 
 
 // Pokretanje servera

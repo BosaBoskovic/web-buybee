@@ -11,7 +11,7 @@
     "price": 333,
     "saleType": "fixedPrice",
     "datePosted": "30. 9. 2025.",
-    "deleted": false,
+    "deleted": true,
     "seller": {
       "id": 5,
       "username": "marija"
@@ -277,7 +277,8 @@
     },
     "offers": [],
     "status": "Sold",
-    "buyerId": 2
+    "buyerId": 2,
+    "ratedBySeller": true
   },
   {
     "id": 13,
@@ -305,7 +306,8 @@
     },
     "offers": [],
     "status": "Sold",
-    "buyerId": 4
+    "buyerId": 4,
+    "ratedBySeller": true
   },
   {
     "id": 14,
@@ -386,33 +388,6 @@
     "price": 8,
     "saleType": "fixedPrice",
     "datePosted": "2. 10. 2025.",
-    "deleted": false,
-    "seller": {
-      "id": 1,
-      "username": "nadja"
-    },
-    "location": {
-      "longitude": "8",
-      "latitude": "8",
-      "street": "8",
-      "city": "8",
-      "postalCode": "8"
-    },
-    "offers": [],
-    "status": "InProgress"
-  },
-  {
-    "id": 17,
-    "name": "Sveska na kockice",
-    "description": "ZA matematiku",
-    "images": [],
-    "category": {
-      "id": 9,
-      "name": "8"
-    },
-    "price": 9,
-    "saleType": "fixedPrice",
-    "datePosted": "3. 10. 2025.",
     "deleted": false,
     "seller": {
       "id": 1,
@@ -555,7 +530,8 @@
     },
     "offers": [],
     "status": "Sold",
-    "buyerId": 2
+    "buyerId": 2,
+    "ratedBySeller": true
   },
   {
     "id": 23,
@@ -667,7 +643,7 @@
     "price": 123,
     "saleType": "fixedPrice",
     "datePosted": "5. 10. 2025.",
-    "deleted": false,
+    "deleted": true,
     "seller": {
       "id": 5,
       "username": "marija"
@@ -696,7 +672,7 @@
     "price": 30000,
     "saleType": "fixedPrice",
     "datePosted": "5. 10. 2025.",
-    "deleted": false,
+    "deleted": true,
     "seller": {
       "id": 5,
       "username": "marija"

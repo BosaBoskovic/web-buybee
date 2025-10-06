@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { MdOutlinePerson, MdCategory, MdFilterList } from "react-icons/md";
+import { MdOutlinePerson, MdCategory, MdFilterList, MdShoppingCart, MdStorefront, MdAdminPanelSettings, MdRateReview } from "react-icons/md";
 import { IoLogOutOutline } from "react-icons/io5";
 import axios from "axios";
 
@@ -34,9 +34,20 @@ export default function Header({ user, onLogout }) {
     setMenuOpen(false);
   };
 
+  const handleMyPurchases = () => {
+    if (user) navigate(`/purchases/${user.id}`);
+    setMenuOpen(false);
+  };
+
+  const handleMySales = () => {
+    if (user) navigate(`/sales/${user.id}`);
+    setMenuOpen(false);
+  };
+
   const handleLogout = () => {
     if (onLogout) onLogout();
     setMenuOpen(false);
+    navigate("/products");
   };
 
   const handleSearch = (e) => {
@@ -251,6 +262,31 @@ export default function Header({ user, onLogout }) {
                     <MdOutlinePerson size={18} />
                     View Profile
                   </button>
+                  
+                  {/* Prikaži My Purchases za kupce ili My Sales za prodavce */}
+                  {user.role === "Kupac" ? (
+                    <button onClick={handleMyPurchases}>
+                      <MdShoppingCart size={18} />
+                      My Purchases
+                    </button>
+                  ) : user.role === "Prodavac" ? (
+                    <button onClick={handleMySales}>
+                      <MdStorefront size={18} />
+                      My Sales
+                    </button>
+                  ) : user.role === "Admin" ? (
+                    <>
+                      <button onClick={() => { navigate("/admin/reports"); setMenuOpen(false); }}>
+                        <MdAdminPanelSettings size={18} />
+                        Reports
+                      </button>
+                      <button onClick={() => { navigate("/admin/reviews"); setMenuOpen(false); }}>
+                        <MdRateReview size={18} />
+                        Reviews
+                      </button>
+                    </>
+                  ) : null}
+
                   <button onClick={handleLogout}>
                     <IoLogOutOutline size={18} />
                     Logout

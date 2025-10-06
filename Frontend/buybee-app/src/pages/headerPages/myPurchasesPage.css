@@ -152,4 +152,32 @@
   .star:hover ~ .star {
     color: #FCB279; /* hover efekat */
   }
-  
+
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.report-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.report-btn:hover {
+  background: #c82333;
+}
+
+.reported-label {
+  color: #b57d00;
+  font-weight: 600;
+  margin-top: 8px;
+}

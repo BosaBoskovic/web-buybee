@@ -18,3 +18,10 @@ exports.requireLogin = (req, res, next) => {
     req.user = user; // dodajemo user u request
     next();
 };
+
+exports.requireAdmin = (req, res, next) => {
+    if (req.user.role !== "Admin") {
+        return res.status(403).json({ message: "Pristup samo za administratore." });
+    }
+    next();
+};

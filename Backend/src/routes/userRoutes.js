@@ -6,11 +6,19 @@ const {
     login,
     updateProfile,
     getUserProfile,
+    getMyReviews,
+    rateBuyer
 } = require("../controllers/userController");
 
-const { requireLogin } = require("../middlewares/authMiddleware");
-const { rateSeller, getSellerReviews, getReviewsOverview } = require("../controllers/reviewController");
-const {getMyReviews, rateBuyer} = require("../controllers/userController");
+const { requireLogin, requireAdmin } = require("../middlewares/authMiddleware");
+const { 
+    rateSeller, 
+    getSellerReviews,
+    getAllReviews,
+    updateReview,
+    deleteReview,
+    getReviewsOverview
+} = require("../controllers/reviewController");
 
 // registracija
 router.post("/register", register);
@@ -28,18 +36,26 @@ router.get("/:id/reviews-overview", getReviewsOverview);
 router.get("/:id", requireLogin, getUserProfile);
 
 // Oceni prodavca
-router.post("/:sellerId/rate", rateSeller);
+router.post("/:sellerId/rate", requireLogin, rateSeller);
 
 // Dohvati sve ocene prodavca (prosečna ocena)
 router.get("/:sellerId/reviews", getSellerReviews);
 
 // Pregled recenzija koje je kupac dao
-router.get("/:userId/reviews", getMyReviews);
+router.get("/:userId/my-reviews", requireLogin, getMyReviews);
 
 // Oceni kupca
-router.post('/:buyerId/rate-buyer', rateBuyer);
+router.post('/:buyerId/rate-buyer', requireLogin, rateBuyer);
 
+// === ADMIN RUTE ZA RECENZIJE ===
+// Dohvati SVE recenzije (za admina)
+router.get("/admin/all-reviews", requireLogin, requireAdmin, getAllReviews);
 
+// Izmeni recenziju (za admina)
+router.put("/admin/:userId/reviews/:reviewId", requireLogin, requireAdmin, updateReview);
 
+// LOGIČKO brisanje recenzije (za admina)
+router.delete("/admin/:userId/reviews/:reviewId", requireLogin, requireAdmin, deleteReview);
 
 module.exports = router;
+

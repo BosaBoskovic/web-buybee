@@ -14,6 +14,11 @@ export default function MyPurchasesPage() {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
 
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("");
+  const [reportingSeller, setReportingSeller] = useState(null);
+  const [reportingSellerProduct, setReportingSellerProduct] = useState(null);
+
   useEffect(() => {
     if (!loggedUser) {
       setError("Morate biti ulogovani da biste videli kupovine.");
@@ -42,6 +47,8 @@ export default function MyPurchasesPage() {
         comment,
         customerId: loggedUser.id,
         productId: selectedProduct.id
+      }, {
+        headers: { "user-id": loggedUser.id }
       })
       .then((res) => {
         alert("Ocena uspešno poslata! 🐝");
@@ -75,7 +82,40 @@ export default function MyPurchasesPage() {
       })
       .catch((err) => console.error("Greška pri ocenjivanju:", err));
   };
-  
+
+  const handleSubmitReport = () => {
+    if (!reportReason.trim()) {
+      alert("Molimo unesite razlog prijave.");
+      return;
+    }
+
+    axios
+      .post(
+        "http://localhost:5000/reports",
+        {
+          reportedUserId: reportingSeller.id,
+          productId: reportingSellerProduct.id,
+          reason: reportReason
+        },
+        {
+          headers: { "user-id": loggedUser.id }
+        }
+      )
+      .then((res) => {
+        alert("Prijava uspešno podneta!");
+        setPurchases((prev) =>
+          prev.map((p) =>
+            p.seller.id === reportingSeller.id ? { ...p, reported: true } : p
+          )
+        );
+        setReportModalOpen(false);
+        setReportReason("");
+        setReportingSeller(null);
+      })
+      .catch((err) => {
+        alert(err.response?.data?.message || "Greška pri podnošenju prijave.");
+      });
+  };
 
   if (loading) return <p>Učitavanje...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
@@ -85,82 +125,138 @@ export default function MyPurchasesPage() {
       <h1>My Honey Deals</h1>
 
       {purchases.length === 0 ? (
-  <p>Nema kupljenih proizvoda.</p>
-) : (
-  purchases.map((p) => {
-    const existingRating = p.seller.reviews?.find(
-      (r) => r.user.id === loggedUser.id && r.productId === p.id
-    );
+        <p>Nema kupljenih proizvoda.</p>
+      ) : (
+        purchases.map((p) => {
+          const existingRating = p.seller?.reviews?.find(
+            (r) => r.user?.id === loggedUser.id && r.productId === p.id
+          );
 
-    return (
-      <div key={p.id} className="section-wrapper">
-        <div className="card purchase-card">
-          <div className="purchase-details">
-            <h2>{p.name}</h2>
-            <p><strong>Price:</strong> {p.price} RSD</p>
-            <p><strong>Status:</strong> {p.status}</p>
-            <p><strong>Seller:</strong> {p.seller.username}</p>
-          </div>
+          return (
+            <div key={p.id} className="section-wrapper">
+              <div className="card purchase-card">
+                <div className="purchase-details">
+                  <h2>{p.name}</h2>
+                  <p><strong>Price:</strong> {p.price} RSD</p>
+                  <p><strong>Status:</strong> {p.status}</p>
+                  <p><strong>Seller:</strong> {p.seller.username}</p>
+                </div>
 
-          {/* Ako je prodat i nije ocenjen → prikaži dugme */}
-          {p.status === "Sold" && !existingRating ? (
-            <button
-              className="rate-btn"
-              onClick={() => setSelectedProduct(p)}
-            >
-              Rate seller
-            </button>
-          ) : p.status === "Sold" && existingRating ? (
-            // Ako je već ocenjen → prikaži ocenu
-            <div className="rated-info">
-              <span className="star-display">⭐</span>
-              <strong>Rated:</strong> {existingRating.grade}/5
+                <div className="action-buttons">
+                  {/* Ako je prodat i nije ocenjen → prikaži dugme */}
+                  {p.status === "Sold" && !existingRating ? (
+                    <button
+                      className="rate-btn"
+                      onClick={() => {
+                        console.log("Kliknut Rate button za proizvod:", p);
+                        console.log("Existing rating:", existingRating);
+                        setSelectedProduct(p);
+                      }}
+                    >
+                      Rate seller
+                    </button>
+                  ) : p.status === "Sold" && existingRating ? (
+                    // Ako je već ocenjen → prikaži ocenu
+                    <div className="rated-info">
+                      <span className="star-display">⭐</span>
+                      <strong>Rated:</strong> {existingRating.grade}/5
+                    </div>
+                  ) : null}
+
+                  {p.status === "Sold" && !p.reported && (
+                    <button
+                      className="report-btn"
+                      onClick={() => {
+                        setReportingSeller(p.seller);
+                        setReportingSellerProduct(p);
+                        setReportModalOpen(true);
+                      }}
+                    >
+                      Report Seller
+                    </button>
+                  )}
+                  {p.status === "Sold" && p.reported && (
+                    <p className="reported-label">⚠️ Reported</p>
+                  )}
+                </div>
+              </div>
             </div>
-          ) : null}
-        </div>
-      </div>
-    );
-  })
-)}
-
+          );
+        })
+      )}
 
       {/* Modal za ocenjivanje */}
       {selectedProduct && (
-      <div className="modal">
-        <div className="modal-content">
-          <h2>Oceni prodavca: {selectedProduct.seller.username}</h2>
+        <div className="modal">
+          <div className="modal-content">
+            <h2>Oceni prodavca: {selectedProduct.seller.username}</h2>
 
             <div className="rating-row">
-            <label>Ocena:</label>
-            <div className="stars">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <span
-                  key={star}
-                  className={`star ${star <= rating ? "filled" : ""}`}
-                  onClick={() => setRating(star)}
-                >
-                  ★
-                </span>
-              ))}
+              <label>Ocena:</label>
+              <div className="stars">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <span
+                    key={star}
+                    className={`star ${star <= rating ? "filled" : ""}`}
+                    onClick={() => setRating(star)}
+                  >
+                    ★
+                  </span>
+                ))}
+              </div>
             </div>
 
-          </div>
+            <textarea
+              placeholder="Dodaj komentar..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              className="rating-comment"
+            />
 
-          <textarea
-            placeholder="Dodaj komentar..."
-            value={comment}
-            onChange={(e) => setComment(e.target.value)}
-            className="rating-comment"
-          />
-
-          <div className="rating-buttons">
-            <button onClick={handleSubmitRating} className="submit-rating">Pošalji ocenu</button>
-            <button onClick={() => setSelectedProduct(null)} className="cancel-rating">Otkaži</button>
+            <div className="rating-buttons">
+              <button onClick={handleSubmitRating} className="submit-rating">
+                Pošalji ocenu
+              </button>
+              <button onClick={() => setSelectedProduct(null)} className="cancel-rating">
+                Otkaži
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    )}
+      )}
 
+      {/* Modal za prijavu */}
+      {reportModalOpen && reportingSeller && (
+        <div className="modal">
+          <div className="modal-content">
+            <h2>Prijavi prodavca: {reportingSeller.username}</h2>
+
+            <textarea
+              placeholder="Unesite razlog prijave..."
+              value={reportReason}
+              onChange={(e) => setReportReason(e.target.value)}
+              className="rating-comment"
+              rows="6"
+            />
+
+            <div className="rating-buttons">
+              <button onClick={handleSubmitReport} className="submit-rating">
+                Podnesi prijavu
+              </button>
+              <button 
+                onClick={() => {
+                  setReportModalOpen(false);
+                  setReportReason("");
+                  setReportingSeller(null);
+                }} 
+                className="cancel-rating"
+              >
+                Otkaži
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

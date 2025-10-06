@@ -10,6 +10,11 @@ export default function MySalesPage() {
   const [hoveredStar, setHoveredStar] = useState(0);
   const [comment, setComment] = useState("");
 
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("");
+  const [reportingBuyer, setReportingBuyer] = useState(null);
+  const [reportingBuyerProduct, setReportingBuyerProduct] = useState(null);
+
   useEffect(() => {
     if (!loggedUser) return;
     axios
@@ -29,17 +34,19 @@ export default function MySalesPage() {
           comment,
           sellerId: loggedUser.id,
           productId: selectedProduct.id,
+        },
+        {
+          headers: { "user-id": loggedUser.id }
         }
       );
 
-      alert("🐝 Buyer successfully rated!");
+      alert("Buyer successfully rated!");
 
       setSales((prev) =>
         prev.map((p) =>
-            p.id === selectedProduct.id
-      ? { ...p, ratedBySeller: true, sellerRating: rating }
-      : p
-    
+          p.id === selectedProduct.id
+            ? { ...p, ratedBySeller: true, sellerRating: rating }
+            : p
         )
       );
 
@@ -48,6 +55,44 @@ export default function MySalesPage() {
       setComment("");
     } catch (err) {
       console.error("Greška pri ocenjivanju kupca:", err);
+      alert(err.response?.data?.message || "Greška pri ocenjivanju kupca");
+    }
+  };
+
+  const handleSubmitReport = async () => {
+    if (!reportReason.trim()) {
+      alert("Unesite razlog prijave.");
+      return;
+    }
+
+    try {
+      await axios.post(
+        "http://localhost:5000/reports",
+        {
+          reportedUserId: reportingBuyer.id,
+          reason: reportReason,
+          productId: reportingBuyerProduct.id,
+        },
+        {
+          headers: { "user-id": loggedUser.id },
+        }
+      );
+
+      alert("Report successfully submitted!");
+      
+      setSales(prev =>
+        prev.map(p =>
+          p.id === reportingBuyerProduct.id ? { ...p, reported: true } : p
+        )
+      );
+      
+      setReportModalOpen(false);
+      setReportReason("");
+      setReportingBuyer(null);
+      setReportingBuyerProduct(null);
+    } catch (err) {
+      console.error("Greška pri slanju prijave:", err);
+      alert(err.response?.data?.message || "Greška pri slanju prijave");
     }
   };
 
@@ -71,21 +116,39 @@ export default function MySalesPage() {
                 </p>
               </div>
 
-              {p.status === "Sold" && !p.buyer?.reviews?.some(r => r.productId === p.id) ? (
-                <button
-                    className="rate-btn"
-                    onClick={() => setSelectedProduct(p)}
-                >
-                    Rate buyer
-                </button>
-                ) : p.status === "Sold" && p.buyer?.reviews?.some(r => r.productId === p.id) ? (
-                <div className="rated-info">
-                    <span className="star-display">
-                    ⭐Rated: {p.buyer.reviews.find(r => r.productId === p.id).grade} / 5
-                    </span>
-                </div>
-                ) : null}
+              {p.status === "Sold" && (
+                <div className="actions">
+                  {!p.buyer?.reviews?.some(r => r.productId === p.id) ? (
+                    <button
+                      className="rate-btn"
+                      onClick={() => setSelectedProduct(p)}
+                    >
+                      Rate buyer
+                    </button>
+                  ) : (
+                    <div className="rated-info">
+                      <span className="star-display">
+                        ⭐Rated: {p.buyer.reviews.find(r => r.productId === p.id).grade} / 5
+                      </span>
+                    </div>
+                  )}
 
+                  {p.reported ? (
+                    <span className="reported-flag">⚠️ Reported</span>
+                  ) : (
+                    <button
+                      className="report-btn"
+                      onClick={() => {
+                        setReportingBuyer(p.buyer);
+                        setReportingBuyerProduct(p);
+                        setReportModalOpen(true);
+                      }}
+                    >
+                      Report buyer
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         ))
@@ -129,6 +192,33 @@ export default function MySalesPage() {
               <button
                 onClick={() => setSelectedProduct(null)}
                 className="cancel-rating"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {reportModalOpen && reportingBuyer && (
+        <div className="modal">
+          <div className="modal-content">
+            <h2>Report buyer: {reportingBuyer.username}</h2>
+
+            <textarea
+              placeholder="Enter reason for report..."
+              value={reportReason}
+              onChange={(e) => setReportReason(e.target.value)}
+              className="report-textarea"
+            />
+
+            <div className="modal-buttons">
+              <button onClick={handleSubmitReport} className="submit-report">
+                Submit report
+              </button>
+              <button
+                onClick={() => setReportModalOpen(false)}
+                className="cancel-report"
               >
                 Cancel
               </button>
