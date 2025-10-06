@@ -116,3 +116,35 @@
 .submit-dugme:hover {
     transform: scale(1.05);
 }
+.location-section {
+    grid-column: 1 / -1;
+  }
+  
+  .location-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  
+  .toggle-map-btn {
+    padding: 0.5rem 1rem;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+  }
+  
+  .toggle-map-btn:hover {
+    background-color: #218838;
+  }
+  
+  .location-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }

@@ -1,6 +1,7 @@
 const path = require("path");
 const { readJSON, writeJSON } = require("../utils/fileHelper");
 const { getNextId } = require("../utils/idHelper");
+const { sendEmail } = require("../utils/emailHelper");
 
 const usersFilePath = path.join(__dirname, "../../data/users.json");
 const productsFilePath = path.join(__dirname, "../../data/products.json");
@@ -280,3 +281,52 @@ exports.rateBuyer = (req, res) => {
     res.status(201).json({ message: "Kupac ocenjen.", rating: newRating, averageGrade: buyer.averageGrade });
   };
   
+  // Blokiraj/odblokiraj korisnika (admin)
+  exports.toggleBlockUser = (req, res) => {
+    console.log("TOGGLE BLOCK USER BODY:", req.body); // dodaj ovu liniju
+    const userId = parseInt(req.params.id);
+    const { block } = req.body;
+
+    let users = readJSON(usersFilePath);
+    const user = users.find(u => u.id === userId);
+
+    if (!user) {
+        console.log("User not found");
+        return res.status(404).json({ message: "Korisnik nije pronađen." });
+    }
+
+    if (user.role === "Admin") {
+        console.log("Cannot block admin");
+        return res.status(403).json({ message: "Ne možete blokirati administratora." });
+    }
+
+    console.log("Blocking user:", user.username, "block:", block);
+
+    user.blocked = block;
+    users = users.map(u => u.id === userId ? user : u);
+    writeJSON(usersFilePath, users);
+
+    // Pošalji mejl (bez čekanja)
+    if (user.email) {
+        const subject = block ? "Vaš nalog je blokiran - BuyBee" : "Vaš nalog je odblokiran - BuyBee";
+        const text = block 
+            ? `Poštovani ${user.name},\n\nVaš nalog je blokiran.\n\nBuyBee Tim`
+            : `Poštovani ${user.name},\n\nVaš nalog je odblokiran.\n\nBuyBee Tim`;
+
+        sendEmail({ to: user.email, subject, text })
+            .catch(err => console.error("Greška pri slanju mejla:", err));
+    }
+
+    console.log("Sending 200 OK response");
+    res.status(200).json({ message: block ? "Korisnik blokiran." : "Korisnik odblokiran.", user });
+};
+
+
+
+// Pregled svih korisnika (admin)
+exports.getAllUsers = (req, res) => {
+    const users = readJSON(usersFilePath);
+    // Ne šalji lozinke
+    const sanitizedUsers = users.map(({ password, ...user }) => user);
+    res.status(200).json(sanitizedUsers);
+};

@@ -7,7 +7,9 @@ const {
     updateProfile,
     getUserProfile,
     getMyReviews,
-    rateBuyer
+    rateBuyer,
+    getAllUsers,
+    toggleBlockUser
 } = require("../controllers/userController");
 
 const { requireLogin, requireAdmin } = require("../middlewares/authMiddleware");
@@ -25,6 +27,9 @@ router.post("/register", register);
 
 // prijava
 router.post("/login", login);
+
+// Pregled svih korisnika (admin)
+router.get("/all", requireLogin, requireAdmin, getAllUsers);
 
 // ažuriranje profila samo ako je ulogovan
 router.put("/:id", requireLogin, updateProfile);
@@ -56,6 +61,9 @@ router.put("/admin/:userId/reviews/:reviewId", requireLogin, requireAdmin, updat
 
 // LOGIČKO brisanje recenzije (za admina)
 router.delete("/admin/:userId/reviews/:reviewId", requireLogin, requireAdmin, deleteReview);
+
+// Blokiraj/odblokiraj korisnika (admin)
+router.patch("/:id/block", requireLogin, requireAdmin, toggleBlockUser);
 
 module.exports = router;
 

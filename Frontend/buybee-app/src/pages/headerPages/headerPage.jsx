@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { MdOutlinePerson, MdCategory, MdFilterList, MdShoppingCart, MdStorefront, MdAdminPanelSettings, MdRateReview } from "react-icons/md";
+import { MdOutlinePerson, MdCategory, MdFilterList, MdShoppingCart, MdStorefront, MdAdminPanelSettings, MdRateReview, MdPeople } from "react-icons/md";
 import { IoLogOutOutline } from "react-icons/io5";
 import axios from "axios";
 import { MdWarning } from "react-icons/md";
@@ -277,6 +277,10 @@ export default function Header({ user, onLogout }) {
                     </button>
                   ) : user.role === "Admin" ? (
                     <>
+                      <button onClick={() => { navigate("/admin/users"); setMenuOpen(false); }}>
+                        <MdPeople size={18} />
+                        All Users
+                      </button>
                       <button onClick={() => { navigate("/admin/reports"); setMenuOpen(false); }}>
                         <MdAdminPanelSettings size={18} />
                         Reports
