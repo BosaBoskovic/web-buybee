@@ -213,11 +213,11 @@ exports.endAuction = (req, res) => {
     const highestOffer = product.offers.sort((a, b) => b.price - a.price)[0];
     const buyerId = highestOffer.userId;
 
-
     if (!buyerId) {
         return res.status(400).json({ message: "Ponuda nema validnog kupca." });
     }
 
+    product.price = highestOffer.price;
     product.buyerId = buyerId;
     product.status = "Obrada";
 
@@ -232,6 +232,41 @@ exports.endAuction = (req, res) => {
 
     writeJSON(productsFilePath, products);
     writeJSON(usersFilePath, users);
+
+    // Pošalji mejl pobedniku aukcije
+    if (buyer?.email) {
+        sendEmail({
+            to: buyer.email,
+            subject: `Pobedili ste na aukciji: ${product.name}`,
+            text: `Čestitamo ${buyer.name}!\n\nPobedili ste na aukciji za proizvod "${product.name}".\n\nVaša ponuda: ${highestOffer.price} RSD\n\nProdavac ${product.seller.username} će uskoro potvrditi prodaju.\n\nHvala što koristite BuyBee!`,
+        }).catch(err => console.error("Greška pri slanju mejla pobedniku:", err));
+    }
+
+    // Pošalji mejl prodavcu
+    if (seller?.email) {
+        sendEmail({
+            to: seller.email,
+            subject: `Aukcija završena: ${product.name}`,
+            text: `Poštovani ${seller.name},\n\nAukcija za proizvod "${product.name}" je završena.\n\nPobednik: ${buyer.username}\nKonačna cena: ${highestOffer.price} RSD\n\nMolimo vas da potvrdite prodaju u sistemu.\n\nBuyBee Tim`,
+        }).catch(err => console.error("Greška pri slanju mejla prodavcu:", err));
+    }
+
+    // Pošalji mejl svim ostalim učesnicima koji nisu pobedili
+    const loserIds = product.offers
+        .map(o => o.userId)
+        .filter((id, index, self) => self.indexOf(id) === index) // ukloni duplikate
+        .filter(id => id !== buyerId); // isključi pobednika
+
+    loserIds.forEach(userId => {
+        const loser = users.find(u => u.id === userId);
+        if (loser?.email) {
+            sendEmail({
+                to: loser.email,
+                subject: `Aukcija završena: ${product.name}`,
+                text: `Poštovani ${loser.name},\n\nAukcija za proizvod "${product.name}" je završena.\n\nNažalost, niste pobedili na ovoj aukciji.\nKonačna cena: ${highestOffer.price} RSD\n\nHvala na učešću i nadamo se da ćete pronaći drugi proizvod koji vam se dopada!\n\nBuyBee Tim`,
+            }).catch(err => console.error(`Greška pri slanju mejla korisniku ${userId}:`, err));
+        }
+    });
 
     res.status(200).json({ message: "Aukcija završena.", product });
 };
@@ -436,11 +471,11 @@ exports.searchProducts = (req, res) => {
 
     products = products.filter(p => !p.deleted);
 
-    const { q, priceFrom, priceTo, saleType, category, location } = req.query;
+    const { search, priceFrom, priceTo, saleType, category, location } = req.query;
 
     // pretraga po nazivu i opisu
-    if (q) {
-        const lowerQ = q.toLowerCase();
+    if (search) {
+        const lowerQ = search.toLowerCase();
         products = products.filter(p =>
             p.name.toLowerCase().includes(lowerQ) ||
             p.description.toLowerCase().includes(lowerQ)
