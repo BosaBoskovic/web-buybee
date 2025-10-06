@@ -26,7 +26,9 @@
         "user": {
           "id": 2,
           "username": "bosa"
-        }
+        },
+        "deleted": true,
+        "deletedAt": "2025-10-06T12:43:22.320Z"
       },
       {
         "id": 2,
@@ -139,7 +141,7 @@
         }
       }
     ],
-    "averageGrade": 4,
+    "averageGrade": 3.9,
     "description": "Nadja je naj",
     "profilePicture": "/uploads/1759594126125-343815131.png"
   },
@@ -175,7 +177,8 @@
       24,
       25,
       3,
-      28
+      28,
+      29
     ],
     "reviews": [
       {
@@ -312,7 +315,7 @@
     "name": "Marko",
     "surname": "Markovic",
     "username": "maki",
-    "email": "markec@gmail.com",
+    "email": "funduk.nadjaa@gmail.com",
     "phone": "0987654",
     "password": "maki",
     "birthDate": null,
@@ -329,14 +332,14 @@
     "name": "anaaaaa",
     "surname": "anic",
     "username": "ana",
-    "email": "ana@gmail.com",
+    "email": "funduknadja29@gmail.com",
     "phone": "1121",
     "password": "ana",
     "birthDate": null,
     "profilePicture": "/uploads/1759593820319-110234838.jpg",
     "description": "",
     "role": "Kupac",
-    "blocked": false,
+    "blocked": true,
     "products": [
       13,
       15

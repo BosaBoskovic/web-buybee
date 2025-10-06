@@ -262,7 +262,7 @@ export default function ProductDetails() {
                                     className="EndAuction"
                                     onClick={handleEndAuction}
                                 >
-                                    Završi aukciju
+                                    End auction
                                 </button>
                             )}
                         </>
@@ -334,9 +334,9 @@ export default function ProductDetails() {
 
                     {isSeller && product.status === "Obrada" && (
                         <div className="seller-actions">
-                            <button onClick={handleApprovePurchase}>Dozvoli prodaju</button>
+                            <button onClick={handleApprovePurchase}>Approve sale</button>
                             {!showRejectInput && (
-                                <button onClick={() => setShowRejectInput(true)}>Ne dozvoli</button>
+                                <button onClick={() => setShowRejectInput(true)}>Reject sale</button>
                             )}
                             {showRejectInput && (
                                 <div>
@@ -346,7 +346,7 @@ export default function ProductDetails() {
                                         value={rejectionReason}
                                         onChange={(e) => setRejectionReason(e.target.value)}
                                     />
-                                    <button onClick={handleRejectPurchase}>Pošalji</button>
+                                    <button onClick={handleRejectPurchase}>Submit</button>
                                 </div>
                             )}
                         </div>

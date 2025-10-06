@@ -29,7 +29,7 @@ export default function ProductTable({ products, selectedProductId }) {
           </div>
           <div className="product-info">
             <h3>{p.name}</h3>
-            <p>${p.price}</p>
+            <p>{p.price} RSD</p>
           </div>
         </div>
       ))}

@@ -30,7 +30,8 @@
       "username": "bosa",
       "role": "Kupac"
     },
-    "status": "Pending"
+    "status": "Declined",
+    "declineReason": "Nadja je super"
   },
   {
     "id": 3,
@@ -275,6 +276,6 @@
       "email": "funduk.nadjaa@gmail.com",
       "role": "Prodavac"
     },
-    "status": "Pending"
+    "status": "Accepted"
   }
 ]

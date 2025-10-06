@@ -737,5 +737,51 @@
     ],
     "status": "Sold",
     "buyerId": 2
+  },
+  {
+    "id": 29,
+    "name": "Cips",
+    "description": "ljuti",
+    "images": [
+      "/uploads/1759756038404-553570487.jpg"
+    ],
+    "category": {
+      "id": 10,
+      "name": "Food"
+    },
+    "price": 4000,
+    "saleType": "auction",
+    "datePosted": "6. 10. 2025.",
+    "deleted": false,
+    "seller": {
+      "id": 1,
+      "username": "nadja"
+    },
+    "location": {
+      "longitude": "190191",
+      "latitude": "6789",
+      "street": "Jastrebacka",
+      "city": "Sremska Mitrovica",
+      "postalCode": "22000"
+    },
+    "offers": [
+      {
+        "id": 3,
+        "price": 4000,
+        "userId": 2
+      },
+      {
+        "id": 2,
+        "price": 3283,
+        "userId": 3
+      },
+      {
+        "id": 1,
+        "price": 100,
+        "userId": 3
+      }
+    ],
+    "status": "Obrada",
+    "buyerId": 2
   }
 ]
