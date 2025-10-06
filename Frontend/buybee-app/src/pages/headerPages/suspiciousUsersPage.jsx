@@ -82,8 +82,14 @@ export default function SuspiciousUsers() {
                             </div>
                             
                             <div className="user-info">
-                                <p><strong>Name:</strong> {user.name} {user.surname}</p>
-                                <p><strong>Email:</strong> {user.email}</p>
+                                <p>
+                                    <span className="label">Name:</span>
+                                    <span className="value">{user.name} {user.surname}</span>
+                                </p>
+                                <p>
+                                    <span className="label">Email:</span>
+                                    <span className="value">{user.email}</span>
+                                </p>
                             </div>
 
                             <details className="cancellations-details">
