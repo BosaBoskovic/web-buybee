@@ -1,93 +1,231 @@
 # BuyBee
 
+A full-stack marketplace application where users can buy and sell products through fixed-price listings or auctions. The platform supports user roles, purchase workflows, reporting, and email notifications.
 
+---
 
-## Getting started
+## Tech Stack
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Backend
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| Layer | Technology |
+|-------|-----------|
+| Runtime | Node.js |
+| Framework | Express 5 |
+| File uploads | Multer |
+| Email | Nodemailer (Gmail) |
+| Data storage | JSON files (no database) |
 
-## Add your files
+### Frontend
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| Layer | Technology |
+|-------|-----------|
+| Framework | React 19, Vite 7 |
+| Routing | React Router DOM 6 |
+| HTTP | Axios |
+| Maps | OpenLayers (ol) |
+| Icons | react-icons |
+
+---
+
+## Features
+
+### User roles
+
+There are three roles: Buyer (Kupac), Seller (Prodavac), and Admin. Role is set at registration and determines what actions a user can perform throughout the platform.
+
+### Authentication
+
+Registration and login are handled client-side, with the logged-in user stored in `localStorage`. The backend reads the user identity from a `user-id` request header that the frontend attaches to each call. Blocked accounts cannot log in.
+
+### Products
+
+Sellers can create listings with a name, description, category, price, images, and an optional map-picked location. Two sale types are supported:
+
+- **Fixed price** — a buyer purchases immediately; the seller then approves or rejects the transaction.
+- **Auction** — buyers place bids; the seller manually closes the auction, which awards the item to the highest bidder.
+
+Sellers can edit a product as long as it has no bids, and can soft-delete their own listings at any time.
+
+### Purchase workflow
+
+The status of a product moves through the following states:
+
+`InProgress` → `Obrada` (processing) → `Sold` or `Declined`
+
+A buyer can cancel while the product is in `Obrada`, which returns it to `InProgress`. Each cancellation is recorded. The seller approves or rejects from their sales page.
+
+### Ratings and reviews
+
+After a sale is completed, both sides can leave a rating. Sellers rate buyers and buyers rate sellers, each tied to a specific product so duplicate ratings for the same transaction are prevented. Average grades are recalculated and stored on each user record.
+
+### Reports
+
+Buyers can report sellers and sellers can report buyers, each tied to a specific product. Admins review pending reports and either accept them (which blocks the reported user and soft-deletes their products) or decline them with a written reason. Email notifications are sent to both parties in either case.
+
+### Suspicious users
+
+A background check flags buyers who cancel more than five purchases within a rolling 30-day window. Admins see these users on a dedicated page and can block them, which also cancels all their pending purchases.
+
+### Email notifications
+
+Nodemailer sends transactional emails for the following events: purchase confirmed, purchase approved, purchase rejected, auction won, auction ended (seller and losing bidders), user blocked or unblocked, report accepted or declined, and suspicious user blocked.
+
+### Admin panel
+
+Admins have access to user management (block/unblock any non-admin account), a reports queue, a reviews overview, and the suspicious users list.
+
+### Map
+
+When adding a product, sellers can pick a location on an OpenLayers map. The coordinates, street, city, and postal code are stored with the listing. Buyers can filter the product list by city or street.
+
+---
+
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/nfunduk-group/buybee.git
-git branch -M main
-git push -uf origin main
+buybee/
+├── Backend/
+│   ├── data/               # JSON flat-file storage
+│   │   ├── users.json
+│   │   ├── products.json
+│   │   ├── categories.json
+│   │   ├── reports.json
+│   │   └── cancellations.json
+│   ├── uploads/            # Uploaded product images
+│   └── src/
+│       ├── app.js
+│       ├── controllers/    # Business logic
+│       ├── routes/         # Express routers
+│       ├── middlewares/    # Auth middleware
+│       └── utils/          # fileHelper, idHelper, emailHelper
+│
+└── Frontend/
+    └── buybee-app/
+        └── src/
+            ├── App.jsx
+            ├── hooks/
+            └── pages/
+                ├── headerPages/   # Header, purchases, sales, admin pages
+                ├── productsPage/  # Product listing, details, form, map picker
+                └── userPage/      # Login/register, profile, update profile
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.com/nfunduk-group/buybee/-/settings/integrations)
+## API Overview
 
-## Collaborate with your team
+### Users — `/users`
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Method | Path | Auth | Description |
+|--------|------|:----:|-------------|
+| POST | `/register` | | Register a new user |
+| POST | `/login` | | Login |
+| PUT | `/:id` | User | Update own profile |
+| GET | `/:id` | User | View another user's public profile |
+| GET | `/reviews/:userId` | | Get all reviews given by a buyer |
+| POST | `/:buyerId/rate` | User | Seller rates a buyer after sale |
+| GET | `/` | Admin | List all users |
+| PUT | `/:id/block` | Admin | Block or unblock a user |
 
-## Test and Deploy
+### Products — `/products`
 
-Use the built-in continuous integration in GitLab.
+| Method | Path | Auth | Description |
+|--------|------|:----:|-------------|
+| GET | `/` | | List all active products |
+| GET | `/search` | | Filter by name, price, type, category, location |
+| GET | `/:id` | | Get single product |
+| POST | `/` | Seller | Add a product |
+| PUT | `/:id` | Seller | Edit own product (no bids) |
+| DELETE | `/:id` | Seller | Soft-delete own product |
+| POST | `/:id/buy` | | Buy at fixed price or place auction bid |
+| POST | `/:id/end-auction` | Seller | Close auction and pick winner |
+| POST | `/:id/approve` | Seller | Approve purchase |
+| POST | `/:id/reject` | Seller | Reject purchase |
+| POST | `/:id/cancel` | Buyer | Cancel own purchase |
+| GET | `/purchases/:userId` | | Buyer's completed purchases |
+| GET | `/sales/:sellerId` | | Seller's completed sales |
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Categories — `/categories`
 
-***
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/` | List all categories |
 
-# Editing this README
+### Reports — `/reports`
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| Method | Path | Auth | Description |
+|--------|------|:----:|-------------|
+| POST | `/` | User | Submit a report |
+| GET | `/` | Admin | List all reports |
+| POST | `/:id/accept` | Admin | Accept report and block user |
+| POST | `/:id/decline` | Admin | Decline report with reason |
 
-## Suggestions for a good README
+### Suspicious users — `/suspicious-users`
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+| Method | Path | Auth | Description |
+|--------|------|:----:|-------------|
+| GET | `/` | Admin | List suspicious buyers |
+| POST | `/:userId/block` | Admin | Block a suspicious buyer |
 
-## Name
-Choose a self-explaining name for your project.
+### File upload — `/api/upload`
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/upload` | Upload one or more product images |
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Configuration
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+The Gmail credentials used for email sending are in `Backend/src/utils/emailHelper.js`. Before committing or sharing the project, move them to an environment variable:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```js
+// emailHelper.js
+auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+}
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Then create a `.env` file in the `Backend/` directory:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```
+EMAIL_USER=buybee.info@gmail.com
+EMAIL_PASS=your_app_password
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Add `.env` to `.gitignore` so credentials are not pushed to version control.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+---
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Running Locally
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+**Backend:**
 
-## License
-For open source projects, say how it is licensed.
+```bash
+cd Backend
+npm install
+node src/app.js
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+The server starts at `http://localhost:5000`.
+
+**Frontend:**
+
+```bash
+cd Frontend/buybee-app
+npm install
+npm run dev
+```
+
+The app is available at `http://localhost:5173`.
+
+---
+
+## Notes
+
+- All data is stored in JSON files under `Backend/data/`. There is no database. This works fine for development but is not suitable for concurrent production use.
+- Passwords are stored in plain text in `users.json`. Adding bcrypt hashing before any real deployment is strongly recommended.
+- Authentication is based on a `user-id` header, not a signed token. Anyone can impersonate another user by changing the header value. Replacing this with JWT is recommended before deploying.
+- The Gmail app password in `emailHelper.js` should be treated as a secret and not committed to version control.
